@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
+      "stage": "dropped_ttl",
+      "reason": "High-signal DeepMind AI agents story (score 11.99) dropped by TTL despite core relevance to agents/AI research."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison trusted source on datasette-mcp (score 7.44) dropped by TTL despite substantive AI tooling content."
+    },
+    {
+      "url": "https://sessiongraph.ai/",
+      "stage": "dropped_source_cap",
+      "reason": "Direct coding agent tooling (SessionGraph, score 5.47) dropped by source cap—substantive agent infrastructure content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/openshell-nvidia-secure-agent-sandbox/",
+      "stage": "dropped_source_cap",
+      "reason": "NVIDIA OpenShell sandbox for AI agents (score 4.72) is substantive agent safety infrastructure, not vendor marketing."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-automating-ai-research-2026/",
+      "stage": "dropped_ttl",
+      "reason": "High-signal AI-automating-AI-research story (score 5.43) about OpenAI/Anthropic dropped by TTL, core AI/ML research content."
+    },
+    {
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive local LLM optimization content (score 4.28) showing Inkling 2 Mini performance in vLLM, dropped by source cap."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison datasette-charts release (score 6.72) dropped by TTL—trusted source, substantive tooling content."
+    },
+    {
+      "url": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
+      "stage": "dropped_source_cap",
+      "reason": "Claude behavior/characterization analysis (score 5.59) relevant to understanding model properties, dropped by source cap."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/google-vs-anthropic-openai-ai-leaderboard/",
+      "reason": "MindStudio vendor comparison piece (score 11.72, final)—high score but primarily promotional positioning of competing models."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-personal-agents-2026/",
+      "reason": "MindStudio product-category explainer (score 8.72, final)—aggregates vendor products (Dots, Duet, Muse, Grokbot) with marketing framing."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/inkling-2-mini-vs-qwen-3-8-27b/",
+      "reason": "MindStudio model comparison (score 4.72, final)—vendor benchmark content with promotional angle, lower substance than technical benchmarking."
+    },
+    {
+      "url": "https://tinysfo.com/",
+      "reason": "Show HN demo project (score 5.96, final)—creative but unrelated to AI/ML; no algorithmic or agent content despite inclusion."
+    },
+    {
+      "url": "https://www.techmeme.com/261128/p5#a261128p5",
+      "reason": "Grid capacity/power operations story (score 3.87, final)—tangential energy infrastructure, not core AI/ML/agents content."
+    }
+  ]
+}

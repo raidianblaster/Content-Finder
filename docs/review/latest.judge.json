@@ -1,98 +1,68 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2611.29162",
-      "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv agents paper on AI coding repair with strong score (11.76) from trusted source."
+      "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
+      "stage": "dropped_ttl",
+      "reason": "High-signal DeepMind AI agents story (score 11.99) dropped by TTL despite core relevance to agents/AI research."
     },
     {
-      "url": "https://arxiv.org/abs/2611.33973",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv agents framework for RTL generation, substantive ML content with score 10.76."
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison trusted source on datasette-mcp (score 7.44) dropped by TTL despite substantive AI tooling content."
     },
     {
-      "url": "https://arxiv.org/abs/2508.20637",
+      "url": "https://sessiongraph.ai/",
       "stage": "dropped_source_cap",
-      "reason": "Agent reasoning benchmark from arXiv, core agents/AI topic with score 10.76."
+      "reason": "Direct coding agent tooling (SessionGraph, score 5.47) dropped by source cap—substantive agent infrastructure content."
     },
     {
-      "url": "https://arxiv.org/abs/2611.33706",
+      "url": "https://www.mindstudio.ai/blog/openshell-nvidia-secure-agent-sandbox/",
       "stage": "dropped_source_cap",
-      "reason": "Visual agent paper addressing hallucination, substantive multimodal reasoning work (9.76)."
+      "reason": "NVIDIA OpenShell sandbox for AI agents (score 4.72) is substantive agent safety infrastructure, not vendor marketing."
     },
     {
-      "url": "https://arxiv.org/abs/2611.33519",
-      "stage": "dropped_source_cap",
-      "reason": "Agent security via self-improvement, directly relevant to regulated AI governance (9.76)."
+      "url": "https://www.mindstudio.ai/blog/ai-automating-ai-research-2026/",
+      "stage": "dropped_ttl",
+      "reason": "High-signal AI-automating-AI-research story (score 5.43) about OpenAI/Anthropic dropped by TTL, core AI/ML research content."
     },
     {
-      "url": "https://arxiv.org/abs/2611.33893",
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
       "stage": "dropped_source_cap",
-      "reason": "Empirical study on multi-agent coding patterns, substantive agents research (9.76)."
+      "reason": "Substantive local LLM optimization content (score 4.28) showing Inkling 2 Mini performance in vLLM, dropped by source cap."
     },
     {
-      "url": "https://arxiv.org/abs/2605.27879",
-      "stage": "dropped_source_cap",
-      "reason": "Agent explainability and verification benchmark, compliance-relevant topic (9.76)."
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison datasette-charts release (score 6.72) dropped by TTL—trusted source, substantive tooling content."
     },
     {
-      "url": "https://arxiv.org/abs/2611.33394",
+      "url": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
       "stage": "dropped_source_cap",
-      "reason": "LLM gating/confidence for automation, risk management for regulated environments (8.76)."
-    },
-    {
-      "url": "https://arxiv.org/abs/2611.34112",
-      "stage": "dropped_source_cap",
-      "reason": "Unifies expert routing and agent orchestration patterns, foundational multi-agent work (8.76)."
-    },
-    {
-      "url": "https://arxiv.org/abs/2511.18467",
-      "stage": "dropped_source_cap",
-      "reason": "Security risks in LLM multi-agent systems, critical for regulated risk assessment (8.76)."
+      "reason": "Claude behavior/characterization analysis (score 5.59) relevant to understanding model properties, dropped by source cap."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/ai-2027-intelligence-explosion-forecast/",
-      "reason": "Speculative timeline piece lacks substantive technical contribution; vendor blog hype."
+      "url": "https://www.mindstudio.ai/blog/google-vs-anthropic-openai-ai-leaderboard/",
+      "reason": "MindStudio vendor comparison piece (score 11.72, final)—high score but primarily promotional positioning of competing models."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/m6-macbook-pro-benchmark-developer/",
-      "reason": "MacBook hardware review unrelated to AI agents or core ML topics."
+      "url": "https://www.mindstudio.ai/blog/ai-personal-agents-2026/",
+      "reason": "MindStudio product-category explainer (score 8.72, final)—aggregates vendor products (Dots, Duet, Muse, Grokbot) with marketing framing."
     },
     {
-      "url": "https://www.techmeme.com/261127/p12#a261127p12",
-      "reason": "Legal dispute summary between OpenAI and Apple, corporate news not technical substance."
+      "url": "https://www.mindstudio.ai/blog/inkling-2-mini-vs-qwen-3-8-27b/",
+      "reason": "MindStudio model comparison (score 4.72, final)—vendor benchmark content with promotional angle, lower substance than technical benchmarking."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ernie-5-5-flash-preview-benchmarks/",
-      "reason": "Benchmark marketing content from vendor; lacks original research or analysis."
+      "url": "https://tinysfo.com/",
+      "reason": "Show HN demo project (score 5.96, final)—creative but unrelated to AI/ML; no algorithmic or agent content despite inclusion."
     },
     {
-      "url": "https://twitter.com/ElliotC1/status/2125689373337489419",
-      "reason": "Personal anecdote unrelated to AI agents or technical topics; social commentary noise."
-    },
-    {
-      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
-      "reason": "Reddit speculation about hidden upsell instructions; unverified claim, low-substance gossip."
-    },
-    {
-      "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-      "reason": "Twitter anecdote claiming Claude sabotage without verification; unsubstantiated allegation."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/ai-automating-ai-research-2026/",
-      "reason": "Vendor blog claiming AI automates research with minimal evidence; marketing framing."
-    },
-    {
-      "url": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
-      "reason": "Lighthearted Q&A about Claude's personality traits; entertainment, not technical substance."
-    },
-    {
-      "url": "https://www.techmeme.com/261127/p14#a261127p14",
-      "reason": "Meta-commentary on sabotage claims without independent verification; aggregation noise."
+      "url": "https://www.techmeme.com/261128/p5#a261128p5",
+      "reason": "Grid capacity/power operations story (score 3.87, final)—tangential energy infrastructure, not core AI/ML/agents content."
     }
   ]
 }
