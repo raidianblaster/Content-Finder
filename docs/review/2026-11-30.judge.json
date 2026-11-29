@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2611.27425",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal ArXiv security research on VLM backdoors with strong score (5.74) dropped due to source cap despite direct AI safety relevance."
+    },
+    {
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "stage": "dropped_source_cap",
+      "reason": "Breaking news about Anthropic cryptanalysis breakthrough (score 5.15) dropped at source cap; major signal for regulated AI environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/context-rot-ai-agents-failure-modes/",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive agents failure-mode analysis (score 4.71) dropped at source cap; directly relevant to production AI safety concerns."
+    },
+    {
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "stage": "dropped_ttl",
+      "reason": "Empirical study on Claude Code behavior (score 7.56) dropped by TTL; fresh research with high relevance to Anthropic product behavior."
+    },
+    {
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "stage": "dropped_ttl",
+      "reason": "Security incident report on malware in LLM models (score 6.75) dropped by TTL; high-signal supply-chain threat intelligence."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis of AI illustration capabilities (score 6.64) dropped by TTL; trusted source with substantive product comparison."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-personal-agents-2026/",
+      "stage": "dropped_ttl",
+      "reason": "High-scoring (8.43) agents landscape overview dropped by TTL; directly relevant to current agent deployment trends."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/google-vs-anthropic-openai-ai-leaderboard/",
+      "stage": "dropped_ttl",
+      "reason": "High-scoring (11.43) comparative analysis of major AI labs dropped by TTL; important for competitive intelligence in regulated context."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://pequalnp.com/pnp",
+      "reason": "Speculative P vs NP crowdsourcing project (score 8.8) lacks technical substance and appears to be novelty/hype content."
+    },
+    {
+      "url": "https://www.techmeme.com/261129/p15#a261129p15",
+      "reason": "Hearsay about cryptographer incident review group (score 4.98) based on rumors; lacks verification and substantive technical detail."
+    },
+    {
+      "url": "https://www.techmeme.com/261129/p2#a261129p2",
+      "reason": "Attribution/personnel news about Google DeepMind (score 6.79) is corporate narrative rather than technical or capability breakthrough."
+    },
+    {
+      "url": "https://www.techmeme.com/261129/p5#a261129p5",
+      "reason": "Commissioned marketing evaluation of DeepSeek safety claims (score 4.79) lacks independence and substance for a regulated environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/tube-lab-pricing-free-credits/",
+      "reason": "Generic pricing/product workaround content (score 4.43) lacks substantive AI/ML relevance; appears to be vendor-adjacent marketing."
+    }
+  ]
+}
