@@ -1,68 +1,78 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2611.27425",
+      "url": "https://arxiv.org/abs/2611.35150",
       "stage": "dropped_source_cap",
-      "reason": "High-signal ArXiv security research on VLM backdoors with strong score (5.74) dropped due to source cap despite direct AI safety relevance."
+      "reason": "High-quality arXiv agent security paper (Trident architecture) with score 11.96 from trusted source, likely dropped due to source cap despite clear relevance."
     },
     {
-      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "url": "https://arxiv.org/abs/2611.35437",
       "stage": "dropped_source_cap",
-      "reason": "Breaking news about Anthropic cryptanalysis breakthrough (score 5.15) dropped at source cap; major signal for regulated AI environment."
+      "reason": "Substantive arXiv security work on RTL vulnerability detection with score 11.96, dropped by source cap despite being core AI/agent safety content."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/context-rot-ai-agents-failure-modes/",
+      "url": "https://arxiv.org/abs/2611.36552",
       "stage": "dropped_source_cap",
-      "reason": "Substantive agents failure-mode analysis (score 4.71) dropped at source cap; directly relevant to production AI safety concerns."
+      "reason": "Agent security benchmark paper (Agent Smith/MCP tools) with score 11.96 from arXiv, dropped due to source cap despite high signal for agentic AI risks."
     },
     {
-      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-      "stage": "dropped_ttl",
-      "reason": "Empirical study on Claude Code behavior (score 7.56) dropped by TTL; fresh research with high relevance to Anthropic product behavior."
+      "url": "https://arxiv.org/abs/2611.36650",
+      "stage": "dropped_source_cap",
+      "reason": "Agent evaluation benchmark (CoworkerBench) with score 10.96 addressing practical multi-agent assessment, dropped by source cap."
     },
     {
-      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-      "stage": "dropped_ttl",
-      "reason": "Security incident report on malware in LLM models (score 6.75) dropped by TTL; high-signal supply-chain threat intelligence."
+      "url": "https://arxiv.org/abs/2611.35733",
+      "stage": "dropped_source_cap",
+      "reason": "Agent theorem proving work (Lean proofs) with score 10.96, substantive ML/reasoning content dropped due to source quota limits."
     },
     {
-      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison analysis of AI illustration capabilities (score 6.64) dropped by TTL; trusted source with substantive product comparison."
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "stage": "dropped_source_cap",
+      "reason": "Dario Amodei's (Anthropic CEO) substantive governance essay dropped by source cap despite high relevance to regulated AI policy discussions."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ai-personal-agents-2026/",
-      "stage": "dropped_ttl",
-      "reason": "High-scoring (8.43) agents landscape overview dropped by TTL; directly relevant to current agent deployment trends."
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "stage": "dropped_source_cap",
+      "reason": "Agent harness educational content from respected technical author, score 7.49, dropped by source cap despite clear agent/agentic AI relevance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/google-vs-anthropic-openai-ai-leaderboard/",
-      "stage": "dropped_ttl",
-      "reason": "High-scoring (11.43) comparative analysis of major AI labs dropped by TTL; important for competitive intelligence in regulated context."
+      "url": "https://cirg.org/statements/1/",
+      "stage": "dropped_source_cap",
+      "reason": "Official cryptanalysis assessment from Cryptography Incident Review Group addressing Anthropic research, score 7.89, dropped despite high relevance to regulated discussions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36182",
+      "stage": "dropped_source_cap",
+      "reason": "Agent framework paper for domain model generation and LLM-symbolic planning with score 8.96, substantive agentic work dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35556",
+      "stage": "dropped_source_cap",
+      "reason": "Agent communication behavior paper with score 8.96, relevant to multi-agent coordination understanding, dropped due to source quota enforcement."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://pequalnp.com/pnp",
-      "reason": "Speculative P vs NP crowdsourcing project (score 8.8) lacks technical substance and appears to be novelty/hype content."
+      "url": "https://www.mindstudio.ai/blog/anthropic-ai-crypto-break-rumors/",
+      "reason": "Speculative vendor marketing framing cryptanalysis as actual encryption breaks; low substance, hype-oriented despite final stage."
     },
     {
-      "url": "https://www.techmeme.com/261129/p15#a261129p15",
-      "reason": "Hearsay about cryptographer incident review group (score 4.98) based on rumors; lacks verification and substantive technical detail."
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "reason": "Corporate customer success story and vendor marketing material, lacks substantive technical or research content for regulated environment."
     },
     {
-      "url": "https://www.techmeme.com/261129/p2#a261129p2",
-      "reason": "Attribution/personnel news about Google DeepMind (score 6.79) is corporate narrative rather than technical or capability breakthrough."
+      "url": "https://www.mindstudio.ai/blog/claude-freelance-jobs-experiment/",
+      "reason": "Vendor marketing blog post running informal benchmarks on Claude; low rigor, promotional tone inappropriate for regulated curation."
     },
     {
-      "url": "https://www.techmeme.com/261129/p5#a261129p5",
-      "reason": "Commissioned marketing evaluation of DeepSeek safety claims (score 4.79) lacks independence and substance for a regulated environment."
+      "url": "https://www.mindstudio.ai/blog/free-ai-coding-stack-opencode-pandacode/",
+      "reason": "MindStudio blog promoting free tool stack; marketing-focused content without substantive research or policy value."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/tube-lab-pricing-free-credits/",
-      "reason": "Generic pricing/product workaround content (score 4.43) lacks substantive AI/ML relevance; appears to be vendor-adjacent marketing."
+      "url": "https://www.mindstudio.ai/blog/free-coding-models-opencode-console/",
+      "reason": "Promotional post on free coding models; vendor marketing rather than substantive AI/ML research or governance content."
     }
   ]
 }

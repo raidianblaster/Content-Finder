@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-01",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2611.35150",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality arXiv agent security paper (Trident architecture) with score 11.96 from trusted source, likely dropped due to source cap despite clear relevance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35437",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive arXiv security work on RTL vulnerability detection with score 11.96, dropped by source cap despite being core AI/agent safety content."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36552",
+      "stage": "dropped_source_cap",
+      "reason": "Agent security benchmark paper (Agent Smith/MCP tools) with score 11.96 from arXiv, dropped due to source cap despite high signal for agentic AI risks."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36650",
+      "stage": "dropped_source_cap",
+      "reason": "Agent evaluation benchmark (CoworkerBench) with score 10.96 addressing practical multi-agent assessment, dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35733",
+      "stage": "dropped_source_cap",
+      "reason": "Agent theorem proving work (Lean proofs) with score 10.96, substantive ML/reasoning content dropped due to source quota limits."
+    },
+    {
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "stage": "dropped_source_cap",
+      "reason": "Dario Amodei's (Anthropic CEO) substantive governance essay dropped by source cap despite high relevance to regulated AI policy discussions."
+    },
+    {
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "stage": "dropped_source_cap",
+      "reason": "Agent harness educational content from respected technical author, score 7.49, dropped by source cap despite clear agent/agentic AI relevance."
+    },
+    {
+      "url": "https://cirg.org/statements/1/",
+      "stage": "dropped_source_cap",
+      "reason": "Official cryptanalysis assessment from Cryptography Incident Review Group addressing Anthropic research, score 7.89, dropped despite high relevance to regulated discussions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36182",
+      "stage": "dropped_source_cap",
+      "reason": "Agent framework paper for domain model generation and LLM-symbolic planning with score 8.96, substantive agentic work dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35556",
+      "stage": "dropped_source_cap",
+      "reason": "Agent communication behavior paper with score 8.96, relevant to multi-agent coordination understanding, dropped due to source quota enforcement."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-ai-crypto-break-rumors/",
+      "reason": "Speculative vendor marketing framing cryptanalysis as actual encryption breaks; low substance, hype-oriented despite final stage."
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "reason": "Corporate customer success story and vendor marketing material, lacks substantive technical or research content for regulated environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-freelance-jobs-experiment/",
+      "reason": "Vendor marketing blog post running informal benchmarks on Claude; low rigor, promotional tone inappropriate for regulated curation."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/free-ai-coding-stack-opencode-pandacode/",
+      "reason": "MindStudio blog promoting free tool stack; marketing-focused content without substantive research or policy value."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/free-coding-models-opencode-console/",
+      "reason": "Promotional post on free coding models; vendor marketing rather than substantive AI/ML research or governance content."
+    }
+  ]
+}
