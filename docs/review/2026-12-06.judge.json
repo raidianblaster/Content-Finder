@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://github.com/openai/mcpfs",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal OpenAI MCP filesystem tool release (score 7.96) dropped by source cap despite substantive developer relevance."
+    },
+    {
+      "url": "https://mistral.ai/products/vibe/",
+      "stage": "dropped_source_cap",
+      "reason": "Major AI coding agent launch from Mistral (score 7.87) filtered despite clear product/capability interest."
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive Anthropic research on model capability measurement (score 5.49) dropped by source cap despite trust-source origin."
+    },
+    {
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "stage": "dropped_ttl",
+      "reason": "High-signal security vulnerability report about Claude jailbreaks (score 9.64) dropped by TTL despite critical AI safety relevance."
+    },
+    {
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "stage": "dropped_ttl",
+      "reason": "Significant incident report on GCP/Vertex AI billing alert failure (score 8.59) dropped by TTL despite high operational relevance."
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "stage": "dropped_dedupe",
+      "reason": "Major joint OpenAI-Anthropic cryptography statement (score 6.82) dropped as duplicate despite being official source."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-code-tricks-tips/",
+      "reason": "MindStudio vendor content (score 8.71) kept despite being instructional marketing for Claude features."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-code-ship-autonomous-pr/",
+      "reason": "MindStudio marketing explainer (score 5.71) on Claude product feature kept despite vendor origin."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/chatgpt-dots-vs-grokbot-muse/",
+      "reason": "MindStudio product comparison (score 4.71) kept despite being lightweight vendor content with low substance."
+    },
+    {
+      "url": "https://www.techmeme.com/261205/p11#a261205p11",
+      "reason": "OpenAI earnings/CFO financial claim (score 4.91) kept despite being vendor financial hype rather than technical insight."
+    },
+    {
+      "url": "https://www.techmeme.com/261205/p7#a261205p7",
+      "reason": "Nvidia supply chain/compliance item (score 3.81) kept despite being regulatory/business news unrelated to AI/ML substance."
+    }
+  ]
+}

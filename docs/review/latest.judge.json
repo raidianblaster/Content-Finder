@@ -1,98 +1,58 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.04831",
+      "url": "https://github.com/openai/mcpfs",
       "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv agent/agentic AI research with score 10.76 on enterprise memory systems—core relevance to regulated AI pipelines."
+      "reason": "High-signal OpenAI MCP filesystem tool release (score 7.96) dropped by source cap despite substantive developer relevance."
     },
     {
-      "url": "https://arxiv.org/abs/2612.05164",
+      "url": "https://mistral.ai/products/vibe/",
       "stage": "dropped_source_cap",
-      "reason": "arXiv multimodal agent benchmark at score 10.76—substantive agent evaluation work directly relevant to agentic AI pipeline oversight."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.05227",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv agent self-correction via rule revision at score 10.76—core agentic reasoning research with regulatory implications."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.05774",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv RACI matrix for agentic/predictive AI lifecycle at score 10.76—directly addresses governance of AI systems in regulated environments."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.05071",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv critical analysis of multi-agent LangGraph claims at score 10.76—important reliability/auditing work for agent systems."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.06015",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv CAD agent benchmark at score 9.76—substantive domain-specific agent evaluation for high-stakes engineering workflows."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.05414",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv ontology-RAG system at score 9.76—relevant to structured knowledge retrieval for enterprise agents."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.05556",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv differential privacy for agent planners at score 9.76—security/safety critical for regulated agentic AI."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.04545",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv foundational work on 'Intelligence as a Resource' at score 5.76—conceptual contribution relevant to AI resource governance."
+      "reason": "Major AI coding agent launch from Mistral (score 7.87) filtered despite clear product/capability interest."
     },
     {
       "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "stage": "dropped_source_cap",
-      "reason": "Anthropic research on model capability measurement and pacing—core governance and safety content from trusted source."
+      "reason": "Substantive Anthropic research on model capability measurement (score 5.49) dropped by source cap despite trust-source origin."
+    },
+    {
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "stage": "dropped_ttl",
+      "reason": "High-signal security vulnerability report about Claude jailbreaks (score 9.64) dropped by TTL despite critical AI safety relevance."
+    },
+    {
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "stage": "dropped_ttl",
+      "reason": "Significant incident report on GCP/Vertex AI billing alert failure (score 8.59) dropped by TTL despite high operational relevance."
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "stage": "dropped_dedupe",
+      "reason": "Major joint OpenAI-Anthropic cryptography statement (score 6.82) dropped as duplicate despite being official source."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/matt-pocock-claude-skills-system/",
-      "reason": "Vendor marketing blog post on Claude features lacks substantive technical depth beyond product promotion."
+      "url": "https://www.mindstudio.ai/blog/claude-code-tricks-tips/",
+      "reason": "MindStudio vendor content (score 8.71) kept despite being instructional marketing for Claude features."
     },
     {
-      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-      "reason": "Customer success story is vendor marketing material, not substantive research or technical insight."
+      "url": "https://www.mindstudio.ai/blog/claude-code-ship-autonomous-pr/",
+      "reason": "MindStudio marketing explainer (score 5.71) on Claude product feature kept despite vendor origin."
     },
     {
-      "url": "https://openai.com/business/customer-stories/intuit",
-      "reason": "OpenAI vendor marketing customer story lacks independent technical or research value."
+      "url": "https://www.mindstudio.ai/blog/chatgpt-dots-vs-grokbot-muse/",
+      "reason": "MindStudio product comparison (score 4.71) kept despite being lightweight vendor content with low substance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-local-test/",
-      "reason": "Generic model benchmark blog post from vendor; low substance compared to arXiv benchmarks dropped at higher scores."
+      "url": "https://www.techmeme.com/261205/p11#a261205p11",
+      "reason": "OpenAI earnings/CFO financial claim (score 4.91) kept despite being vendor financial hype rather than technical insight."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-code-new-best-practices/",
-      "reason": "Vendor blog post on tool usage patterns lacks depth; promotional tone without novel insights."
-    },
-    {
-      "url": "https://www.techmeme.com/261204/p41#a261204p41",
-      "reason": "Aggregated news summary about model security from FT; lower signal than primary research papers dropped."
-    },
-    {
-      "url": "https://openai.com/index/how-we-measure-alignment",
-      "reason": "OpenAI internal methodology post; valuable but vendor-authored with potential self-serving framing."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/shirudo-openai-cisco-linux-shield/",
-      "reason": "Blog summary of OpenAI/Cisco partnership lacks original research; promotional tone."
-    },
-    {
-      "url": "https://www.techmeme.com/261204/p29#a261204p29",
-      "reason": "Corporate earnings/strategy memo aggregation; business news not technical/research signal."
-    },
-    {
-      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "reason": "News article on model security vulnerability; lower quality than peer-reviewed research or vendor technical reports."
+      "url": "https://www.techmeme.com/261205/p7#a261205p7",
+      "reason": "Nvidia supply chain/compliance item (score 3.81) kept despite being regulatory/business news unrelated to AI/ML substance."
     }
   ]
 }
