@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.03586",
+      "url": "https://arxiv.org/abs/2612.04831",
       "stage": "dropped_source_cap",
-      "reason": "High-signal agents/security paper on intent-bound authorization for MCP tool calls, substantive and from trusted source."
+      "reason": "High-quality arXiv agent/agentic AI research with score 10.76 on enterprise memory systems—core relevance to regulated AI pipelines."
     },
     {
-      "url": "https://arxiv.org/abs/2605.29491",
+      "url": "https://arxiv.org/abs/2612.05164",
       "stage": "dropped_source_cap",
-      "reason": "Important robustness work on inverse scaling and distractor instruction vulnerabilities in LLMs."
+      "reason": "arXiv multimodal agent benchmark at score 10.76—substantive agent evaluation work directly relevant to agentic AI pipeline oversight."
     },
     {
-      "url": "https://arxiv.org/abs/2611.39546",
+      "url": "https://arxiv.org/abs/2612.05227",
       "stage": "dropped_source_cap",
-      "reason": "ScientistCrew multi-agent system for paper writing/verification—key AI agents application paper."
+      "reason": "arXiv agent self-correction via rule revision at score 10.76—core agentic reasoning research with regulatory implications."
     },
     {
-      "url": "https://arxiv.org/abs/2612.03735",
+      "url": "https://arxiv.org/abs/2612.05774",
       "stage": "dropped_source_cap",
-      "reason": "PhiLiveBench agentic framework benchmark for Earth observation—substantive agents evaluation work."
+      "reason": "arXiv RACI matrix for agentic/predictive AI lifecycle at score 10.76—directly addresses governance of AI systems in regulated environments."
     },
     {
-      "url": "https://arxiv.org/abs/2612.03557",
+      "url": "https://arxiv.org/abs/2612.05071",
       "stage": "dropped_source_cap",
-      "reason": "MCP security paper on enforcing capability boundaries between agents and kernel—critical safety work."
+      "reason": "arXiv critical analysis of multi-agent LangGraph claims at score 10.76—important reliability/auditing work for agent systems."
     },
     {
-      "url": "https://arxiv.org/abs/2612.02844",
-      "stage": "final",
-      "reason": "Note: This item is marked final but belongs in this category—demonstrates the pipeline kept similar agents work."
-    },
-    {
-      "url": "https://arxiv.org/abs/2611.39561",
+      "url": "https://arxiv.org/abs/2612.06015",
       "stage": "dropped_source_cap",
-      "reason": "PaperAnchor agent verification system for research integrity—high-signal agents application."
+      "reason": "arXiv CAD agent benchmark at score 9.76—substantive domain-specific agent evaluation for high-stakes engineering workflows."
     },
     {
-      "url": "https://arxiv.org/abs/2612.03203",
-      "stage": "final",
-      "reason": "Note: Final item on tool use/selection shows agents work is making it through; similar quality drops were capped."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.04095",
+      "url": "https://arxiv.org/abs/2612.05414",
       "stage": "dropped_source_cap",
-      "reason": "AgenticRei comprehensive security framework for agentic AI—critical safety/agents paper."
+      "reason": "arXiv ontology-RAG system at score 9.76—relevant to structured knowledge retrieval for enterprise agents."
     },
     {
-      "url": "https://arxiv.org/abs/2612.02930",
+      "url": "https://arxiv.org/abs/2612.05556",
       "stage": "dropped_source_cap",
-      "reason": "Auditing code-as-policy benchmarks for deployment—substantive safety evaluation for agents."
+      "reason": "arXiv differential privacy for agent planners at score 9.76—security/safety critical for regulated agentic AI."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04545",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv foundational work on 'Intelligence as a Resource' at score 5.76—conceptual contribution relevant to AI resource governance."
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "stage": "dropped_source_cap",
+      "reason": "Anthropic research on model capability measurement and pacing—core governance and safety content from trusted source."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/belusional-skill-claude-code/",
-      "reason": "Low-substance how-to blog post on a Claude 'skill'—vendor marketing disguised as tutorial."
+      "url": "https://www.mindstudio.ai/blog/matt-pocock-claude-skills-system/",
+      "reason": "Vendor marketing blog post on Claude features lacks substantive technical depth beyond product promotion."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-code-force-vs-chatgpt-force-vs-copilot-force/",
-      "reason": "Comparative product feature blog post lacking substantive technical depth; vendor marketing."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/claude-lattice-cryptography-discovery/",
-      "reason": "Sensationalized headline about Claude and cryptography; lacks rigor and appears marketing-driven."
-    },
-    {
-      "url": "https://www.techmeme.com/261203/p44#a261203p44",
-      "reason": "Brief news digest item about DeepSeek policy shift; lacks depth and is hearsay via Reuters."
-    },
-    {
-      "url": "https://www.techmeme.com/261203/p42#a261203p42",
-      "reason": "Techmeme news aggregation snippet on MiniMax hardware efficiency; thin reporting."
-    },
-    {
-      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
-      "reason": "Opinion piece on model release strategy; editorial rather than substantive technical or research content."
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "reason": "Customer success story is vendor marketing material, not substantive research or technical insight."
     },
     {
       "url": "https://openai.com/business/customer-stories/intuit",
-      "reason": "Customer case study marketing content for proprietary OpenAI customer; not independent evaluation."
+      "reason": "OpenAI vendor marketing customer story lacks independent technical or research value."
     },
     {
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "reason": "OpenAI promotional content on demand for frontier models; lacks independent analysis."
+      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-local-test/",
+      "reason": "Generic model benchmark blog post from vendor; low substance compared to arXiv benchmarks dropped at higher scores."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
-      "reason": "Brief quote post without substantive commentary; filler content."
+      "url": "https://www.mindstudio.ai/blog/claude-code-new-best-practices/",
+      "reason": "Vendor blog post on tool usage patterns lacks depth; promotional tone without novel insights."
     },
     {
-      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-      "reason": "Mailing list post mixing cryptography, WireGuard, and vague AI references; lacks coherence and substance."
+      "url": "https://www.techmeme.com/261204/p41#a261204p41",
+      "reason": "Aggregated news summary about model security from FT; lower signal than primary research papers dropped."
+    },
+    {
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "reason": "OpenAI internal methodology post; valuable but vendor-authored with potential self-serving framing."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/shirudo-openai-cisco-linux-shield/",
+      "reason": "Blog summary of OpenAI/Cisco partnership lacks original research; promotional tone."
+    },
+    {
+      "url": "https://www.techmeme.com/261204/p29#a261204p29",
+      "reason": "Corporate earnings/strategy memo aggregation; business news not technical/research signal."
+    },
+    {
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "reason": "News article on model security vulnerability; lower quality than peer-reviewed research or vendor technical reports."
     }
   ]
 }
