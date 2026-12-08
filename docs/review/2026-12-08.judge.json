@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-08",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.07324",
+      "stage": "dropped_source_cap",
+      "reason": "High-scoring (11.99) substantive RAG paper from trusted arXiv source deserved retention despite source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.29491",
+      "stage": "dropped_source_cap",
+      "reason": "High-scoring (11.99) research on LLM robustness and inverse scaling from arXiv merited keeping."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06954",
+      "stage": "dropped_source_cap",
+      "reason": "Agent evaluation paper (10.99) on LLM recognition of vulnerability signals is substantive agentic research."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06798",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-critical paper (10.99) on LLM-generated CUDA kernel vulnerabilities deserved retention."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06892",
+      "stage": "dropped_source_cap",
+      "reason": "High-relevance RAG failure diagnosis paper (9.99) addresses core LLM+agent reliability issue."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.07194",
+      "stage": "dropped_source_cap",
+      "reason": "Novel research (9.99) on LLM weight-space programming capabilities is substantive and timely."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "stage": "dropped_source_cap",
+      "reason": "Simon Willison tool release on datasette-llm from trusted source dropped despite score 6.73."
+    },
+    {
+      "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+      "stage": "dropped_source_cap",
+      "reason": "Policy think-tank report on agentic AI risks merited retention despite source cap pressure."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://twitter.com/game00dev/status/2129709935953076495",
+      "reason": "Casual Twitter commentary on Claude's token usage lacks substantive technical depth for final pipeline."
+    },
+    {
+      "url": "https://www.techmeme.com/261207/p65#a261207p65",
+      "reason": "Speculative claim about mathematical proofs via Claude lacks verification and reads as hype."
+    },
+    {
+      "url": "https://www.techmeme.com/261207/p64#a261207p64",
+      "reason": "Stock market reaction news (earnings/delays) is financial narrative unrelated to AI/ML substance."
+    },
+    {
+      "url": "https://www.techmeme.com/261208/p3#a261208p3",
+      "reason": "Nvidia chip smuggling story is geopolitical/regulatory news, not AI research or product content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/flung-8b-benchmark-performance/",
+      "reason": "Vendor blog post benchmarking third-party model is light promotional content lacking depth."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/free-llm-models-reverse-engineering-privacy/",
+      "reason": "Generic tutorial-style vendor content on model selection lacks substantive technical contribution."
+    }
+  ]
+}

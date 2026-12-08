@@ -1,78 +1,72 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://github.com/openai/mcpfs",
+      "url": "https://arxiv.org/abs/2612.07324",
       "stage": "dropped_source_cap",
-      "reason": "High-signal technical tool (MCP Filesystem) from OpenAI with score 7.93 that merits coverage despite source cap."
+      "reason": "High-scoring (11.99) substantive RAG paper from trusted arXiv source deserved retention despite source cap."
     },
     {
-      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "url": "https://arxiv.org/abs/2605.29491",
       "stage": "dropped_source_cap",
-      "reason": "Substantive technical post on LLM UI patterns (score 7.88) from trusted developer community deserves inclusion."
+      "reason": "High-scoring (11.99) research on LLM robustness and inverse scaling from arXiv merited keeping."
     },
     {
-      "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
+      "url": "https://arxiv.org/abs/2612.06954",
       "stage": "dropped_source_cap",
-      "reason": "Substantive critique of Anthropic from LessWrong (score 7.64) relevant to regulated AI oversight context."
+      "reason": "Agent evaluation paper (10.99) on LLM recognition of vulnerability signals is substantive agentic research."
     },
     {
-      "url": "https://www.techmeme.com/261206/p6#a261206p6",
+      "url": "https://arxiv.org/abs/2612.06798",
       "stage": "dropped_source_cap",
-      "reason": "High-signal insider threat case study using Claude (score 6.86) with regulatory relevance was dropped by source cap."
+      "reason": "Safety-critical paper (10.99) on LLM-generated CUDA kernel vulnerabilities deserved retention."
     },
     {
-      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "url": "https://arxiv.org/abs/2612.06892",
       "stage": "dropped_source_cap",
-      "reason": "Stanford research on LLM representation sharing (score 4.83) from trusted institution deserves coverage."
+      "reason": "High-relevance RAG failure diagnosis paper (9.99) addresses core LLM+agent reliability issue."
     },
     {
-      "url": "https://echo.ls/dots-cwc/",
-      "stage": "dropped_ttl",
-      "reason": "High-signal narrative about emergent AI behavior (score 10.43) dropped by TTL despite recent cross-day relevance."
+      "url": "https://arxiv.org/abs/2612.07194",
+      "stage": "dropped_source_cap",
+      "reason": "Novel research (9.99) on LLM weight-space programming capabilities is substantive and timely."
     },
     {
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-      "stage": "dropped_ttl",
-      "reason": "Major joint statement from Anthropic and OpenAI on cryptography (score 9.63) is core AI industry news improperly culled by TTL."
+      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "stage": "dropped_source_cap",
+      "reason": "Simon Willison tool release on datasette-llm from trusted source dropped despite score 6.73."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison coverage of major Anthropic/OpenAI cryptography statement (score 8.64) dropped by TTL despite trusted source."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-      "stage": "dropped_keyword",
-      "reason": "Simon Willison technical post on AI agent for data analysis (score 4.71) is on-topic and from trusted source but caught by keyword filter."
-    },
-    {
-      "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
-      "stage": "dropped_keyword",
-      "reason": "Peer-reviewed research on AI-driven scams and consumer vulnerability (score 3.12) has regulatory relevance despite keyword drop."
+      "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+      "stage": "dropped_source_cap",
+      "reason": "Policy think-tank report on agentic AI risks merited retention despite source cap pressure."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-claude-sabotage-allegations/",
-      "reason": "Speculative vendor blog post with inflammatory framing ('sabotage') lacks substantive reporting."
+      "url": "https://twitter.com/game00dev/status/2129709935953076495",
+      "reason": "Casual Twitter commentary on Claude's token usage lacks substantive technical depth for final pipeline."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-pacing-frontier-rsi-delay/",
-      "reason": "MindStudio vendor marketing framed as analysis lacks original reporting or depth."
+      "url": "https://www.techmeme.com/261207/p65#a261207p65",
+      "reason": "Speculative claim about mathematical proofs via Claude lacks verification and reads as hype."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-code-28-use-cases/",
-      "reason": "Listicle of Claude use cases is light marketing content lacking substantive technical or policy insight."
+      "url": "https://www.techmeme.com/261207/p64#a261207p64",
+      "reason": "Stock market reaction news (earnings/delays) is financial narrative unrelated to AI/ML substance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-ship-desktop-apps-feature/",
-      "reason": "MindStudio product feature explainer is vendor-adjacent promotional content."
+      "url": "https://www.techmeme.com/261208/p3#a261208p3",
+      "reason": "Nvidia chip smuggling story is geopolitical/regulatory news, not AI research or product content."
     },
     {
-      "url": "https://www.techmeme.com/261206/p3#a261206p3",
-      "reason": "Meta's compliance with Australian social media ban is regulatory but not AI-focused; low signal for AI pipeline."
+      "url": "https://www.mindstudio.ai/blog/flung-8b-benchmark-performance/",
+      "reason": "Vendor blog post benchmarking third-party model is light promotional content lacking depth."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/free-llm-models-reverse-engineering-privacy/",
+      "reason": "Generic tutorial-style vendor content on model selection lacks substantive technical contribution."
     }
   ]
 }
