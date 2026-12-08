@@ -1,72 +1,98 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.07324",
-      "stage": "dropped_source_cap",
-      "reason": "High-scoring (11.99) substantive RAG paper from trusted arXiv source deserved retention despite source cap."
+      "url": "https://arxiv.org/abs/2611.37500",
+      "stage": "dropped_ttl",
+      "reason": "High-quality agent security research on authorization bypass deserves retention despite TTL filtering."
     },
     {
-      "url": "https://arxiv.org/abs/2605.29491",
-      "stage": "dropped_source_cap",
-      "reason": "High-scoring (11.99) research on LLM robustness and inverse scaling from arXiv merited keeping."
+      "url": "https://arxiv.org/abs/2612.04826",
+      "stage": "dropped_ttl",
+      "reason": "Substantive agent safety work on tool permission escaping from arXiv cs.AI, relevant for regulated environments."
     },
     {
-      "url": "https://arxiv.org/abs/2612.06954",
+      "url": "https://arxiv.org/abs/2606.11456",
       "stage": "dropped_source_cap",
-      "reason": "Agent evaluation paper (10.99) on LLM recognition of vulnerability signals is substantive agentic research."
+      "reason": "arXiv research on AI coding agents and research homogenization—core agent ML content unfairly source-capped."
     },
     {
-      "url": "https://arxiv.org/abs/2612.06798",
+      "url": "https://arxiv.org/abs/2611.18359",
       "stage": "dropped_source_cap",
-      "reason": "Safety-critical paper (10.99) on LLM-generated CUDA kernel vulnerabilities deserved retention."
+      "reason": "High-scoring (13.81) arXiv work on agentic robotics from trusted source, substantive research merit despite cap."
     },
     {
-      "url": "https://arxiv.org/abs/2612.06892",
+      "url": "https://arxiv.org/abs/2606.13707",
       "stage": "dropped_source_cap",
-      "reason": "High-relevance RAG failure diagnosis paper (9.99) addresses core LLM+agent reliability issue."
+      "reason": "arXiv work on omnimodal agent orchestration—forward-looking agent systems architecture, dropped by source quota."
     },
     {
-      "url": "https://arxiv.org/abs/2612.07194",
+      "url": "https://arxiv.org/abs/2606.24937",
       "stage": "dropped_source_cap",
-      "reason": "Novel research (9.99) on LLM weight-space programming capabilities is substantive and timely."
+      "reason": "\"Hitchhiker's Guide to Agentic AI\" comprehensive foundations work from arXiv—high-signal foundational content."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "url": "https://arxiv.org/abs/2612.11426",
       "stage": "dropped_source_cap",
-      "reason": "Simon Willison tool release on datasette-llm from trusted source dropped despite score 6.73."
+      "reason": "arXiv roadmap on collaborative multi-agent systems—strategic agent research unnecessarily filtered by cap."
     },
     {
-      "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+      "url": "https://arxiv.org/abs/2612.08593",
       "stage": "dropped_source_cap",
-      "reason": "Policy think-tank report on agentic AI risks merited retention despite source cap pressure."
+      "reason": "LiveWorldBench evaluates frontier agents in real-time environments—key empirical benchmark work dropped."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10165",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv platform for agentic science verification stacks—infrastructure work for agent evaluation systems."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.08102",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv work on automating low-code RAG operations via agent diagnosis—practical agent deployment relevance."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://twitter.com/game00dev/status/2129709935953076495",
-      "reason": "Casual Twitter commentary on Claude's token usage lacks substantive technical depth for final pipeline."
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+      "reason": "Copyright settlement announcement lacks substantive AI/ML content; primarily legal/financial news."
     },
     {
-      "url": "https://www.techmeme.com/261207/p65#a261207p65",
-      "reason": "Speculative claim about mathematical proofs via Claude lacks verification and reads as hype."
+      "url": "https://www.mindstudio.ai/blog/how-to-work-with-modern-coding-agents/",
+      "reason": "Generic best-practices blog post with low information density; editorial rather than research."
     },
     {
-      "url": "https://www.techmeme.com/261207/p64#a261207p64",
-      "reason": "Stock market reaction news (earnings/delays) is financial narrative unrelated to AI/ML substance."
+      "url": "https://www.mindstudio.ai/blog/robotics-hype-vs-reality-yc-paper-club/",
+      "reason": "Opinion piece on hype vs. reality lacks substantive technical contribution or new evidence."
     },
     {
-      "url": "https://www.techmeme.com/261208/p3#a261208p3",
-      "reason": "Nvidia chip smuggling story is geopolitical/regulatory news, not AI research or product content."
+      "url": "https://www.mindstudio.ai/blog/baidu-unlimited-svg-ocr/",
+      "reason": "Low-scoring (2.46) product feature overview; insufficient depth for regulated corporate environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-mtp-speedup-gguf/",
+      "reason": "Low-scoring (2.46) benchmark microblog post; lacks substantial analysis or novel findings."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "reason": "Generic meta-discussion thread; not substantive AI/ML content, editorial human-interest piece."
+    },
+    {
+      "url": "https://wheretoretire.app",
+      "reason": "Personal finance tool unrelated to AI/ML; dropped during filtering but should not have passed initial stages."
+    },
+    {
+      "url": "https://getfrostbyte.dev/?via=hn",
+      "reason": "Linear alternative product launch; vendor marketing tool announcement without technical depth."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/free-ai-reverse-engineering-workflow/",
+      "reason": "Process workflow blog with low technical substance; more editorial than research-grade content."
     },
     {
       "url": "https://www.mindstudio.ai/blog/flung-8b-benchmark-performance/",
-      "reason": "Vendor blog post benchmarking third-party model is light promotional content lacking depth."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/free-llm-models-reverse-engineering-privacy/",
-      "reason": "Generic tutorial-style vendor content on model selection lacks substantive technical contribution."
+      "reason": "Low-scoring (3.46) model benchmark blog; lacks rigor and depth for corporate risk/compliance context."
     }
   ]
 }
