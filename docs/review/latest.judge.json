@@ -3,96 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2611.37500",
-      "stage": "dropped_ttl",
-      "reason": "High-quality agent security research on authorization bypass deserves retention despite TTL filtering."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.04826",
-      "stage": "dropped_ttl",
-      "reason": "Substantive agent safety work on tool permission escaping from arXiv cs.AI, relevant for regulated environments."
-    },
-    {
-      "url": "https://arxiv.org/abs/2606.11456",
+      "url": "https://arxiv.org/abs/2612.09188",
       "stage": "dropped_source_cap",
-      "reason": "arXiv research on AI coding agents and research homogenization—core agent ML content unfairly source-capped."
+      "reason": "High-quality arXiv agents/LLM research on agentic writing and gender bias—substantive and directly relevant to AI product teams."
     },
     {
-      "url": "https://arxiv.org/abs/2611.18359",
+      "url": "https://arxiv.org/abs/2612.11150",
       "stage": "dropped_source_cap",
-      "reason": "High-scoring (13.81) arXiv work on agentic robotics from trusted source, substantive research merit despite cap."
+      "reason": "Novel agentic concept (LLMs as consumers) with score 11.73—frontier research worthy of keeping despite source cap pressure."
     },
     {
-      "url": "https://arxiv.org/abs/2606.13707",
+      "url": "https://arxiv.org/abs/2612.08013",
       "stage": "dropped_source_cap",
-      "reason": "arXiv work on omnimodal agent orchestration—forward-looking agent systems architecture, dropped by source quota."
+      "reason": "EdgeTal on privacy-preserving agentic RAG is substantive enterprise-focused research, not commodity content."
     },
     {
-      "url": "https://arxiv.org/abs/2606.24937",
+      "url": "https://arxiv.org/abs/2612.08873",
       "stage": "dropped_source_cap",
-      "reason": "\"Hitchhiker's Guide to Agentic AI\" comprehensive foundations work from arXiv—high-signal foundational content."
+      "reason": "LLM governance via multi-objective optimization is technical safety/alignment research with clear signal value."
     },
     {
-      "url": "https://arxiv.org/abs/2612.11426",
+      "url": "https://arxiv.org/abs/2612.11019",
       "stage": "dropped_source_cap",
-      "reason": "arXiv roadmap on collaborative multi-agent systems—strategic agent research unnecessarily filtered by cap."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.08593",
-      "stage": "dropped_source_cap",
-      "reason": "LiveWorldBench evaluates frontier agents in real-time environments—key empirical benchmark work dropped."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.10165",
-      "stage": "dropped_source_cap",
-      "reason": "arXiv platform for agentic science verification stacks—infrastructure work for agent evaluation systems."
+      "reason": "CATS for agentic evaluation without rollouts addresses a real bottleneck in agent benchmarking—high signal research."
     },
     {
       "url": "https://arxiv.org/abs/2612.08102",
       "stage": "dropped_source_cap",
-      "reason": "arXiv work on automating low-code RAG operations via agent diagnosis—practical agent deployment relevance."
+      "reason": "Low-code RAG operations automation is production-focused agent research with clear business relevance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37500",
+      "stage": "dropped_ttl",
+      "reason": "Authorization bypass in LLM agents is critical security research that should not expire based on age alone."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.11115",
+      "stage": "dropped_ttl",
+      "reason": "Benchmark Radar—a living database for AI evaluation—is valuable infrastructure research with long-term utility."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04826",
+      "stage": "dropped_ttl",
+      "reason": "MCP tool call scope violations represent emerging security threat in agentic systems; timing-sensitive but substantive."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis of Anthropic developments is trusted commentary from established AI practitioner, worth preserving."
     }
   ],
   "suspect_keeps": [
     {
+      "url": "https://www.techmeme.com/261208/p64#a261208p64",
+      "reason": "Brad Lightcap fundraising news is corporate finance/vendor story, not substantive technical or product AI content."
+    },
+    {
+      "url": "https://www.techmeme.com/261208/p54#a261208p54",
+      "reason": "Microsoft patch Tuesday coverage focuses on vendor release cycle, not AI/agent-specific research or insights."
+    },
+    {
       "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
-      "reason": "Copyright settlement announcement lacks substantive AI/ML content; primarily legal/financial news."
+      "reason": "Copyright settlement announcement is corporate news/legal, tangential to AI product and development."
+    },
+    {
+      "url": "https://ai-circular-economy.com/",
+      "reason": "AI financing bubble commentary is macro-economic hype without technical substance or regulatory clarity."
+    },
+    {
+      "url": "https://www.techmeme.com/261208/p62#a261208p62",
+      "reason": "Nikita Bier startup launch is vendor announcement/press release, marketing-driven rather than research or product insight."
+    },
+    {
+      "url": "https://www.techmeme.com/261208/p60#a261208p60",
+      "reason": "Religious leaders' statement on AI personhood is opinion/policy positioning, not grounded technical or product content."
     },
     {
       "url": "https://www.mindstudio.ai/blog/how-to-work-with-modern-coding-agents/",
-      "reason": "Generic best-practices blog post with low information density; editorial rather than research."
+      "reason": "Generic best practices blog post lacks depth; likely promotional content from vendor platform."
     },
     {
       "url": "https://www.mindstudio.ai/blog/robotics-hype-vs-reality-yc-paper-club/",
-      "reason": "Opinion piece on hype vs. reality lacks substantive technical contribution or new evidence."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/baidu-unlimited-svg-ocr/",
-      "reason": "Low-scoring (2.46) product feature overview; insufficient depth for regulated corporate environment."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-mtp-speedup-gguf/",
-      "reason": "Low-scoring (2.46) benchmark microblog post; lacks substantial analysis or novel findings."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50808749",
-      "reason": "Generic meta-discussion thread; not substantive AI/ML content, editorial human-interest piece."
+      "reason": "High-level opinion piece on robotics hype lacks substantive research or product-specific insight."
     },
     {
       "url": "https://wheretoretire.app",
-      "reason": "Personal finance tool unrelated to AI/ML; dropped during filtering but should not have passed initial stages."
+      "reason": "Financial lifestyle tool is off-topic—not AI/agent/ML research, development, or product relevant to pipeline."
     },
     {
-      "url": "https://getfrostbyte.dev/?via=hn",
-      "reason": "Linear alternative product launch; vendor marketing tool announcement without technical depth."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/free-ai-reverse-engineering-workflow/",
-      "reason": "Process workflow blog with low technical substance; more editorial than research-grade content."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/flung-8b-benchmark-performance/",
-      "reason": "Low-scoring (3.46) model benchmark blog; lacks rigor and depth for corporate risk/compliance context."
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "reason": "Generic burnout discussion thread has no AI/ML substance and belongs in community discussion, not product pipeline."
     }
   ]
 }
