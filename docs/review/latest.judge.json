@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.09188",
+      "url": "https://arxiv.org/abs/2612.12651",
       "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv agents/LLM research on agentic writing and gender bias—substantive and directly relevant to AI product teams."
+      "reason": "High-quality arXiv cs.AI on code hallucinations in LLMs with strong score (12.79) deserves inclusion over source cap."
     },
     {
-      "url": "https://arxiv.org/abs/2612.11150",
+      "url": "https://arxiv.org/abs/2612.12367",
       "stage": "dropped_source_cap",
-      "reason": "Novel agentic concept (LLMs as consumers) with score 11.73—frontier research worthy of keeping despite source cap pressure."
+      "reason": "Substantive agents research on agentic search (MaxSail) from trusted arXiv source with score 11.79."
     },
     {
-      "url": "https://arxiv.org/abs/2612.08013",
+      "url": "https://arxiv.org/abs/2612.12514",
       "stage": "dropped_source_cap",
-      "reason": "EdgeTal on privacy-preserving agentic RAG is substantive enterprise-focused research, not commodity content."
+      "reason": "Direct multi-agent research on failure attribution with score 11.79 from arXiv—core agentic AI content."
     },
     {
-      "url": "https://arxiv.org/abs/2612.08873",
+      "url": "https://arxiv.org/abs/2612.11788",
       "stage": "dropped_source_cap",
-      "reason": "LLM governance via multi-objective optimization is technical safety/alignment research with clear signal value."
+      "reason": "Agentic RAG workflow discovery paper (score 10.79) addresses critical agent pattern composition."
     },
     {
-      "url": "https://arxiv.org/abs/2612.11019",
+      "url": "https://arxiv.org/abs/2611.31312",
       "stage": "dropped_source_cap",
-      "reason": "CATS for agentic evaluation without rollouts addresses a real bottleneck in agent benchmarking—high signal research."
+      "reason": "Safety-critical research on evolutionary AI control from arXiv (score 10.79) relevant to regulated environments."
     },
     {
-      "url": "https://arxiv.org/abs/2612.08102",
+      "url": "https://arxiv.org/abs/2612.11759",
       "stage": "dropped_source_cap",
-      "reason": "Low-code RAG operations automation is production-focused agent research with clear business relevance."
+      "reason": "Healthcare LLM safety benchmarking (score 9.79) addresses compliance-sensitive use case."
     },
     {
-      "url": "https://arxiv.org/abs/2611.37500",
-      "stage": "dropped_ttl",
-      "reason": "Authorization bypass in LLM agents is critical security research that should not expire based on age alone."
+      "url": "https://arxiv.org/abs/2612.12969",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-preserving distillation research (score 9.79) directly relevant to controlled AI deployment."
     },
     {
-      "url": "https://arxiv.org/abs/2609.11115",
-      "stage": "dropped_ttl",
-      "reason": "Benchmark Radar—a living database for AI evaluation—is valuable infrastructure research with long-term utility."
+      "url": "https://arxiv.org/abs/2612.13505",
+      "stage": "dropped_source_cap",
+      "reason": "Auditable chemical discovery with AI agents (score 9.79) demonstrates responsible agentic application."
     },
     {
-      "url": "https://arxiv.org/abs/2612.04826",
-      "stage": "dropped_ttl",
-      "reason": "MCP tool call scope violations represent emerging security threat in agentic systems; timing-sensitive but substantive."
+      "url": "https://arxiv.org/abs/2612.12438",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic AI for autonomous accelerator tuning (score 9.79) shows real-world multi-facility deployment."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison analysis of Anthropic developments is trusted commentary from established AI practitioner, worth preserving."
+      "url": "https://arxiv.org/abs/2612.13673",
+      "stage": "dropped_source_cap",
+      "reason": "Agent evaluation on persuasion/negotiation (score 9.79) addresses behavioral alignment measurement."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.techmeme.com/261208/p64#a261208p64",
-      "reason": "Brad Lightcap fundraising news is corporate finance/vendor story, not substantive technical or product AI content."
+      "url": "https://www.techmeme.com/261209/p44#a261209p44",
+      "reason": "Speculative reporting on cryptanalysis costs lacks verified sourcing and is not substantive technical content."
     },
     {
-      "url": "https://www.techmeme.com/261208/p54#a261208p54",
-      "reason": "Microsoft patch Tuesday coverage focuses on vendor release cycle, not AI/agent-specific research or insights."
-    },
-    {
-      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
-      "reason": "Copyright settlement announcement is corporate news/legal, tangential to AI product and development."
-    },
-    {
-      "url": "https://ai-circular-economy.com/",
-      "reason": "AI financing bubble commentary is macro-economic hype without technical substance or regulatory clarity."
-    },
-    {
-      "url": "https://www.techmeme.com/261208/p62#a261208p62",
-      "reason": "Nikita Bier startup launch is vendor announcement/press release, marketing-driven rather than research or product insight."
-    },
-    {
-      "url": "https://www.techmeme.com/261208/p60#a261208p60",
-      "reason": "Religious leaders' statement on AI personhood is opinion/policy positioning, not grounded technical or product content."
+      "url": "https://www.mindstudio.ai/blog/ai-predictions-2027/",
+      "reason": "Generic year-ahead predictions from vendor blog lack specificity and appear promotional."
     },
     {
       "url": "https://www.mindstudio.ai/blog/how-to-work-with-modern-coding-agents/",
-      "reason": "Generic best practices blog post lacks depth; likely promotional content from vendor platform."
+      "reason": "Vendor best-practices post from non-technical source; low signal for regulated corporate pipeline."
     },
     {
       "url": "https://www.mindstudio.ai/blog/robotics-hype-vs-reality-yc-paper-club/",
-      "reason": "High-level opinion piece on robotics hype lacks substantive research or product-specific insight."
+      "reason": "Blog commentary on robotics hype with no primary research or data; marketing-adjacent tone."
     },
     {
-      "url": "https://wheretoretire.app",
-      "reason": "Financial lifestyle tool is off-topic—not AI/agent/ML research, development, or product relevant to pipeline."
+      "url": "https://elm-lang.org/news/proofs-for-free",
+      "reason": "Elm language announcement unrelated to AI/ML/agents; off-topic in AI-focused pipeline."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50820868",
+      "reason": "Generic meta-discussion (Ask HN on writing) lacks AI relevance and low information value."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/google-sleep-phase-ai-memory/",
+      "reason": "Vendor blog speculation on Google's memory techniques lacks verification and appears clickbait."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/granite-docling-v2-benchmark-test/",
+      "reason": "Benchmarking blog from vendor; promotional content testing their own use case."
     },
     {
       "url": "https://news.ycombinator.com/item?id=50808749",
-      "reason": "Generic burnout discussion thread has no AI/ML substance and belongs in community discussion, not product pipeline."
+      "reason": "Meta discussion (Ask HN: burnout) completely off-topic for AI product pipeline."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/nvidia-rtx-spark-desktop-review/",
+      "reason": "Hardware comparison blog post without AI-specific insights; appears promotional/commercial."
     }
   ]
 }
