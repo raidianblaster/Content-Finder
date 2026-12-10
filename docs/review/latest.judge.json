@@ -3,96 +3,80 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.12651",
+      "url": "https://arxiv.org/abs/2612.10139",
       "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv cs.AI on code hallucinations in LLMs with strong score (12.79) deserves inclusion over source cap."
+      "reason": "High-signal agents paper on AI-generated PDF documents from trusted arXiv source with score 10.97, clearly relevant to agentic AI pipeline."
     },
     {
-      "url": "https://arxiv.org/abs/2612.12367",
+      "url": "https://arxiv.org/abs/2612.13974",
       "stage": "dropped_source_cap",
-      "reason": "Substantive agents research on agentic search (MaxSail) from trusted arXiv source with score 11.79."
+      "reason": "Agent verification paper on provenance-guided checks, score 9.97, substantive technical contribution from arXiv on agent safety."
     },
     {
-      "url": "https://arxiv.org/abs/2612.12514",
+      "url": "https://arxiv.org/abs/2612.14701",
       "stage": "dropped_source_cap",
-      "reason": "Direct multi-agent research on failure attribution with score 11.79 from arXiv—core agentic AI content."
+      "reason": "Agent-era data sharing paradigm paper, score 8.97, directly addresses emerging agentic AI infrastructure needs."
     },
     {
-      "url": "https://arxiv.org/abs/2612.11788",
+      "url": "https://arxiv.org/abs/2612.15066",
       "stage": "dropped_source_cap",
-      "reason": "Agentic RAG workflow discovery paper (score 10.79) addresses critical agent pattern composition."
+      "reason": "Large-scale bilingual LLM safety alignment dataset, score 8.97, substantive contribution to agent safety from arXiv."
     },
     {
-      "url": "https://arxiv.org/abs/2611.31312",
+      "url": "https://arxiv.org/abs/2612.15388",
       "stage": "dropped_source_cap",
-      "reason": "Safety-critical research on evolutionary AI control from arXiv (score 10.79) relevant to regulated environments."
+      "reason": "Neurosymbolic foundation for trustworthy autonomous agents, score 8.97, core technical paper on agent reliability."
     },
     {
-      "url": "https://arxiv.org/abs/2612.11759",
+      "url": "https://arxiv.org/abs/2612.14080",
       "stage": "dropped_source_cap",
-      "reason": "Healthcare LLM safety benchmarking (score 9.79) addresses compliance-sensitive use case."
+      "reason": "Agent intent verification via goal-conditioned world models, score 7.97, addresses critical agent safety concern."
     },
     {
-      "url": "https://arxiv.org/abs/2612.12969",
+      "url": "https://arxiv.org/abs/2612.14735",
       "stage": "dropped_source_cap",
-      "reason": "Safety-preserving distillation research (score 9.79) directly relevant to controlled AI deployment."
+      "reason": "Agent swarm governance via peer prediction, score 8.97, substantive technical work on multi-agent systems."
     },
     {
-      "url": "https://arxiv.org/abs/2612.13505",
+      "url": "https://arxiv.org/abs/2612.15283",
       "stage": "dropped_source_cap",
-      "reason": "Auditable chemical discovery with AI agents (score 9.79) demonstrates responsible agentic application."
+      "reason": "AI agents writing GPU molecular dynamics engine, score 8.97, concrete example of agents performing scientific code generation."
     },
     {
-      "url": "https://arxiv.org/abs/2612.12438",
+      "url": "https://arxiv.org/abs/2611.35868",
       "stage": "dropped_source_cap",
-      "reason": "Agentic AI for autonomous accelerator tuning (score 9.79) shows real-world multi-facility deployment."
+      "reason": "DeltaScience benchmarking AI agents on real scientific problems, score 8.97, timely evaluation framework for agent capability."
     },
     {
-      "url": "https://arxiv.org/abs/2612.13673",
+      "url": "https://arxiv.org/abs/2612.13082",
       "stage": "dropped_source_cap",
-      "reason": "Agent evaluation on persuasion/negotiation (score 9.79) addresses behavioral alignment measurement."
+      "reason": "OpticsLab: agents running actual laboratory experiments, score 8.97, high-signal demonstration of embodied agent capability."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.techmeme.com/261209/p44#a261209p44",
-      "reason": "Speculative reporting on cryptanalysis costs lacks verified sourcing and is not substantive technical content."
+      "url": "https://www.techmeme.com/261210/p6#a261210p6",
+      "reason": "Oolka Series B funding announcement is vendor/funding news, not technical AI/agents content."
+    },
+    {
+      "url": "https://www.techmeme.com/261209/p66#a261209p66",
+      "reason": "Mattel toy safety denial is tangential corporate news unrelated to AI agents or substantive ML advances."
     },
     {
       "url": "https://www.mindstudio.ai/blog/ai-predictions-2027/",
-      "reason": "Generic year-ahead predictions from vendor blog lack specificity and appear promotional."
+      "reason": "Generic listicle on AI predictions is low-substance hype marketing from vendor blog."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/how-to-work-with-modern-coding-agents/",
-      "reason": "Vendor best-practices post from non-technical source; low signal for regulated corporate pipeline."
+      "url": "https://www.mindstudio.ai/blog/anthropic-skills-vs-agents/",
+      "reason": "Vendor marketing blog post comparing Anthropic features lacks technical depth or original research."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/robotics-hype-vs-reality-yc-paper-club/",
-      "reason": "Blog commentary on robotics hype with no primary research or data; marketing-adjacent tone."
+      "url": "https://www.mindstudio.ai/blog/ai-agent-permissions-safety/",
+      "reason": "Generic how-to guide on agent permissions is promotional content from MindStudio marketing blog."
     },
     {
-      "url": "https://elm-lang.org/news/proofs-for-free",
-      "reason": "Elm language announcement unrelated to AI/ML/agents; off-topic in AI-focused pipeline."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50820868",
-      "reason": "Generic meta-discussion (Ask HN on writing) lacks AI relevance and low information value."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/google-sleep-phase-ai-memory/",
-      "reason": "Vendor blog speculation on Google's memory techniques lacks verification and appears clickbait."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/granite-docling-v2-benchmark-test/",
-      "reason": "Benchmarking blog from vendor; promotional content testing their own use case."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50808749",
-      "reason": "Meta discussion (Ask HN: burnout) completely off-topic for AI product pipeline."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/nvidia-rtx-spark-desktop-review/",
-      "reason": "Hardware comparison blog post without AI-specific insights; appears promotional/commercial."
+      "url": "https://www.techmeme.com/261209/p66#a261209p66",
+      "reason": "Mattel/OpenAI toy collaboration denial is corporate PR unrelated to agentic AI research or deployment."
     }
   ]
 }
