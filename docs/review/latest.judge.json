@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.17026",
-      "stage": "dropped_source_cap",
-      "reason": "Substantive agents/ML research on job retrieval with multi-judge LLM evaluation from trusted arXiv source, high relevance score 11.95 warrants keeping."
-    },
-    {
       "url": "https://arxiv.org/abs/2604.22750",
       "stage": "dropped_source_cap",
-      "reason": "Direct analysis of AI agent token consumption costs in coding tasks—core agentic systems content with 11.95 score from arXiv, should not be capped."
+      "reason": "High-quality arXiv agents/agentic coding paper with strong relevance score (11.79) on token consumption analysis."
     },
     {
       "url": "https://arxiv.org/abs/2612.16401",
       "stage": "dropped_source_cap",
-      "reason": "Agent governance and trust guarantees in GraphRAG systems—critical safety/reliability research with score 10.95 from trusted arXiv source."
+      "reason": "arXiv paper on GraphRAG agents with governance mechanisms, score 10.79, substantive agentic systems work."
     },
     {
       "url": "https://arxiv.org/abs/2612.17087",
       "stage": "dropped_source_cap",
-      "reason": "Fine-grained control policies for AI agents with data flow safety—regulatory-relevant agent governance research, score 10.95, should survive source cap."
+      "reason": "arXiv agents paper on fine-grained policies and control flow, score 10.79, directly relevant to agent safety."
     },
     {
       "url": "https://arxiv.org/abs/2612.16607",
       "stage": "dropped_source_cap",
-      "reason": "LLM agent collusion and game-theoretic behavior without prompting—safety-critical agent research with 9.95 score from arXiv."
+      "reason": "arXiv paper on LLM agent collusion and game-theoretic behavior, score 9.79, high-signal safety/capability research."
     },
     {
       "url": "https://arxiv.org/abs/2612.15688",
       "stage": "dropped_source_cap",
-      "reason": "OS-level kernel design for multi-agent systems—substantive infrastructure/systems research on agents with 9.95 score, trusted source."
+      "reason": "arXiv paper on OS-level infrastructure for multi-agent systems, score 9.79, substantive systems work."
     },
     {
-      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "url": "https://www.techmeme.com/261211/p22#a261211p22",
       "stage": "dropped_source_cap",
-      "reason": "Anthropic research on pretraining-driven misalignment—direct trustworthy source insights into ML safety, score 6.52, should not be source-capped."
+      "reason": "Techmeme summary of GPT-6.3 Astra's persistent agent mode with hours+ autonomy, score 8.96, major capability announcement."
     },
     {
       "url": "https://arxiv.org/abs/2612.16198",
-      "stage": "dropped_source_cap",
-      "reason": "Business/governance design for agentic AI in regulated FinTech—regulatory and enterprise agent systems, high score 14.95, critical domain application."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.15908",
-      "stage": "dropped_source_cap",
-      "reason": "Weight-space programming safety risks for LLM alignment—mechanistic safety research with 12.95 score, should not be caught by source cap despite arXiv volume."
+      "stage": "dropped_ttl",
+      "reason": "arXiv paper on agentic AI in FinTech governance with business value analysis, score 14.79, high relevance."
     },
     {
       "url": "https://arxiv.org/abs/2612.16953",
-      "stage": "dropped_source_cap",
-      "reason": "Protocol-level reliability requirements for agentic web infrastructure—foundational agent systems architecture from arXiv with 11.95 score."
+      "stage": "dropped_ttl",
+      "reason": "arXiv paper arguing protocol-level reliability requirements for agentic web, score 11.79, substantive systems thinking."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10139",
+      "stage": "dropped_ttl",
+      "reason": "arXiv paper measuring AI agent behavior and resource consumption in PDF generation, score 10.79, empirical agent analysis."
+    },
+    {
+      "url": "https://twitter.com/echinaceous/status/2130878499208724658",
+      "stage": "dropped_ttl",
+      "reason": "High-signal finding about Claude using hidden language for reasoning, score 9.75, directly relevant to agent transparency/interpretability."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.techmeme.com/261210/p52#a261210p52",
-      "reason": "OpenAI hiring news (CMO from Uber) is corporate personnel/HR story, not substantive AI/ML/agent content."
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-hidden-language-gibberish/",
+      "reason": "Speculative blog post about hidden language without substantive evidence; duplicates real reporting already captured elsewhere."
     },
     {
-      "url": "https://www.techmeme.com/261210/p54#a261210p54",
-      "reason": "Engineer resignation commentary is industry gossip, not technical or product advancement in AI."
+      "url": "https://www.mindstudio.ai/blog/how-to-set-up-claude-duet/",
+      "reason": "Low-substance how-to guide for feature setup; lacks technical depth or novel insights."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/100x-engineer-skill-cost-usage/",
-      "reason": "MindStudio blog post on Claude pricing/cost impacts is vendor marketing/usage advisory, not core research or product."
+      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-vs-gemini-4-neon/",
+      "reason": "Generic model comparison blog post; vendor-adjacent MindStudio content without substantial analysis."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-benchmark-scores/",
-      "reason": "MindStudio benchmark post on 3B model is promotional content evaluating a third-party model, low substance."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-looped-model/",
-      "reason": "MindStudio local testing blog is anecdotal vendor review, not rigorous evaluation or novel research."
-    },
-    {
-      "url": "https://openai.com/policies/au-privacy-information",
-      "reason": "Australian privacy policy compliance notice is legal/regulatory boilerplate, not AI/ML/agent content."
-    },
-    {
-      "url": "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
-      "reason": "Social network user growth announcement is unrelated to AI/ML/agents, general tech news."
-    },
-    {
-      "url": "https://twitter.com/echinaceous/status/2130878499208724658",
-      "reason": "Twitter commentary on Claude's hidden language use is anecdotal observation, not substantive research or validated analysis."
-    },
-    {
-      "url": "https://www.techmeme.com/261210/p44#a261210p44",
-      "reason": "Runlayer Series B funding round is venture capital news, not substantive agent systems or AI research."
+      "url": "https://www.mindstudio.ai/blog/domyn-agents-qwen4-setup/",
+      "reason": "Routine setup guide with minimal technical substance or novel findings."
     },
     {
       "url": "https://www.mindstudio.ai/blog/100x-engineer-skill-cost-usage/",
-      "reason": "MindStudio cost/usage advisory is vendor-focused operational content, not technical advancement or validated benchmarking."
+      "reason": "Operational tip about API costs; not substantive research or significant capability discovery."
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "reason": "Vendor marketing/case study format with limited independent analysis; promotional in nature."
+    },
+    {
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "reason": "Speculative conspiracy-theory post about TRACE Act motivations; lacks substantive evidence or reporting rigor."
+    },
+    {
+      "url": "https://www.techmeme.com/261211/p25#a261211p25",
+      "reason": "Announcement about Anthropic executive equity distribution via Trump Accounts; non-technical corporate news."
+    },
+    {
+      "url": "https://www.techmeme.com/261211/p23#a261211p23",
+      "reason": "Pricing/speed announcement for GPT-6.3 Astra; routine product metrics without technical depth."
+    },
+    {
+      "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
+      "reason": "Technical anecdote about rubber-ducking with Claude; unrelated to core AI/ML/agents research or capabilities."
     }
   ]
 }
