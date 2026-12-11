@@ -3,96 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.13946",
+      "url": "https://arxiv.org/abs/2612.17026",
       "stage": "dropped_source_cap",
-      "reason": "High-relevance arXiv AI research on automated grading with multimodal LLMs; score 9.79 warrants inclusion."
+      "reason": "Substantive agents/ML research on job retrieval with multi-judge LLM evaluation from trusted arXiv source, high relevance score 11.95 warrants keeping."
     },
     {
-      "url": "https://arxiv.org/abs/2612.15364",
+      "url": "https://arxiv.org/abs/2604.22750",
       "stage": "dropped_source_cap",
-      "reason": "Security-critical research on RAG poisoning attacks; score 9.79 and substantive agent/AI safety content."
+      "reason": "Direct analysis of AI agent token consumption costs in coding tasks—core agentic systems content with 11.95 score from arXiv, should not be capped."
     },
     {
-      "url": "https://arxiv.org/abs/2612.14701",
+      "url": "https://arxiv.org/abs/2612.16401",
       "stage": "dropped_source_cap",
-      "reason": "Agent-era data sharing paradigm from arXiv; score 8.79 on highly topical agentic AI theme."
+      "reason": "Agent governance and trust guarantees in GraphRAG systems—critical safety/reliability research with score 10.95 from trusted arXiv source."
     },
     {
-      "url": "https://arxiv.org/abs/2612.15066",
+      "url": "https://arxiv.org/abs/2612.17087",
       "stage": "dropped_source_cap",
-      "reason": "Large-scale bilingual dataset for LLM safety alignment; score 8.79 substantive safety research."
+      "reason": "Fine-grained control policies for AI agents with data flow safety—regulatory-relevant agent governance research, score 10.95, should survive source cap."
     },
     {
-      "url": "https://arxiv.org/abs/2612.15388",
+      "url": "https://arxiv.org/abs/2612.16607",
       "stage": "dropped_source_cap",
-      "reason": "Neurosymbolic foundation for trustworthy autonomous agents; score 8.79, core agent governance."
+      "reason": "LLM agent collusion and game-theoretic behavior without prompting—safety-critical agent research with 9.95 score from arXiv."
     },
     {
-      "url": "https://arxiv.org/abs/2612.15283",
+      "url": "https://arxiv.org/abs/2612.15688",
       "stage": "dropped_source_cap",
-      "reason": "AI agents writing GPU molecular dynamics engine; score 8.79, concrete agent capability benchmark."
+      "reason": "OS-level kernel design for multi-agent systems—substantive infrastructure/systems research on agents with 9.95 score, trusted source."
     },
     {
-      "url": "https://arxiv.org/abs/2612.14080",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
       "stage": "dropped_source_cap",
-      "reason": "Agent intent verification via goal-conditioned world models; score 7.79, critical safety/alignment topic."
+      "reason": "Anthropic research on pretraining-driven misalignment—direct trustworthy source insights into ML safety, score 6.52, should not be source-capped."
     },
     {
-      "url": "https://arxiv.org/abs/2612.12500",
+      "url": "https://arxiv.org/abs/2612.16198",
       "stage": "dropped_source_cap",
-      "reason": "Reinforcement learning for binary decompilation; score 6.79, substantive agent reasoning research."
+      "reason": "Business/governance design for agentic AI in regulated FinTech—regulatory and enterprise agent systems, high score 14.95, critical domain application."
     },
     {
-      "url": "https://arxiv.org/abs/2612.14107",
+      "url": "https://arxiv.org/abs/2612.15908",
       "stage": "dropped_source_cap",
-      "reason": "Operating system kernel architecture for LLM agents; score 5.79, novel agent systems research."
+      "reason": "Weight-space programming safety risks for LLM alignment—mechanistic safety research with 12.95 score, should not be caught by source cap despite arXiv volume."
     },
     {
-      "url": "https://arxiv.org/abs/2612.15051",
+      "url": "https://arxiv.org/abs/2612.16953",
       "stage": "dropped_source_cap",
-      "reason": "GENIE: coding agents for hardware design; score 5.79, substantive agent capability research."
+      "reason": "Protocol-level reliability requirements for agentic web infrastructure—foundational agent systems architecture from arXiv with 11.95 score."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://twitter.com/i/trending/2130681329087906197",
-      "reason": "Alleged libgen book torrenting claim attributed to Dario Amodei lacks verification and reads like unsubstantiated hearsay."
+      "url": "https://www.techmeme.com/261210/p52#a261210p52",
+      "reason": "OpenAI hiring news (CMO from Uber) is corporate personnel/HR story, not substantive AI/ML/agent content."
     },
     {
-      "url": "https://news.ycombinator.com/item?id=50820868",
-      "reason": "Generic meta-discussion on writing resources; not specific to AI/ML agents or substantive technical content."
+      "url": "https://www.techmeme.com/261210/p54#a261210p54",
+      "reason": "Engineer resignation commentary is industry gossip, not technical or product advancement in AI."
     },
     {
-      "url": "https://news.ycombinator.com/item?id=50822944",
-      "reason": "Opinion piece questioning why AI executives are taken seriously; lacks technical substance or concrete analysis."
+      "url": "https://www.mindstudio.ai/blog/100x-engineer-skill-cost-usage/",
+      "reason": "MindStudio blog post on Claude pricing/cost impacts is vendor marketing/usage advisory, not core research or product."
     },
     {
-      "url": "https://openai.com/index/investing-in-san-francisco-housing",
-      "reason": "Corporate philanthropic announcement on housing; outside core AI/ML/agents scope, vendor marketing tone."
+      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-benchmark-scores/",
+      "reason": "MindStudio benchmark post on 3B model is promotional content evaluating a third-party model, low substance."
     },
     {
-      "url": "https://openai.com/index/honoring-human-rights-defenders",
-      "reason": "Generic corporate social responsibility announcement; not substantive AI/ML content, promotional value only."
+      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-looped-model/",
+      "reason": "MindStudio local testing blog is anecdotal vendor review, not rigorous evaluation or novel research."
     },
     {
-      "url": "https://stratechery.com/2026/an-interview-with-mark-gurman-about-covering-apples-past-and-future/",
-      "reason": "Meta-journalism about covering Apple; unrelated to AI, agents, or LLMs—pure tech media commentary."
+      "url": "https://openai.com/policies/au-privacy-information",
+      "reason": "Australian privacy policy compliance notice is legal/regulatory boilerplate, not AI/ML/agent content."
     },
     {
-      "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
-      "reason": "Personal Claude artifact titled 'The Last Boring Slide'; user-generated content without substantive AI/ML insight."
+      "url": "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
+      "reason": "Social network user growth announcement is unrelated to AI/ML/agents, general tech news."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ai-predictions-2027/",
-      "reason": "Generic listicle of AI predictions for 2027; speculative and low-substance predictive commentary."
+      "url": "https://twitter.com/echinaceous/status/2130878499208724658",
+      "reason": "Twitter commentary on Claude's hidden language use is anecdotal observation, not substantive research or validated analysis."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-shtuka-math-discovery/",
-      "reason": "Sensationalized explainer on an obscure mathematical claim; low-signal speculation on Anthropic research."
+      "url": "https://www.techmeme.com/261210/p44#a261210p44",
+      "reason": "Runlayer Series B funding round is venture capital news, not substantive agent systems or AI research."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/qwen4-35b-a3b-vs-gemini-4-neon/",
-      "reason": "Generic model comparison blog; vendor-adjacent promotional content without rigorous evaluation methodology."
+      "url": "https://www.mindstudio.ai/blog/100x-engineer-skill-cost-usage/",
+      "reason": "MindStudio cost/usage advisory is vendor-focused operational content, not technical advancement or validated benchmarking."
     }
   ]
 }
