@@ -17,7 +17,7 @@ def test_fetch_rss_uses_httpx_timeout_and_parses_response_bytes(monkeypatch):
         def raise_for_status(self) -> None:
             calls["raise_for_status"] = True
 
-    def fake_get(url, *, headers, timeout):
+    def fake_get(url, *, headers, timeout, follow_redirects=False):
         calls["url"] = url
         calls["headers"] = headers
         calls["timeout"] = timeout

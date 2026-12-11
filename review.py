@@ -277,7 +277,7 @@ def _render_card(
   </div>'''
 
 
-def _render_fetch_status(fetch_status: list) -> str:
+def _render_fetch_status(fetch_status: list, stale_sources: "list | None" = None) -> str:
     """Summarise per-source fetch outcomes for the page header.
 
     Surfaces failed feeds by name + error so a silently-broken source is not
@@ -293,8 +293,14 @@ def _render_fetch_status(fetch_status: list) -> str:
         f"Feeds: {len(ok)}/{len(fetch_status)} ok · "
         f"{len(failed)} failed · {total_items} items fetched"
     )
+    stale_html = ""
+    if stale_sources:
+        stale_html = (
+            f'\n  <p class="fetch-stale">No items in 14+ runs: '
+            f'{_esc(", ".join(stale_sources))}</p>'
+        )
     if not failed:
-        return f'<div class="fetch-status ok">{_esc(summary)}</div>'
+        return f'<div class="fetch-status ok">{_esc(summary)}{stale_html}</div>'
     rows = "\n".join(
         f'    <li><code>{_esc(s.get("source", "") or "?")}</code> — '
         f'{_esc(s.get("error", "") or "error")}</li>'
@@ -302,7 +308,7 @@ def _render_fetch_status(fetch_status: list) -> str:
     )
     return (
         f'<div class="fetch-status has-failures">{_esc(summary)}\n'
-        f'  <ul class="fetch-failures">\n{rows}\n  </ul>\n'
+        f'  <ul class="fetch-failures">\n{rows}\n  </ul>{stale_html}\n'
         f'</div>'
     )
 
@@ -749,7 +755,9 @@ def render(log: dict, judge: dict | None = None) -> str:
     sections_html = [s for s in sections_html if s]
 
     pipeline_line = " · ".join(f"{k}: {v}" for k, v in pipeline.items())
-    fetch_status_html = _render_fetch_status(log.get("fetch_status", []))
+    fetch_status_html = _render_fetch_status(
+        log.get("fetch_status", []), log.get("stale_sources")
+    )
 
     js = JS_TEMPLATE % {
         "date_json": json.dumps(date),
