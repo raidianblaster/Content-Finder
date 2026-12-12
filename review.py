@@ -26,6 +26,9 @@ STAGES = [
      "Cut because we already showed this story on a prior day."),
     ("dropped_dedupe", "Dropped: Dedupe",
      "Cut as a duplicate of another item in the same run."),
+    ("exa_trial_final", "Exa trial — would have been kept",
+     "From the Exa search trial. Not in today's digest: the pipeline would "
+     "have kept these if Exa were live. Mark keep if you'd want them."),
     ("dropped_keyword", "Dropped: Keyword filter",
      "Cut because the title + summary contained no scored keywords. "
      "Voluminous — skim, don't read every one."),
@@ -39,6 +42,7 @@ STAGE_SHORT_LABELS = {
     "dropped_ttl": "TTL",
     "dropped_dedupe": "dedupe",
     "dropped_keyword": "keyword filter",
+    "exa_trial_final": "Exa trial",
 }
 
 

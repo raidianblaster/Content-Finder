@@ -55,13 +55,15 @@ def build_judge_prompt(log: dict, max_items: int = 60) -> str:
     kw_drops = [{**it, "stage": "dropped_keyword"} for it in kw_candidates]
 
     final_items = [{**it, "stage": "final"} for it in log.get("final", [])]
+    trial_items = [{**it, "stage": "exa_trial"}
+                   for it in log.get("exa_trial_final") or []]
 
-    combined = other_drops + final_items + kw_drops
+    combined = other_drops + final_items + trial_items + kw_drops
     if len(combined) > max_items:
         # Trim from kw_drops (lowest priority) first.
         trim = len(combined) - max_items
         kw_drops = kw_drops[:-trim] if trim < len(kw_drops) else []
-        combined = other_drops + final_items + kw_drops
+        combined = other_drops + final_items + trial_items + kw_drops
 
     fields = ["url", "title", "source", "score", "age_days", "stage"]
     items_json = json.dumps(
@@ -72,6 +74,33 @@ def build_judge_prompt(log: dict, max_items: int = 60) -> str:
         f"Date: {log.get('date', 'unknown')}\n"
         f"Items to review ({len(combined)} total):\n{items_json}"
     )
+
+
+EXA_TRIAL_NOTE = """
+
+Some items have stage "exa_trial": articles from a search source on trial, which the pipeline would have kept if the source were live. They are NOT in today's digest. Judge each as you would a final item: list it under suspect_keeps if it should not have been kept."""
+
+
+def build_judge_system(log: dict) -> str:
+    """System prompt for this log. Identical to JUDGE_SYSTEM unless the log
+    carries Exa trial items, so runs without the trial are unchanged."""
+    if log.get("exa_trial_final"):
+        return JUDGE_SYSTEM + EXA_TRIAL_NOTE
+    return JUDGE_SYSTEM
+
+
+def split_trial_flags(result: dict, log: dict) -> dict:
+    """Move suspect_keeps that point at Exa trial items into suspect_trial,
+    so trial verdicts never mix with verdicts on the published digest."""
+    trial_urls = {it.get("url") for it in log.get("exa_trial_final") or []}
+    if not trial_urls:
+        return result
+    keeps = result.get("suspect_keeps", [])
+    return {
+        **result,
+        "suspect_keeps": [e for e in keeps if e.get("url") not in trial_urls],
+        "suspect_trial": [e for e in keeps if e.get("url") in trial_urls],
+    }
 
 
 def parse_judge_response(text: str) -> dict:
@@ -142,11 +171,11 @@ def run_judge(
         trace_path=root / "docs" / "logs" / "traces.jsonl",
         model="claude-haiku-4-5-20251001",
         max_tokens=4096,
-        system=JUDGE_SYSTEM,
+        system=build_judge_system(log),
         messages=[{"role": "user", "content": user_content}],
     )
     raw = msg.content[0].text
-    result = parse_judge_response(raw)
+    result = split_trial_flags(parse_judge_response(raw), log)
     print(
         f"[judge] {len(result['suspect_drops'])} suspect_drops, "
         f"{len(result['suspect_keeps'])} suspect_keeps",
@@ -161,6 +190,8 @@ def run_judge(
             "judge_prompt_version": JUDGE_PROMPT_VERSION,
             "suspect_drops": result["suspect_drops"],
             "suspect_keeps": result["suspect_keeps"],
+            **({"suspect_trial": result["suspect_trial"]}
+               if "suspect_trial" in result else {}),
         },
         ensure_ascii=False, indent=2,
     )

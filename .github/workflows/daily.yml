@@ -51,6 +51,8 @@ jobs:
       - name: Generate digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional. Unset = no Exa calls; sources.yml decides shadow or live.
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
         run: |
           mkdir -p docs/archive
           python content_finder.py \

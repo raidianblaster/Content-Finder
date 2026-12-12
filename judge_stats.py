@@ -203,6 +203,49 @@ def format_report(data: dict, *, top: int | None = 10,
     return "\n".join(out)
 
 
+def _clear(kept: int, flagged: int) -> dict:
+    rate = round((kept - flagged) / kept, 3) if kept else None
+    return {"kept": kept, "flagged": flagged, "clear_rate": rate}
+
+
+def exa_trial_summary(root: "str | Path") -> dict:
+    """Exa trial vs curated sources: how often the judge clears each.
+
+    Reads each day's filter log (docs/logs) for the items kept in the digest
+    and the Exa trial items that would have been kept, and that day's judge
+    report (docs/review) for the URLs it flagged as suspect keeps. Only days
+    that ran the trial and have a judge report count. The promotion bar
+    (ROADMAP 4.x) is an Exa clear rate within 10% of the curated one.
+    """
+    root = Path(root)
+    log_dir, review_dir = root / "docs" / "logs", root / "docs" / "review"
+    stamps = sorted(
+        p.name[:10] for p in log_dir.glob("*.json")
+        if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", p.name)
+    ) if log_dir.is_dir() else []
+    cur_kept = cur_flag = exa_kept = exa_flag = n_days = 0
+    for stamp in stamps:
+        try:
+            log = json.loads((log_dir / f"{stamp}.json").read_text())
+            report = json.loads((review_dir / f"{stamp}.judge.json").read_text())
+        except (OSError, ValueError):
+            continue
+        trial = log.get("exa_trial_final")
+        if not trial:
+            continue
+        flagged = {e.get("url") for key in ("suspect_keeps", "suspect_trial")
+                   for e in _entries(report, key)}
+        final_urls = [it.get("url") for it in log.get("final", [])]
+        trial_urls = [it.get("url") for it in trial]
+        cur_kept += len(final_urls)
+        cur_flag += sum(1 for u in final_urls if u in flagged)
+        exa_kept += len(trial_urls)
+        exa_flag += sum(1 for u in trial_urls if u in flagged)
+        n_days += 1
+    return {"days": n_days, "curated": _clear(cur_kept, cur_flag),
+            "exa": _clear(exa_kept, exa_flag)}
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(
         description="Summarise the judge ledger (docs/review/*.judge.json)."
@@ -219,7 +262,15 @@ def main(argv: "list[str] | None" = None) -> int:
                     help="Max source rows to show (default: 10).")
     ap.add_argument("--json", action="store_true",
                     help="Emit the raw rollup as JSON instead of a table.")
+    ap.add_argument("--exa-trial", action="store_true",
+                    help="Compare judge clear rates: Exa trial vs curated items.")
     args = ap.parse_args(argv)
+
+    if args.exa_trial:
+        root = Path(args.dir).resolve().parent.parent if args.dir else (
+            Path(__file__).resolve().parent)
+        print(json.dumps(exa_trial_summary(root), indent=2))
+        return 0
 
     reports = load_judge_reports(args.dir, since=args.since, days=args.days)
     data = rollup(reports)

@@ -61,6 +61,14 @@ class SourceConfig:
     trusted_weights: dict[str, int]        # source_name → credibility bonus
     # source_name → per-source item cap, tighter than --max-per-source
     source_caps: dict[str, int] = field(default_factory=dict)
+    # Exa neural search (Phase 2). "off" = not fetched; "shadow" = fetched and
+    # logged but never published; "live" = joins the digest.
+    exa_mode: str = "off"
+    exa_queries: list[str] = field(default_factory=list)
+    exa_num_results: int = 10
+
+
+EXA_MODES = ("off", "shadow", "live")
 
 
 def load_sources(path: "Path | None" = None) -> SourceConfig:
@@ -155,12 +163,36 @@ def load_sources(path: "Path | None" = None) -> SourceConfig:
             raise ValueError(f"keyword_weights[{k}] must be a list, got {type(terms).__name__}")
         keyword_weights[k] = [str(t) for t in terms]
 
+    # --- exa (optional) ---
+    exa_mode, exa_queries, exa_num_results = "off", [], 10
+    if raw.get("exa") is not None:
+        exa_raw = raw["exa"]
+        if not isinstance(exa_raw, dict):
+            raise ValueError("exa must be a mapping")
+        exa_mode = str(exa_raw.get("mode", "shadow"))
+        if exa_mode not in EXA_MODES:
+            raise ValueError(f"exa mode must be one of {EXA_MODES}, got {exa_mode!r}")
+        q_raw = exa_raw.get("queries")
+        if not isinstance(q_raw, list) or not q_raw:
+            raise ValueError("exa queries must be a non-empty list")
+        for i, q in enumerate(q_raw):
+            if not isinstance(q, str) or not q.strip():
+                raise ValueError(f"exa queries[{i}] must be a non-empty string, got {q!r}")
+            exa_queries.append(q.strip())
+        n = exa_raw.get("num_results", 10)
+        if isinstance(n, bool) or not isinstance(n, int) or not (1 <= n <= 100):
+            raise ValueError(f"exa num_results must be an integer 1-100, got {n!r}")
+        exa_num_results = n
+
     return SourceConfig(
         rss_sources=rss_sources,
         hn_queries=hn_queries,
         keyword_weights=keyword_weights,
         trusted_weights=trusted_weights,
         source_caps=source_caps,
+        exa_mode=exa_mode,
+        exa_queries=exa_queries,
+        exa_num_results=exa_num_results,
     )
 
 
@@ -172,6 +204,9 @@ HN_QUERIES: list[str] = _SOURCE_CFG.hn_queries
 KEYWORD_WEIGHTS: dict[int, list[str]] = _SOURCE_CFG.keyword_weights
 _TRUSTED_WEIGHTS: dict[str, int] = _SOURCE_CFG.trusted_weights
 SOURCE_CAPS: dict[str, int] = _SOURCE_CFG.source_caps
+EXA_MODE: str = _SOURCE_CFG.exa_mode
+EXA_QUERIES: list[str] = _SOURCE_CFG.exa_queries
+EXA_NUM_RESULTS: int = _SOURCE_CFG.exa_num_results
 
 
 # --------------------------------------------------------------------------- #
@@ -254,6 +289,10 @@ class FilterLog:
     fetch_status: list = field(default_factory=list)
     # RSS sources with no items in each of the last STALE_RUNS runs.
     stale_sources: list = field(default_factory=list)
+    # Exa shadow trial (Phase 2): summary, and the Exa items that would have
+    # been kept. None when the trial did not run, so the log keeps its shape.
+    exa_trial: "dict | None" = None
+    exa_trial_final: "list | None" = None
     dropped_keyword: list = field(default_factory=list)
     dropped_dedupe: list = field(default_factory=list)
     dropped_ttl: list = field(default_factory=list)
@@ -261,7 +300,7 @@ class FilterLog:
     final: list = field(default_factory=list)
 
     def to_dict(self) -> dict:
-        return {
+        d = {
             "date": self.date,
             "prompt_version": self.prompt_version,
             "pipeline": {
@@ -279,6 +318,10 @@ class FilterLog:
             "dropped_source_cap": self.dropped_source_cap,
             "final": self.final,
         }
+        if self.exa_trial is not None:
+            d["exa_trial"] = self.exa_trial
+            d["exa_trial_final"] = self.exa_trial_final or []
+        return d
 
 
 def _item_log_dict(it: "Item") -> dict:
@@ -454,6 +497,73 @@ def fetch_hn(query: str, since: datetime, min_points: int = 50) -> list[Item]:
                 "comments": hit.get("num_comments", 0),
                 "query": query,
             },
+        ))
+    return items
+
+
+EXA_SEARCH_URL = "https://api.exa.ai/search"
+
+
+def exa_exclude_domains(rss_sources: "list[tuple[str, str]]") -> list[str]:
+    """Hosts Exa should skip: everything already pulled by RSS, plus HN."""
+    hosts: list[str] = []
+    for _name, url in rss_sources:
+        host = urlparse(url).netloc.replace("www.", "")
+        if host and host not in hosts:
+            hosts.append(host)
+    hosts.append("news.ycombinator.com")
+    return hosts
+
+
+def fetch_exa(
+    query: str,
+    since: datetime,
+    *,
+    api_key: str,
+    exclude_domains: "list[str]",
+    num_results: int,
+) -> list[Item]:
+    """News articles matching a query by meaning, via Exa's search API.
+
+    The summary is Exa's highlights (the passages most relevant to the query),
+    cut to 500 characters like RSS summaries, so scoring sees real article
+    text. Results without a title or published date are skipped: recency is
+    part of the score. Errors propagate so gather() logs the query as failed.
+    """
+    body = {
+        "query": query,
+        "type": "auto",
+        "category": "news",
+        "numResults": num_results,
+        "startPublishedDate": since.astimezone(timezone.utc).isoformat(),
+        "excludeDomains": exclude_domains,
+        "contents": {"highlights": {"maxCharacters": 500}},
+    }
+    r = httpx.post(EXA_SEARCH_URL, json=body,
+                   headers={"x-api-key": api_key}, timeout=30)
+    r.raise_for_status()
+    items: list[Item] = []
+    for res in r.json().get("results", []):
+        title = (res.get("title") or "").strip()
+        url = res.get("url") or ""
+        pub = res.get("publishedDate")
+        if not title or not url or not pub:
+            continue
+        try:
+            published = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        summary = " ".join(h.strip() for h in (res.get("highlights") or []))
+        items.append(Item(
+            title=title,
+            url=url,
+            source="Exa",
+            published=published,
+            summary=summary[:500],
+            extra={"via": "exa", "query": query,
+                   "domain": urlparse(url).netloc.replace("www.", "")},
         ))
     return items
 
@@ -2502,6 +2612,11 @@ def gather(
     since = datetime.now(timezone.utc) - timedelta(days=days)
     items: list[Item] = []
 
+    # Exa runs only with a key and a configured mode; with neither, nothing
+    # here changes (the key-free path stays byte-identical).
+    exa_key = os.environ.get("EXA_API_KEY", "").strip()
+    exa_on = bool(exa_key) and EXA_MODE in ("shadow", "live") and bool(EXA_QUERIES)
+
     with ThreadPoolExecutor(max_workers=8) as pool:
         # Map each future to (source_label, kind) so a failure can be attributed
         # to a specific feed rather than logged anonymously to stderr.
@@ -2512,6 +2627,13 @@ def gather(
             future_meta[pool.submit(fetch_hn, q, since, hn_min_points)] = (
                 f"HN: {q}", "hn"
             )
+        if exa_on:
+            exclude = exa_exclude_domains(RSS_SOURCES)
+            for q in EXA_QUERIES:
+                fut = pool.submit(fetch_exa, q, since, api_key=exa_key,
+                                  exclude_domains=exclude,
+                                  num_results=EXA_NUM_RESULTS)
+                future_meta[fut] = (f"Exa: {q}", "exa")
         for fut in as_completed(future_meta):
             src_label, kind = future_meta[fut]
             try:
@@ -2529,6 +2651,69 @@ def gather(
                     "ok": False, "items": 0, "error": str(exc),
                 })
 
+    select = dict(max_per_source=max_per_source, dedup_state=dedup_state,
+                  today=today, ttl_days=ttl_days, minimum_items=minimum_items)
+    exa_items = [it for it in items if it.extra.get("via") == "exa"]
+    if EXA_MODE == "live":
+        final_items = _select(items, log, **select)
+    else:
+        base = [it for it in items if it.extra.get("via") != "exa"]
+        final_items = _select(base, log, **select)
+        if exa_on:
+            log.exa_trial, log.exa_trial_final = _exa_shadow(
+                base, exa_items, final_items, run_date, select)
+    return final_items, log
+
+
+def _exa_shadow(
+    base: "list[Item]",
+    exa_items: "list[Item]",
+    published: "list[Item]",
+    run_date: date,
+    select: dict,
+) -> "tuple[dict, list]":
+    """Re-run selection with Exa items included, without publishing them.
+
+    Returns the trial summary (how far each Exa item got, and which published
+    items it would have pushed out) and the Exa items that would have been
+    kept, for the review page and the judge.
+    """
+    shadow_log = FilterLog(date=str(run_date), prompt_version=PROMPT_VERSION)
+    shadow_final = _select(base + exa_items, shadow_log, **select)
+    exa_urls = {it.url for it in exa_items}
+
+    stage_of: dict[str, str] = {}
+    for stage in ("dropped_keyword", "dropped_dedupe", "dropped_ttl",
+                  "dropped_source_cap", "final"):
+        for d in getattr(shadow_log, stage):
+            if d["url"] in exa_urls:
+                stage_of[d["url"]] = stage
+    stages: dict[str, int] = {}
+    for st in stage_of.values():
+        stages[st] = stages.get(st, 0) + 1
+
+    by_url = {it.url: it for it in exa_items}
+    kept = [{**_item_log_dict(by_url[d["url"]]),
+             "query": by_url[d["url"]].extra.get("query")}
+            for d in shadow_log.final if d["url"] in exa_urls]
+    shadow_urls = {it.url for it in shadow_final}
+    displaced = [_item_log_dict(it) for it in published if it.url not in shadow_urls]
+    return ({"mode": "shadow", "fetched": len(exa_items), "stages": stages,
+             "would_displace": displaced}, kept)
+
+
+def _select(
+    items: "list[Item]",
+    log: FilterLog,
+    *,
+    max_per_source: int,
+    dedup_state: "dict[str, str] | None",
+    today: "date | None",
+    ttl_days: int,
+    minimum_items: int,
+) -> "list[Item]":
+    """Score, keyword-gate, dedupe, TTL-filter and cap ``items``, recording
+    every decision in ``log``. Returns the items to publish."""
     for it in items:
         it.score = score_item(it)
 
@@ -2611,7 +2796,7 @@ def gather(
     log.after_source_cap = len(final_items)
     log.final = [_item_log_dict(it) for it in final_items]
 
-    return final_items, log
+    return final_items
 
 
 def main() -> int:
