@@ -8,6 +8,8 @@
 #   url    — must be https://
 #   trust  — integer 0-5 credibility bonus applied by score_item()
 #             0 (or omitted) = no bonus; 3 = highly trusted
+#   max_items — optional integer >= 1: at most this many items from this
+#             source per digest (tighter than the global --max-per-source)
 #
 # keyword_weights:
 #   Integer keys (higher = more weight).  Terms are matched case-insensitively
@@ -20,9 +22,9 @@ rss_sources:
   - name: "Simon Willison"
     url: "https://simonwillison.net/atom/everything/"
     trust: 3
-  - name: "Anthropic News"
-    url: "https://www.anthropic.com/rss.xml"
-    trust: 3
+  # Anthropic News removed 2026-12-11: anthropic.com/rss.xml returns 404 and
+  # the feed produced no items in any logged run. Anthropic publishes no
+  # official RSS; coverage arrives via Techmeme / HN / Simon Willison.
   - name: "OpenAI News"
     url: "https://openai.com/news/rss.xml"
     trust: 3
@@ -44,8 +46,10 @@ rss_sources:
   - name: "Import AI (Jack Clark)"
     url: "https://importai.substack.com/feed"
     trust: 2
-  - name: "AI Snake Oil"
-    url: "https://www.aisnakeoil.com/feed"
+  # Formerly "AI Snake Oil" (aisnakeoil.com), renamed and moved; the old
+  # URL produced no items in any logged run.
+  - name: "AI as Normal Technology"
+    url: "https://www.normaltech.ai/feed"
     trust: 2
   - name: "One Useful Thing"
     url: "https://www.oneusefulthing.org/feed"
@@ -65,9 +69,12 @@ rss_sources:
   - name: "Last Week in AI"
     url: "https://lastweekin.ai/feed"
     trust: 1
+  # Vendor content blog: took 87 of 440 digest slots over 30 runs to
+  # 2026-12-11 under the global cap of 3. Held to one item a day.
   - name: "MindStudio"
     url: "https://www.mindstudio.ai/rss.xml"
     trust: 0
+    max_items: 1
   - name: "Dwarkesh Podcast"
     url: "https://www.dwarkesh.com/feed"
     trust: 2

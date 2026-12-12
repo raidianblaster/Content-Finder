@@ -6,7 +6,7 @@ Live page: https://raidianblaster.github.io/Content-Finder/
 
 ## Layout
 
-- `content_finder.py` — single-file pipeline (~2300 lines). Sections, in order: sources/keywords → `Item` dataclass → fetchers (`fetch_rss`, `fetch_hn`) → scoring/dedupe (`score_item`, `dedupe`, `apply_source_cap`) → renderers (`render_plain`, `render_html`, chip bar, card builders) → `synthesize_with_claude` → `gather` → `main`. Also writes a per-run **filter log** to `docs/logs/<date>.json` (every item the pipeline saw + the stage that decided its fate) — this is the substrate the review/judge tooling reads.
+- `content_finder.py` — single-file pipeline (~2600 lines). Sections, in order: sources/keywords → `Item` dataclass → fetchers (`fetch_rss`, `fetch_hn`) → scoring/dedupe (`score_item`, `dedupe`, `apply_source_cap`) → renderers (`render_plain`, `render_html`, chip bar, card builders) → `synthesize_with_claude` → `gather` → `main`. Also writes a per-run **filter log** to `docs/logs/<date>.json` (every item the pipeline saw + the stage that decided its fate) — this is the substrate the review/judge tooling reads.
 - `render_index.py` — rebuilds `docs/archive.html` from files in `docs/archive/`.
 - **M0 harness (landed — not future):** the tracing/review/judge loop is real code, not roadmap:
   - `review.py` — `build <date>` emits the labelable `docs/review/<date>.html` from the filter log; `build-index` rebuilds `docs/review/index.html`. Verdicts persist to `feedback/<date>.jsonl`.
@@ -33,6 +33,11 @@ Live page: https://raidianblaster.github.io/Content-Finder/
 - Source-trust weights live inside `score_item()` (not in a config file yet — see roadmap).
 - Tag taxonomy is fixed: `Models · Agents · Tooling · Regulation · Enterprise · Research`. Defined once as `TAG_TAXONOMY` and consumed by both the LLM prompt and the chip filter bar — keep them in sync.
 - Per-source cap defaults to 3 (`apply_source_cap`) to stop a hot day on one outlet from crowding out diversity.
+- A source in `sources.yml` can set `max_items: N` to cap it below the global cap (MindStudio is 1: its blog fills slots with marketing posts). The override still applies when the global cap is 0.
+- Fetchers raise on failure (HTTP errors, unparseable feeds); `gather` records the error in the filter log's `fetch_status` and the review page shows it. Never swallow fetch errors inside a fetcher: a silent `[]` hid four dead feeds for weeks. `fetch_rss` follows redirects.
+- Hacker News items are keyword-scored on the title only (`keyword_text`). Their summary carries the search query, which used to match itself.
+- Silent-feed check: an RSS source with zero items in the last `STALE_RUNS` (14) runs, counting today, lands in the filter log's `stale_sources`, a `::warning` annotation in Actions and a line on the review page. 14, not 7, because fortnightly newsletters with a 2-day window would trip a 7-run alarm.
+- Anthropic has no official RSS (the old rss.xml returns 404), so it is not a source; `_EXTRA_DOMAIN_NAMES` keeps "Anthropic News" as the card label for anthropic.com links.
 - No emojis in generated digests except the existing chip/section UI.
 - **Per-item LLM summary schema is fixed:** `{tldr, what_changed, why_it_matters, claims[], code_or_api_changes[], numbers[], governance_signals[], open_questions[]}`. Any LLM-driven feature (per-item annotation, weekly rollup, citations) reads/writes this shape. Don't drift the field set without updating every consumer.
 - **Synthesis prompt is versioned and externalized.** It lives in `prompts/synthesis_system.md`; `PROMPT_VERSION` in `content_finder.py` is stamped into every trace row. Per EDD (below), a prompt change is a probabilistic change — bump the version and ship an eval delta, don't just edit the text.

@@ -59,6 +59,8 @@ class SourceConfig:
     hn_queries: list[str]
     keyword_weights: dict[int, list[str]]
     trusted_weights: dict[str, int]        # source_name → credibility bonus
+    # source_name → per-source item cap, tighter than --max-per-source
+    source_caps: dict[str, int] = field(default_factory=dict)
 
 
 def load_sources(path: "Path | None" = None) -> SourceConfig:
@@ -87,6 +89,7 @@ def load_sources(path: "Path | None" = None) -> SourceConfig:
 
     rss_sources: list[tuple[str, str]] = []
     trusted_weights: dict[str, int] = {}
+    source_caps: dict[str, int] = {}
     seen_names: set[str] = set()
 
     for i, entry in enumerate(rss_raw):
@@ -113,6 +116,15 @@ def load_sources(path: "Path | None" = None) -> SourceConfig:
             raise ValueError(
                 f"rss_sources entry {name!r} trust={trust} is out of range 0-5"
             )
+
+        if "max_items" in entry:
+            cap = entry["max_items"]
+            if isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
+                raise ValueError(
+                    f"rss_sources entry {name!r} max_items must be an integer >= 1, "
+                    f"got {cap!r}"
+                )
+            source_caps[name] = cap
 
         seen_names.add(name)
         rss_sources.append((name, url))
@@ -148,6 +160,7 @@ def load_sources(path: "Path | None" = None) -> SourceConfig:
         hn_queries=hn_queries,
         keyword_weights=keyword_weights,
         trusted_weights=trusted_weights,
+        source_caps=source_caps,
     )
 
 
@@ -158,6 +171,7 @@ RSS_SOURCES: list[tuple[str, str]] = _SOURCE_CFG.rss_sources
 HN_QUERIES: list[str] = _SOURCE_CFG.hn_queries
 KEYWORD_WEIGHTS: dict[int, list[str]] = _SOURCE_CFG.keyword_weights
 _TRUSTED_WEIGHTS: dict[str, int] = _SOURCE_CFG.trusted_weights
+SOURCE_CAPS: dict[str, int] = _SOURCE_CFG.source_caps
 
 
 # --------------------------------------------------------------------------- #
@@ -238,6 +252,8 @@ class FilterLog:
     # Per-source fetch outcome: {source, kind, ok, items, error}. Lets a quiet
     # day be told apart from silently-broken feeds (2026-06-21).
     fetch_status: list = field(default_factory=list)
+    # RSS sources with no items in each of the last STALE_RUNS runs.
+    stale_sources: list = field(default_factory=list)
     dropped_keyword: list = field(default_factory=list)
     dropped_dedupe: list = field(default_factory=list)
     dropped_ttl: list = field(default_factory=list)
@@ -256,6 +272,7 @@ class FilterLog:
                 "after_source_cap": self.after_source_cap,
             },
             "fetch_status": self.fetch_status,
+            "stale_sources": self.stale_sources,
             "dropped_keyword": self.dropped_keyword,
             "dropped_dedupe": self.dropped_dedupe,
             "dropped_ttl": self.dropped_ttl,
@@ -277,6 +294,58 @@ def _item_log_dict(it: "Item") -> dict:
     if it.first_seen is not None:
         d["first_seen"] = it.first_seen.isoformat()
     return d
+
+
+STALE_RUNS = 14
+_LOG_FILE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
+
+
+def load_fetch_history(log_dir: "Path | str", before: date, limit: int) -> list[list]:
+    """fetch_status lists from dated filter logs earlier than `before`,
+    newest first, at most `limit`. Logs without fetch_status (older runs) and
+    aliases such as latest.json are skipped."""
+    log_dir = Path(log_dir)
+    if not log_dir.is_dir():
+        return []
+    dated = []
+    for p in log_dir.iterdir():
+        m = _LOG_FILE_RE.match(p.name)
+        if m and m.group(1) < before.isoformat():
+            dated.append((m.group(1), p))
+    history: list[list] = []
+    for _, p in sorted(dated, reverse=True):
+        try:
+            status = json.loads(p.read_text()).get("fetch_status")
+        except (OSError, ValueError):
+            continue
+        if status:
+            history.append(status)
+        if len(history) >= limit:
+            break
+    return history
+
+
+def find_stale_sources(history: list[list], today: list, runs: int = STALE_RUNS) -> list[str]:
+    """RSS sources that delivered no items (or failed) in today's run and in
+    each of the previous runs - 1 runs. Needs `runs` runs of evidence and only
+    flags sources present in every one, so a newly added feed is not flagged."""
+    window = [today] + list(history[: runs - 1])
+    if len(window) < runs:
+        return []
+    stale = []
+    for s in today:
+        if s.get("kind") != "rss":
+            continue
+        name = s.get("source")
+        counts = []
+        for run in window:
+            match = [r for r in run if r.get("source") == name]
+            if not match:
+                break
+            counts.append(match[0].get("items", 0) if match[0].get("ok") else 0)
+        if len(counts) == runs and not any(counts):
+            stale.append(name)
+    return sorted(stale)
 
 
 def write_filter_log(log: FilterLog, out_dir: Path) -> None:
@@ -305,18 +374,26 @@ def _to_utc(struct_time) -> datetime:
 
 
 def fetch_rss(source: str, url: str, since: datetime) -> list[Item]:
+    """Fetch one RSS/Atom feed.
+
+    Raises on HTTP or parse failure so gather() records the source as failed
+    with the real error. Swallowing errors here made a 404 feed look like a
+    quiet day (ok, 0 items) for months. Redirects are followed: feeds that
+    moved to a new domain (e.g. a Substack custom domain) otherwise fail with
+    a 301.
+    """
     items: list[Item] = []
-    try:
-        r = httpx.get(url, headers={"User-Agent": "ContentFinder/1.0"}, timeout=15)
-        r.raise_for_status()
-        parsed = feedparser.parse(r.content)
-    except Exception as exc:
-        print(f"[warn] {source}: {exc}", file=sys.stderr)
-        return items
+    r = httpx.get(
+        url,
+        headers={"User-Agent": "ContentFinder/1.0"},
+        timeout=15,
+        follow_redirects=True,
+    )
+    r.raise_for_status()
+    parsed = feedparser.parse(r.content)
 
     if parsed.bozo and not parsed.entries:
-        print(f"[warn] {source}: feed parse error ({parsed.bozo_exception})", file=sys.stderr)
-        return items
+        raise ValueError(f"feed parse error ({parsed.bozo_exception})")
 
     for entry in parsed.entries:
         published = _to_utc(
@@ -355,13 +432,10 @@ def fetch_hn(query: str, since: datetime, min_points: int = 50) -> list[Item]:
         "hitsPerPage": 20,
     }
     items: list[Item] = []
-    try:
-        r = httpx.get(url, params=params, timeout=15)
-        r.raise_for_status()
-        data = r.json()
-    except Exception as exc:
-        print(f"[warn] HN '{query}': {exc}", file=sys.stderr)
-        return items
+    # Errors propagate so gather() logs this query as failed (see fetch_rss).
+    r = httpx.get(url, params=params, timeout=15)
+    r.raise_for_status()
+    data = r.json()
 
     for hit in data.get("hits", []):
         link = hit.get("url") or f"https://news.ycombinator.com/item?id={hit['objectID']}"
@@ -375,7 +449,11 @@ def fetch_hn(query: str, since: datetime, min_points: int = 50) -> list[Item]:
             source=f"Hacker News",
             published=published,
             summary=f"{hit.get('points', 0)} points · {hit.get('num_comments', 0)} comments · query: {query}",
-            extra={"points": hit.get("points", 0), "comments": hit.get("num_comments", 0)},
+            extra={
+                "points": hit.get("points", 0),
+                "comments": hit.get("num_comments", 0),
+                "query": query,
+            },
         ))
     return items
 
@@ -383,6 +461,19 @@ def fetch_hn(query: str, since: datetime, min_points: int = 50) -> list[Item]:
 # --------------------------------------------------------------------------- #
 # Scoring + dedupe
 # --------------------------------------------------------------------------- #
+
+def keyword_text(item: Item) -> str:
+    """The text keyword scoring reads for an item.
+
+    Hacker News items are scored on their title only. Their summary is
+    synthetic ("N points · M comments · query: MCP"), so scoring it gave every
+    HN hit keyword credit for the search term that found it, and off-topic
+    stories passed the keyword gate.
+    """
+    if item.source == "Hacker News":
+        return item.title
+    return f"{item.title} {item.summary}"
+
 
 def keyword_score(text: str) -> int:
     text_l = text.lower()
@@ -401,7 +492,7 @@ def score_components(item: Item) -> dict:
     ``total`` is computed unrounded and is exactly ``score_item(item)``; the
     other fields are rounded for human-readable logs.
     """
-    base = keyword_score(f"{item.title} {item.summary}")
+    base = keyword_score(keyword_text(item))
 
     # Recency bonus: fresher = higher (0..1, linear decay over 7 days).
     recency = max(0.0, 7 - item.age_hours / 24) / 7
@@ -605,20 +696,31 @@ def dedupe(items: list[Item]) -> list[Item]:
     return out
 
 
-def apply_source_cap(items: list[Item], max_per_source: int) -> list[Item]:
+def apply_source_cap(
+    items: list[Item],
+    max_per_source: int,
+    per_source: "dict[str, int] | None" = None,
+) -> list[Item]:
     """Keep at most `max_per_source` items per source, preferring higher scores.
 
     Why: a single hot day on arXiv or Simon Willison can otherwise crowd out
     the rest. Balancing per-source preserves diversity for the synthesis
     layer and the no-summarize ranked view alike.
+
+    `per_source` (from sources.yml `max_items`) sets a tighter cap for named
+    sources and applies even when the global cap is disabled (0).
     """
-    if max_per_source <= 0:
+    per_source = per_source or {}
+    if max_per_source <= 0 and not per_source:
         return items
     by_source: dict[str, int] = {}
     out: list[Item] = []
     for it in sorted(items, key=lambda x: x.score, reverse=True):
         cnt = by_source.get(it.source, 0)
-        if cnt >= max_per_source:
+        limit = per_source.get(it.source)
+        if max_per_source > 0:
+            limit = max_per_source if limit is None else min(limit, max_per_source)
+        if limit is not None and cnt >= limit:
             continue
         by_source[it.source] = cnt + 1
         out.append(it)
@@ -1931,9 +2033,17 @@ def _domain_label(url: str) -> str:
 # Built once: domain → display source name, derived from RSS_SOURCES so the
 # fallback name table stays in lockstep with what we actually fetch. New feeds
 # added to RSS_SOURCES get a sensible fallback automatically.
+# Display names for publishers we link to but no longer fetch directly
+# (e.g. Anthropic, whose RSS URL 404s): keeps card labels stable.
+_EXTRA_DOMAIN_NAMES: dict[str, str] = {
+    "anthropic.com": "Anthropic News",
+}
 _DOMAIN_TO_SOURCE: dict[str, str] = {
-    urlparse(_url).netloc.replace("www.", ""): _name
-    for _name, _url in RSS_SOURCES
+    **_EXTRA_DOMAIN_NAMES,
+    **{
+        urlparse(_url).netloc.replace("www.", ""): _name
+        for _name, _url in RSS_SOURCES
+    },
 }
 
 # Generic link labels Claude sometimes emits when it copies the prompt's shape
@@ -2426,7 +2536,7 @@ def gather(
 
     # Drop items with no keyword signal (pure noise).
     by_url_pre = {it.url: it for it in items}
-    items = [it for it in items if keyword_score(f"{it.title} {it.summary}") > 0]
+    items = [it for it in items if keyword_score(keyword_text(it)) > 0]
     after_keyword_urls = {it.url for it in items}
     log.dropped_keyword = [
         _item_log_dict(it) for url, it in by_url_pre.items()
@@ -2473,7 +2583,9 @@ def gather(
         log.after_ttl = len(items)
 
     pre_cap = {it.url: it for it in items}
-    capped = apply_source_cap(items, max_per_source=max_per_source)
+    capped = apply_source_cap(
+        items, max_per_source=max_per_source, per_source=SOURCE_CAPS
+    )
 
     # Low-diversity floor: on a quiet day a single source (e.g. a weekend arXiv
     # flood with dead news feeds) can leave the per-source cap below the
@@ -2585,6 +2697,16 @@ def main() -> int:
         with open(out_path, "w") as f:
             f.write(output)
         print(f"[info] wrote {args.out}", file=sys.stderr)
+        history = load_fetch_history(
+            out_path.parent / "logs", before=page_date, limit=STALE_RUNS - 1
+        )
+        filter_log.stale_sources = find_stale_sources(
+            history, filter_log.fetch_status, runs=STALE_RUNS
+        )
+        for name in filter_log.stale_sources:
+            # GitHub Actions annotation: shows on the run summary page.
+            print(f"::warning title=Silent feed::{name} has returned no items "
+                  f"in the last {STALE_RUNS} runs", file=sys.stderr)
         write_filter_log(filter_log, out_path.parent)
 
     # Update dedup state only after a successful render — items must have been
