@@ -17,6 +17,14 @@
 #
 # hn_queries:
 #   Strings sent to the HN Algolia search API.
+#
+# exa (optional):
+#   Exa neural search, used only when the EXA_API_KEY secret is set.
+#   mode        — off | shadow | live. shadow: fetched, scored and logged with
+#                 what it would have changed, but never published. live: joins
+#                 the digest like any other source.
+#   num_results — results per query, 1-100 (each query is one paid request).
+#   queries     — plain-language searches; Exa matches by meaning, not words.
 
 rss_sources:
   - name: "Simon Willison"
@@ -143,3 +151,18 @@ keyword_weights:
     - "vector"
     - "product manager"
     - "guardrails"
+
+# Phase 2 trial (Dec 2026): 6 queries a day is about 180 requests a month,
+# roughly $1.30 at Exa's listed $7 per 1,000, inside its $10 monthly credit.
+# Promote to live only if trial items clear the judge at a rate within 10%
+# of curated items (ROADMAP 4.x); see `python judge_stats.py --exa-trial`.
+exa:
+  mode: shadow
+  num_results: 10
+  queries:
+    - "a new AI agent product, framework or platform has launched"
+    - "news about the Model Context Protocol (MCP) and agent tool integrations"
+    - "AI regulation, policy and governance news"
+    - "a new large language model has been released"
+    - "how large companies are deploying generative AI and agents"
+    - "new research on evaluating or improving AI agents"

@@ -23,6 +23,12 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+Optional Exa neural search: set `EXA_API_KEY` (locally, or as a GitHub
+Actions secret of the same name). Without it nothing changes. The `exa:`
+block in `sources.yml` sets the mode: `shadow` (default) logs what Exa would
+have added to the digest without publishing it; `live` publishes it. Compare
+the trial with curated sources using `python judge_stats.py --exa-trial`.
+
 ## Usage
 
 Plain ranked list (no API key needed):
