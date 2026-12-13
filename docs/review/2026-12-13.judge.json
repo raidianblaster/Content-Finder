@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal Anthropic risk research from trusted official source dropped due to source cap despite 5.7 score."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "stage": "dropped_ttl",
+      "reason": "High-score (13.61) substantive analysis from trusted Simon Willison dropped by TTL despite cross-day relevance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.24372",
+      "stage": "dropped_ttl",
+      "reason": "ArXiv research on LLM fine-tuning with 7.77 score dropped by TTL; core ML/AI research deserves retention."
+    },
+    {
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "stage": "dropped_ttl",
+      "reason": "High-score (9.49) Anthropic policy analysis dropped by TTL despite substantive regulatory relevance."
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "stage": "dropped_keyword",
+      "reason": "Official OpenAI GPT-6.3 Astra announcement from trusted source dropped by keyword filter despite 4.57 score."
+    },
+    {
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "stage": "dropped_keyword",
+      "reason": "Google DeepMind research application from trusted source dropped by keyword filter despite 4.52 score."
+    },
+    {
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "stage": "dropped_keyword",
+      "reason": "Substantive AI safety critique with 5.7 score dropped by keyword filter; high signal about AI reliability issues."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+      "stage": "dropped_keyword",
+      "reason": "Simon Willison technical post from trusted source dropped by keyword filter despite developer relevance."
+    },
+    {
+      "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+      "stage": "dropped_keyword",
+      "reason": "ML education content from trusted Interconnects source dropped by keyword filter with 3.51 score."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-pricing-usage-limits/",
+      "reason": "Repetitive vendor how-to on GPT-6.3 pricing; MindStudio appears to be publishing multiple low-substance tutorials on same topics."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-projects-multi-agent-orchestration/",
+      "reason": "MindStudio blog post explaining Anthropic feature; vendor promotional content lacking original analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-benchmarks-pricing/",
+      "reason": "Duplicate coverage of GPT-6.3 pricing and benchmarks from MindStudio; redundant vendor content."
+    },
+    {
+      "url": "https://www.techmeme.com/261213/p6#a261213p6",
+      "reason": "Sonera compliance fundraising announcement; unrelated SaaS earnings with no AI/ML relevance."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50859956",
+      "reason": "Meta-discussion about Anthropic product strategy; low substance speculation rather than substantive analysis."
+    }
+  ]
+}
