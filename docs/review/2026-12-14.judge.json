@@ -3,61 +3,80 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison trusted source on substantive technical tooling (Datasette auth integration) dropped by cross-day TTL despite high relevance."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison technical deep-dive on GraphQL + agent tooling dropped by TTL despite strong signal and trusted author."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/claude-projects-multi-agent-orchestration/",
-      "stage": "dropped_ttl",
-      "reason": "Substantive agents/multi-agent orchestration content on Claude dropped by TTL despite high score (6.44) and clear relevance."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-benchmarks-pricing/",
-      "stage": "dropped_ttl",
-      "reason": "Technical benchmarking and pricing analysis of major model release dropped by TTL despite substantive comparison value."
-    },
-    {
-      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "url": "https://arxiv.org/abs/2612.06141",
       "stage": "dropped_source_cap",
-      "reason": "Technical ML infrastructure content (S3 performance benchmarking) from relevant source dropped by source cap."
+      "reason": "High-signal arXiv paper on shared generative AI infrastructure for higher education with strong relevance to AI deployment."
     },
     {
-      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+      "url": "https://arxiv.org/abs/2612.12367",
       "stage": "dropped_source_cap",
-      "reason": "Substantive systems/hardware ML content (custom bytecode CPU on FPGA) dropped by source cap despite technical depth."
+      "reason": "Substantive agent systems research on agentic search with clear ML/AI relevance, dropped despite decent score."
     },
     {
-      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "stage": "dropped_keyword",
-      "reason": "Critical analysis of AI behavior/integrity ('search smuggling') dropped by keyword filter despite high relevance to AI governance."
+      "url": "https://arxiv.org/abs/2612.18321",
+      "stage": "dropped_source_cap",
+      "reason": "Important governance and verifiability research for LLM agents addressing safety and control concerns."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18102",
+      "stage": "dropped_source_cap",
+      "reason": "Benchmarking paper on agentic vulnerability discovery with practical security implications for AI systems."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17438",
+      "stage": "dropped_source_cap",
+      "reason": "Supply-side analysis of agentic task ecosystem providing empirical characterization of AI automation landscape."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18082",
+      "stage": "dropped_source_cap",
+      "reason": "CAMEL framework paper on scaling agent systems represents foundational infrastructure work for multi-agent AI."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18501",
+      "stage": "dropped_source_cap",
+      "reason": "OpenPhysics-Bench measuring autonomous AI research capabilities is high-signal evaluation work for frontier models."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18928",
+      "stage": "dropped_source_cap",
+      "reason": "System-level challenges paper on edge agentic intelligence addresses practical deployment concerns."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17398",
+      "stage": "dropped_source_cap",
+      "reason": "Auditing Anthropic's Lean mechanization of Fermat's Last Theorem is high-profile evaluation of autonomous formal reasoning."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19034",
+      "stage": "dropped_source_cap",
+      "reason": "PLAMI on efficient robot agents addresses practical embodied AI deployment challenges."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-agentic-model/",
-      "reason": "Duplicate/near-duplicate of companion article on same model; marketing-heavy rather than substantive technical documentation."
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-vs-gemini-4-neon/",
+      "reason": "Comparative product marketing content with minimal substantive analysis, reads as vendor-driven comparison."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-local-agentic-model/",
-      "reason": "Largely redundant with companion article on same model; thin content stretched into multiple similar posts."
+      "url": "https://www.mindstudio.ai/blog/panda-1-human-sounding-writing-model/",
+      "reason": "Model announcement/marketing blog with limited technical depth or novel insights."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-gemini-4-neon-pricing/",
-      "reason": "Comparison pricing/superficial analysis kept while deeper technical articles dropped; appears SEO-driven rather than substantive."
+      "url": "https://www.mindstudio.ai/blog/claude-prompting-best-practices-2027/",
+      "reason": "Generic how-to prompting guide lacking novel methodology or substantive AI research contribution."
     },
     {
-      "url": "https://www.techmeme.com/261213/p12#a261213p12",
-      "reason": "Harvard math class enrollment story tangentially mentions AI but lacks technical depth; human-interest journalism rather than AI signal."
+      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+      "reason": "OCaml/FPGA hardware project unrelated to AI/ML/agents core scope despite passing filters."
     },
     {
-      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
-      "reason": "High-level statistic ('AI writing equivalent of internet every 15 days') without substantive research detail or methodology."
+      "url": "https://vurt.org/articles/leaving-canonical/",
+      "reason": "Personal career narrative about leaving Canonical for open-source work in Namibia—off-topic for AI pipeline."
+    },
+    {
+      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "reason": "Storage infrastructure benchmarking (S3/FUSE) is systems work, not AI/ML/agents content."
     }
   ]
 }
