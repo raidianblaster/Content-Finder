@@ -1,82 +1,98 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.06141",
-      "stage": "dropped_source_cap",
-      "reason": "High-signal arXiv paper on shared generative AI infrastructure for higher education with strong relevance to AI deployment."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.12367",
-      "stage": "dropped_source_cap",
-      "reason": "Substantive agent systems research on agentic search with clear ML/AI relevance, dropped despite decent score."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.18321",
-      "stage": "dropped_source_cap",
-      "reason": "Important governance and verifiability research for LLM agents addressing safety and control concerns."
-    },
-    {
       "url": "https://arxiv.org/abs/2612.18102",
       "stage": "dropped_source_cap",
-      "reason": "Benchmarking paper on agentic vulnerability discovery with practical security implications for AI systems."
+      "reason": "High-signal arXiv agents paper on vulnerability discovery deserves inclusion despite source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18401",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive agents research on delegation state and MCP calls from trusted arXiv source."
     },
     {
       "url": "https://arxiv.org/abs/2612.17438",
       "stage": "dropped_source_cap",
-      "reason": "Supply-side analysis of agentic task ecosystem providing empirical characterization of AI automation landscape."
+      "reason": "Important taxonomy work on agentic task ecosystem from arXiv deserves to pass source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.18082",
       "stage": "dropped_source_cap",
-      "reason": "CAMEL framework paper on scaling agent systems represents foundational infrastructure work for multi-agent AI."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.18501",
-      "stage": "dropped_source_cap",
-      "reason": "OpenPhysics-Bench measuring autonomous AI research capabilities is high-signal evaluation work for frontier models."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.18928",
-      "stage": "dropped_source_cap",
-      "reason": "System-level challenges paper on edge agentic intelligence addresses practical deployment concerns."
+      "reason": "CAMEL Framework is substantive agents systems work from arXiv with clear relevance."
     },
     {
       "url": "https://arxiv.org/abs/2612.17398",
       "stage": "dropped_source_cap",
-      "reason": "Auditing Anthropic's Lean mechanization of Fermat's Last Theorem is high-profile evaluation of autonomous formal reasoning."
+      "reason": "Auditing Anthropic's Lean mechanization work is high-value arXiv content on agent verification."
     },
     {
-      "url": "https://arxiv.org/abs/2612.19034",
-      "stage": "dropped_source_cap",
-      "reason": "PLAMI on efficient robot agents addresses practical embodied AI deployment challenges."
+      "url": "https://arxiv.org/abs/2512.15033",
+      "stage": "dropped_ttl",
+      "reason": "LLM evaluation methodology paper from arXiv should survive TTL filtering as substantive research."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17474",
+      "stage": "dropped_ttl",
+      "reason": "MCP agents calibration work is core agents research that deserves to pass TTL stage."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19026",
+      "stage": "dropped_ttl",
+      "reason": "Multi-agent interaction benchmark from arXiv is substantive agentic systems work."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis of Astra capabilities should survive TTL as trusted source commentary."
+    },
+    {
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "stage": "dropped_ttl",
+      "reason": "Active malicious campaign targeting AI agents is high-signal security research content."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-vs-gemini-4-neon/",
-      "reason": "Comparative product marketing content with minimal substantive analysis, reads as vendor-driven comparison."
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-sabotage-examples/",
+      "reason": "Speculative listicle about Anthropic's report lacks original analysis and is vendor-adjacent commentary."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-viral-demos/",
+      "reason": "Low-substance viral demo roundup is marketing-adjacent content without technical depth."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/how-to-run-panda-1-locally/",
+      "reason": "Operational tutorial lacks substantive technical or research insight into the model itself."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-benchmark-results/",
+      "reason": "Benchmark comparison listicle without detailed methodology is low-substance model hype."
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "reason": "Customer success story is vendor marketing content, not substantive AI/ML research."
+    },
+    {
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "reason": "Holiday partnership announcement is promotional content unrelated to AI agents or research."
+    },
+    {
+      "url": "https://status.hashicorp.com",
+      "reason": "Infrastructure status page is unrelated to AI content and not news-relevant."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-dario-amodei-contradictions/",
+      "reason": "Speculative opinion piece on corporate tensions lacks substantive technical or research value."
     },
     {
       "url": "https://www.mindstudio.ai/blog/panda-1-human-sounding-writing-model/",
-      "reason": "Model announcement/marketing blog with limited technical depth or novel insights."
+      "reason": "Generic model announcement without technical depth or research contribution."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-prompting-best-practices-2027/",
-      "reason": "Generic how-to prompting guide lacking novel methodology or substantive AI research contribution."
-    },
-    {
-      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
-      "reason": "OCaml/FPGA hardware project unrelated to AI/ML/agents core scope despite passing filters."
-    },
-    {
-      "url": "https://vurt.org/articles/leaving-canonical/",
-      "reason": "Personal career narrative about leaving Canonical for open-source work in Namibia—off-topic for AI pipeline."
-    },
-    {
-      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
-      "reason": "Storage infrastructure benchmarking (S3/FUSE) is systems work, not AI/ML/agents content."
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-vs-gemini-4-neon/",
+      "reason": "High-level product comparison without technical analysis or substantive insight."
     }
   ]
 }
