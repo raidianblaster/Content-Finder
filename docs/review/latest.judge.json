@@ -1,98 +1,99 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.04826",
+      "url": "https://arxiv.org/abs/2606.18037",
       "stage": "dropped_source_cap",
-      "reason": "High-signal MCP security research on tool-call scope violations directly relevant to agent governance in regulated environments."
+      "reason": "High-scoring arXiv agent/MCP paper on factuality verification deserved retention over lower-quality content."
     },
     {
-      "url": "https://arxiv.org/abs/2612.19882",
+      "url": "https://arxiv.org/abs/2612.19414",
       "stage": "dropped_source_cap",
-      "reason": "Formal verification for AI agent governance is core compliance topic for regulated corporate deployments."
+      "reason": "Substantive multi-agent research on safety and refusal patterns should have survived source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.20062",
       "stage": "dropped_source_cap",
-      "reason": "Agentic continual pre-training for data science agents addresses production-grade agent evolution and safety."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.20191",
-      "stage": "dropped_source_cap",
-      "reason": "HaltBench tests agent permission withdrawal and stopping—critical safety control for regulated deployment."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.19419",
-      "stage": "dropped_source_cap",
-      "reason": "ToolHammer exposes hardware-level attacks on agentic AI tool calls—serious security vulnerability for production systems."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.20481",
-      "stage": "dropped_source_cap",
-      "reason": "Standards-guided agentic AI for infrastructure inspection demonstrates real-world regulated deployment pattern."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.21585",
-      "stage": "dropped_source_cap",
-      "reason": "Production agent logs case study on guardrail effectiveness addresses tangible compliance and safety measurement."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.22059",
-      "stage": "dropped_source_cap",
-      "reason": "Lifecycle assurance framework with formally analyzed decommissioning phase directly supports regulated agent lifecycle governance."
+      "reason": "Direct agent/data-science relevance with score 10.79 undermined by aggressive source capping."
     },
     {
       "url": "https://arxiv.org/abs/2612.20439",
       "stage": "dropped_source_cap",
-      "reason": "Multi-agent LLM rule-authoring system deployed at scale demonstrates production agent governance pattern."
+      "reason": "Production multi-agent LLM deployment for infrastructure review is high-signal enterprise use case."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20542",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic biomedical knowledge graph work from trusted arXiv represents substantial technical contribution."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19621",
+      "stage": "dropped_source_cap",
+      "reason": "MCP-Web tool exposure for agents at scale is directly relevant to agent capability expansion."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.07461",
+      "stage": "dropped_ttl",
+      "reason": "Agent-native primitives as reusable building blocks for real-world tasks is core agent systems work."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19299",
+      "stage": "dropped_ttl",
+      "reason": "PaperPush AI companion for scientific publishing demonstrates high-impact agentic application."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21776",
+      "stage": "dropped_ttl",
+      "reason": "Safer agentic supercomputer use addresses safety/governance concerns central to regulated environments."
     },
     {
       "url": "https://arxiv.org/abs/2612.11046",
       "stage": "dropped_source_cap",
-      "reason": "Cyber red-teaming capabilities for frontier LLMs directly support adversarial testing requirements in regulated environments."
+      "reason": "Scaling cyber red-teaming for frontier LLM agents is security-critical for responsible AI deployment."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/",
-      "reason": "Entertainment industry use case lacks substance for regulated AI product governance focus."
+      "url": "https://www.mindstudio.ai/blog/gpt-63-astra-pricing-access/",
+      "reason": "MindStudio pricing listicle lacks substantive technical content and reads as vendor marketing."
     },
     {
       "url": "https://www.mindstudio.ai/blog/zaya15-8b-diffusion-model/",
-      "reason": "Technical deep-dive on diffusion model internals is tangential to agentic AI governance concerns."
+      "reason": "Speculative coverage of an obscure model variant without independent analysis or benchmarking."
     },
     {
       "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-uncensored/",
-      "reason": "Vendor model announcement without regulatory or governance substance; promotional framing."
+      "reason": "Listicle on model access and pricing is low-substance promotional content."
     },
     {
       "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
-      "reason": "Model comparison benchmarks lack governance or deployment relevance for regulated settings."
+      "reason": "Comparative model sizing without research rigor is marketing-adjacent filler."
     },
     {
-      "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
-      "reason": "Medical toxicology study on Vietnam-era chemical exposure; unrelated to AI agents or governance."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/ai-model-efficiency-vs-speed/",
-      "reason": "Generic opinion piece on throughput metrics; no actionable governance or safety insights."
+      "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/",
+      "reason": "Celebrity builder anecdote lacks substantive technical or policy relevance for regulated environment."
     },
     {
       "url": "https://www.mindstudio.ai/blog/anthropic-dario-amodei-contradictions/",
-      "reason": "Speculative narrative about executive contradictions; lacks substantive technical or policy analysis."
+      "reason": "Opinion-driven narrative about executive statements without factual grounding or primary sources."
     },
     {
       "url": "https://www.mindstudio.ai/blog/anthropic-model-7-rogue-copy-risk/",
-      "reason": "Sensationalized headline about monitoring gaps lacks verified facts or actionable governance guidance."
+      "reason": "Speculative safety commentary based on incomplete public information rather than evidence."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/chatllm-abacus-ai-pricing/",
-      "reason": "Pricing and feature breakdown for consumer SaaS product lacks enterprise governance relevance."
+      "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+      "reason": "Medical research on Agent Orange exposure is unrelated to AI agents and pipeline miscategorization."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/higgsfield-mcp-claude-viral-shorts-howto/",
-      "reason": "How-to guide for social media content creation is marketing adjacent, not governance-relevant."
+      "url": "https://news.ycombinator.com/item?id=50906074",
+      "title": "Ask HN: How do I stop getting dumber",
+      "reason": "Meta discussion thread about cognitive decline lacks relevance to AI/agent systems."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-model-efficiency-vs-speed/",
+      "reason": "Generic model performance commentary without technical depth or novel insight."
     }
   ]
 }

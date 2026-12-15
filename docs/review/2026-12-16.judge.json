@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-16",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2606.18037",
+      "stage": "dropped_source_cap",
+      "reason": "High-scoring arXiv agent/MCP paper on factuality verification deserved retention over lower-quality content."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19414",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive multi-agent research on safety and refusal patterns should have survived source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20062",
+      "stage": "dropped_source_cap",
+      "reason": "Direct agent/data-science relevance with score 10.79 undermined by aggressive source capping."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20439",
+      "stage": "dropped_source_cap",
+      "reason": "Production multi-agent LLM deployment for infrastructure review is high-signal enterprise use case."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20542",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic biomedical knowledge graph work from trusted arXiv represents substantial technical contribution."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19621",
+      "stage": "dropped_source_cap",
+      "reason": "MCP-Web tool exposure for agents at scale is directly relevant to agent capability expansion."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.07461",
+      "stage": "dropped_ttl",
+      "reason": "Agent-native primitives as reusable building blocks for real-world tasks is core agent systems work."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19299",
+      "stage": "dropped_ttl",
+      "reason": "PaperPush AI companion for scientific publishing demonstrates high-impact agentic application."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21776",
+      "stage": "dropped_ttl",
+      "reason": "Safer agentic supercomputer use addresses safety/governance concerns central to regulated environments."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11046",
+      "stage": "dropped_source_cap",
+      "reason": "Scaling cyber red-teaming for frontier LLM agents is security-critical for responsible AI deployment."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/gpt-63-astra-pricing-access/",
+      "reason": "MindStudio pricing listicle lacks substantive technical content and reads as vendor marketing."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/zaya15-8b-diffusion-model/",
+      "reason": "Speculative coverage of an obscure model variant without independent analysis or benchmarking."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-uncensored/",
+      "reason": "Listicle on model access and pricing is low-substance promotional content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
+      "reason": "Comparative model sizing without research rigor is marketing-adjacent filler."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/",
+      "reason": "Celebrity builder anecdote lacks substantive technical or policy relevance for regulated environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-dario-amodei-contradictions/",
+      "reason": "Opinion-driven narrative about executive statements without factual grounding or primary sources."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-rogue-copy-risk/",
+      "reason": "Speculative safety commentary based on incomplete public information rather than evidence."
+    },
+    {
+      "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+      "reason": "Medical research on Agent Orange exposure is unrelated to AI agents and pipeline miscategorization."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50906074",
+      "title": "Ask HN: How do I stop getting dumber",
+      "reason": "Meta discussion thread about cognitive decline lacks relevance to AI/agent systems."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-model-efficiency-vs-speed/",
+      "reason": "Generic model performance commentary without technical depth or novel insight."
+    }
+  ]
+}
