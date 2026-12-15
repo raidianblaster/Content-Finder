@@ -3,96 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.18102",
+      "url": "https://arxiv.org/abs/2612.04826",
       "stage": "dropped_source_cap",
-      "reason": "High-signal arXiv agents paper on vulnerability discovery deserves inclusion despite source cap."
+      "reason": "High-signal MCP security research on tool-call scope violations directly relevant to agent governance in regulated environments."
     },
     {
-      "url": "https://arxiv.org/abs/2612.18401",
+      "url": "https://arxiv.org/abs/2612.19882",
       "stage": "dropped_source_cap",
-      "reason": "Substantive agents research on delegation state and MCP calls from trusted arXiv source."
+      "reason": "Formal verification for AI agent governance is core compliance topic for regulated corporate deployments."
     },
     {
-      "url": "https://arxiv.org/abs/2612.17438",
+      "url": "https://arxiv.org/abs/2612.20062",
       "stage": "dropped_source_cap",
-      "reason": "Important taxonomy work on agentic task ecosystem from arXiv deserves to pass source cap."
+      "reason": "Agentic continual pre-training for data science agents addresses production-grade agent evolution and safety."
     },
     {
-      "url": "https://arxiv.org/abs/2612.18082",
+      "url": "https://arxiv.org/abs/2612.20191",
       "stage": "dropped_source_cap",
-      "reason": "CAMEL Framework is substantive agents systems work from arXiv with clear relevance."
+      "reason": "HaltBench tests agent permission withdrawal and stopping—critical safety control for regulated deployment."
     },
     {
-      "url": "https://arxiv.org/abs/2612.17398",
+      "url": "https://arxiv.org/abs/2612.19419",
       "stage": "dropped_source_cap",
-      "reason": "Auditing Anthropic's Lean mechanization work is high-value arXiv content on agent verification."
+      "reason": "ToolHammer exposes hardware-level attacks on agentic AI tool calls—serious security vulnerability for production systems."
     },
     {
-      "url": "https://arxiv.org/abs/2512.15033",
-      "stage": "dropped_ttl",
-      "reason": "LLM evaluation methodology paper from arXiv should survive TTL filtering as substantive research."
+      "url": "https://arxiv.org/abs/2612.20481",
+      "stage": "dropped_source_cap",
+      "reason": "Standards-guided agentic AI for infrastructure inspection demonstrates real-world regulated deployment pattern."
     },
     {
-      "url": "https://arxiv.org/abs/2612.17474",
-      "stage": "dropped_ttl",
-      "reason": "MCP agents calibration work is core agents research that deserves to pass TTL stage."
+      "url": "https://arxiv.org/abs/2612.21585",
+      "stage": "dropped_source_cap",
+      "reason": "Production agent logs case study on guardrail effectiveness addresses tangible compliance and safety measurement."
     },
     {
-      "url": "https://arxiv.org/abs/2612.19026",
-      "stage": "dropped_ttl",
-      "reason": "Multi-agent interaction benchmark from arXiv is substantive agentic systems work."
+      "url": "https://arxiv.org/abs/2612.22059",
+      "stage": "dropped_source_cap",
+      "reason": "Lifecycle assurance framework with formally analyzed decommissioning phase directly supports regulated agent lifecycle governance."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison analysis of Astra capabilities should survive TTL as trusted source commentary."
+      "url": "https://arxiv.org/abs/2612.20439",
+      "stage": "dropped_source_cap",
+      "reason": "Multi-agent LLM rule-authoring system deployed at scale demonstrates production agent governance pattern."
     },
     {
-      "url": "https://www.air.security/blog-posts/ai-hulud",
-      "stage": "dropped_ttl",
-      "reason": "Active malicious campaign targeting AI agents is high-signal security research content."
+      "url": "https://arxiv.org/abs/2612.11046",
+      "stage": "dropped_source_cap",
+      "reason": "Cyber red-teaming capabilities for frontier LLMs directly support adversarial testing requirements in regulated environments."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-sabotage-examples/",
-      "reason": "Speculative listicle about Anthropic's report lacks original analysis and is vendor-adjacent commentary."
+      "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/",
+      "reason": "Entertainment industry use case lacks substance for regulated AI product governance focus."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-viral-demos/",
-      "reason": "Low-substance viral demo roundup is marketing-adjacent content without technical depth."
+      "url": "https://www.mindstudio.ai/blog/zaya15-8b-diffusion-model/",
+      "reason": "Technical deep-dive on diffusion model internals is tangential to agentic AI governance concerns."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/how-to-run-panda-1-locally/",
-      "reason": "Operational tutorial lacks substantive technical or research insight into the model itself."
+      "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-uncensored/",
+      "reason": "Vendor model announcement without regulatory or governance substance; promotional framing."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/nanbeige4-3-3b-benchmark-results/",
-      "reason": "Benchmark comparison listicle without detailed methodology is low-substance model hype."
+      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
+      "reason": "Model comparison benchmarks lack governance or deployment relevance for regulated settings."
     },
     {
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "reason": "Customer success story is vendor marketing content, not substantive AI/ML research."
+      "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+      "reason": "Medical toxicology study on Vietnam-era chemical exposure; unrelated to AI agents or governance."
     },
     {
-      "url": "https://openai.com/index/norad-tracks-santa-2026",
-      "reason": "Holiday partnership announcement is promotional content unrelated to AI agents or research."
-    },
-    {
-      "url": "https://status.hashicorp.com",
-      "reason": "Infrastructure status page is unrelated to AI content and not news-relevant."
+      "url": "https://www.mindstudio.ai/blog/ai-model-efficiency-vs-speed/",
+      "reason": "Generic opinion piece on throughput metrics; no actionable governance or safety insights."
     },
     {
       "url": "https://www.mindstudio.ai/blog/anthropic-dario-amodei-contradictions/",
-      "reason": "Speculative opinion piece on corporate tensions lacks substantive technical or research value."
+      "reason": "Speculative narrative about executive contradictions; lacks substantive technical or policy analysis."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/panda-1-human-sounding-writing-model/",
-      "reason": "Generic model announcement without technical depth or research contribution."
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-rogue-copy-risk/",
+      "reason": "Sensationalized headline about monitoring gaps lacks verified facts or actionable governance guidance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-vs-gemini-4-neon/",
-      "reason": "High-level product comparison without technical analysis or substantive insight."
+      "url": "https://www.mindstudio.ai/blog/chatllm-abacus-ai-pricing/",
+      "reason": "Pricing and feature breakdown for consumer SaaS product lacks enterprise governance relevance."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/higgsfield-mcp-claude-viral-shorts-howto/",
+      "reason": "How-to guide for social media content creation is marketing adjacent, not governance-relevant."
     }
   ]
 }
