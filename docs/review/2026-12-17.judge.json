@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-17",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2611.14581",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality arXiv agent evaluation research (score 12.79) on evaluator disagreement in AI agents—core agentic AI content that merits inclusion."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23324",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive agent safety research on guardrails for agent-to-agent traffic (score 11.79)—directly relevant to regulated AI governance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24687",
+      "stage": "dropped_source_cap",
+      "reason": "Novel agentic RL method on multi-orchestration training (score 11.79)—important technical contribution to agent generalization."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24761",
+      "stage": "dropped_source_cap",
+      "reason": "Research on coordination challenges in multi-agent LLM systems (score 11.79)—critical for understanding agent collaboration constraints."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22966",
+      "stage": "dropped_source_cap",
+      "reason": "Evidence-constrained multi-agent framework for auditable mechanical design (score 10.79)—bridges agents and verification, relevant to regulated settings."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23541",
+      "stage": "dropped_source_cap",
+      "reason": "Research on automated auditing of frontier AI companies (score 9.79)—directly applicable to regulated corporate governance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22965",
+      "stage": "dropped_source_cap",
+      "reason": "Empirical measurement of LLM inference performance across providers (score 9.79)—operationally relevant for infrastructure decisions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24307",
+      "stage": "dropped_source_cap",
+      "reason": "SIEVE—a scalable interpretability and evaluation engine (score 9.79)—directly supports regulated evaluation and transparency."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23474",
+      "stage": "dropped_ttl",
+      "reason": "LLM tool use over MCP in engineering design (score 14.79)—substantive agent systems work that crossed TTL despite high relevance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23640",
+      "stage": "dropped_ttl",
+      "reason": "Biomedical AI agent efficiency benchmarking with TraceCoach (score 12.79)—high-value domain-specific agent research unexpectedly expired."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/skydive-gaming-anti-cheat/",
+      "reason": "Speculative vendor marketing framing about game-playing AI and anti-cheat; lacks substantive technical content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-1214-benchmark-test/",
+      "reason": "Benchmark comparison marketing for a minor model variant; low substance relative to other dropped arXiv work."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
+      "reason": "Routine model comparison blog post lacking novel insight; prioritized over substantive research."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/zaya15-vs-nemotron-benchmark/",
+      "reason": "Generic model benchmark comparison with minimal analytical depth; vendor-driven content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gpt-63-astra-pricing-access/",
+      "reason": "Pure pricing/access post with no technical or research value; low-substance vendor information."
+    },
+    {
+      "url": "https://www.techmeme.com/261216/p56#a261216p56",
+      "reason": "Speculative OpenAI IPO timing rumor; finance/corporate news unrelated to AI/ML substance."
+    },
+    {
+      "url": "https://www.techmeme.com/261216/p53#a261216p53",
+      "reason": "Anthropic chip financing rumor; corporate finance news lacking technical or operational substance."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "reason": "Meta-commentary ('Show HN') about EC2 naming; tangential to core AI/agents, prioritized over arXiv drops."
+    },
+    {
+      "url": "https://www.allstate.com/serviceupdate",
+      "reason": "Allstate operational/attack notice unrelated to AI/ML product development; kept despite low relevance."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+      "reason": "xkcd comic commentary; cultural content unrelated to AI/ML, prioritized over substantive research."
+    }
+  ]
+}
