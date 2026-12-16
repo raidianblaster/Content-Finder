@@ -3,97 +3,76 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2606.18037",
+      "url": "https://arxiv.org/abs/2612.23942",
       "stage": "dropped_source_cap",
-      "reason": "High-scoring arXiv agent/MCP paper on factuality verification deserved retention over lower-quality content."
+      "reason": "High-quality arXiv agents paper on LLM-based circuit repair orchestration with strong relevance to agentic AI."
     },
     {
-      "url": "https://arxiv.org/abs/2612.19414",
+      "url": "https://arxiv.org/abs/2611.14581",
       "stage": "dropped_source_cap",
-      "reason": "Substantive multi-agent research on safety and refusal patterns should have survived source cap."
+      "reason": "Substantive arXiv research on evaluating AI agents with empirical comparison of scoring methods; directly relevant to agent evaluation."
     },
     {
-      "url": "https://arxiv.org/abs/2612.20062",
+      "url": "https://arxiv.org/abs/2612.23324",
       "stage": "dropped_source_cap",
-      "reason": "Direct agent/data-science relevance with score 10.79 undermined by aggressive source capping."
+      "reason": "arXiv paper on safety for agent-to-agent communication with multi-label benchmark; addresses critical agent safety concern."
     },
     {
-      "url": "https://arxiv.org/abs/2612.20439",
+      "url": "https://arxiv.org/abs/2612.24687",
       "stage": "dropped_source_cap",
-      "reason": "Production multi-agent LLM deployment for infrastructure review is high-signal enterprise use case."
+      "reason": "arXiv research on generalizable LLM agents via multi-orchestration RL; directly addresses core agent training challenge."
     },
     {
-      "url": "https://arxiv.org/abs/2612.20542",
+      "url": "https://arxiv.org/abs/2612.24761",
       "stage": "dropped_source_cap",
-      "reason": "Agentic biomedical knowledge graph work from trusted arXiv represents substantial technical contribution."
+      "reason": "arXiv paper examining how communication disparities affect LLM agent cooperation; timely for multi-agent systems."
     },
     {
-      "url": "https://arxiv.org/abs/2612.19621",
+      "url": "https://arxiv.org/abs/2612.22966",
       "stage": "dropped_source_cap",
-      "reason": "MCP-Web tool exposure for agents at scale is directly relevant to agent capability expansion."
+      "reason": "arXiv research on multi-agent framework for auditable mechanical design with LLM agents; substantive application work."
     },
     {
-      "url": "https://arxiv.org/abs/2611.07461",
-      "stage": "dropped_ttl",
-      "reason": "Agent-native primitives as reusable building blocks for real-world tasks is core agent systems work."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.19299",
-      "stage": "dropped_ttl",
-      "reason": "PaperPush AI companion for scientific publishing demonstrates high-impact agentic application."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.21776",
-      "stage": "dropped_ttl",
-      "reason": "Safer agentic supercomputer use addresses safety/governance concerns central to regulated environments."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.11046",
+      "url": "https://arxiv.org/abs/2609.37686",
       "stage": "dropped_source_cap",
-      "reason": "Scaling cyber red-teaming for frontier LLM agents is security-critical for responsible AI deployment."
+      "reason": "arXiv benchmark paper evaluating frontier agents on professional engineering tasks; important capability assessment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23541",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper on automated auditing as independent oversight for frontier AI; addresses governance gap relevant to regulated environment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22965",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv research measuring LLM inference characteristics across providers; practical performance data for infrastructure decisions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40914",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper on access control for agentic AI systems; critical security/governance pattern for regulated environments."
     }
   ],
   "suspect_keeps": [
     {
+      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
+      "reason": "Vendor marketing comparison blog with minimal substantive content; belongs in a model review category, not core AI/agents news."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/zaya15-vs-nemotron-benchmark/",
+      "reason": "Low-substance model benchmarking post from vendor site; promotional rather than research or news value."
+    },
+    {
       "url": "https://www.mindstudio.ai/blog/gpt-63-astra-pricing-access/",
-      "reason": "MindStudio pricing listicle lacks substantive technical content and reads as vendor marketing."
+      "reason": "MindStudio pricing and access guide; marketing content without substantive AI/ML insight."
     },
     {
       "url": "https://www.mindstudio.ai/blog/zaya15-8b-diffusion-model/",
-      "reason": "Speculative coverage of an obscure model variant without independent analysis or benchmarking."
+      "reason": "Vendor blog post describing a model; lacks independent analysis or research contribution."
     },
     {
       "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-uncensored/",
-      "reason": "Listicle on model access and pricing is low-substance promotional content."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
-      "reason": "Comparative model sizing without research rigor is marketing-adjacent filler."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/",
-      "reason": "Celebrity builder anecdote lacks substantive technical or policy relevance for regulated environment."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/anthropic-dario-amodei-contradictions/",
-      "reason": "Opinion-driven narrative about executive statements without factual grounding or primary sources."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-rogue-copy-risk/",
-      "reason": "Speculative safety commentary based on incomplete public information rather than evidence."
-    },
-    {
-      "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
-      "reason": "Medical research on Agent Orange exposure is unrelated to AI agents and pipeline miscategorization."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50906074",
-      "title": "Ask HN: How do I stop getting dumber",
-      "reason": "Meta discussion thread about cognitive decline lacks relevance to AI/agent systems."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/ai-model-efficiency-vs-speed/",
-      "reason": "Generic model performance commentary without technical depth or novel insight."
+      "reason": "Brief model access and pricing post from vendor; low-substance promotional content."
     }
   ]
 }
