@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.24687",
+      "url": "https://arxiv.org/abs/2612.25183",
       "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv agent research on LLM orchestration with strong score (11.77) from trusted source."
+      "reason": "High-relevance agent/systems paper on root cause localization with score 11.8 from trusted arXiv source."
     },
     {
-      "url": "https://arxiv.org/abs/2612.24761",
+      "url": "https://arxiv.org/abs/2607.13104",
       "stage": "dropped_source_cap",
-      "reason": "Substantive multi-agent LLM research on communication challenges, score 11.77, core to agent systems."
+      "reason": "Survey on self-improving agentic systems (score 11.8) is substantive and directly on-brand for AI/agents coverage."
     },
     {
-      "url": "https://arxiv.org/abs/2612.22966",
+      "url": "https://arxiv.org/abs/2612.25603",
       "stage": "dropped_source_cap",
-      "reason": "Agent framework for mechanical design verification combining LLM and evidence, score 10.77."
+      "reason": "Agent-focused fine-tuning system paper (score 10.8) addresses democratization of LLM adaptation, clear signal."
     },
     {
-      "url": "https://arxiv.org/abs/2612.23541",
+      "url": "https://arxiv.org/abs/2612.26013",
       "stage": "dropped_source_cap",
-      "reason": "Important policy/governance work on AI auditing by arXiv, score 9.77, relevant to regulated environment."
+      "reason": "Multi-agent failure attribution work (score 10.8) is substantive research on agentic robustness."
     },
     {
-      "url": "https://arxiv.org/abs/2612.22965",
+      "url": "https://arxiv.org/abs/2609.28504",
       "stage": "dropped_source_cap",
-      "reason": "LLM inference benchmarking across providers measuring real-world performance, score 9.77."
+      "reason": "Early insights on AI in science (score 10.8) is high-level strategic coverage from trusted venue."
     },
     {
-      "url": "https://arxiv.org/abs/2612.24307",
+      "url": "https://arxiv.org/abs/2612.25628",
       "stage": "dropped_source_cap",
-      "reason": "SIEVE interpretability and evaluation framework for LLMs, score 9.77, substantive technical contribution."
+      "reason": "FEAL benchmark for agentic labs (score 9.8) is foundational evaluation work for emerging agent capability space."
     },
     {
-      "url": "https://arxiv.org/abs/2612.23474",
+      "url": "https://arxiv.org/abs/2612.25601",
+      "stage": "dropped_source_cap",
+      "reason": "AgentOrdeal security benchmark (score 8.8) addresses critical safety evaluation for autonomous agents."
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.11079",
+      "stage": "dropped_source_cap",
+      "reason": "LLMs as AI scientists benchmark (score 7.8) is high-impact work on agent capability assessment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10785",
+      "stage": "dropped_source_cap",
+      "reason": "RSI4S-Bench on recursive self-improvement (score 7.8) is core technical work on agent evolution."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21382",
       "stage": "dropped_ttl",
-      "reason": "High-signal arXiv agent research on LLM tool use over MCP protocol, score 14.77, strong relevance."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.23640",
-      "stage": "dropped_ttl",
-      "reason": "Biomedical AI agent benchmarking with TraceCoach efficiency framework, score 12.77, domain-specific agents."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.23954",
-      "stage": "dropped_ttl",
-      "reason": "Agent-based CFD simulation framework for engineering, score 12.77, substantive application research."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.23942",
-      "stage": "dropped_ttl",
-      "reason": "LLM agents for analog circuit generation with repair routing, score 12.77, technical depth."
+      "reason": "AIRun production framework for MCP tool evolution (score 11.8) is high-signal infrastructure work for agents."
     }
   ],
   "suspect_keeps": [
     {
+      "url": "https://www.mindstudio.ai/blog/addy-osmani-claude-code-factory-tips/",
+      "reason": "Listicle of coding tips is lightweight vendor promotional content masquerading as tutorial."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gemini-4-neon-personality/",
+      "reason": "Speculative blog post about model personality quirks lacks substantive technical depth or primary source."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gemini-titanium-restricted-access/",
+      "reason": "Sensationalist headline about 'hacking-capable AI' is unsubstantiated hype rather than factual reporting."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/loyal-6gb-benchmarks-vs-qwen-bonsai/",
+      "reason": "Model comparison benchmarks are routine vendor-driven performance marketing, low substance."
+    },
+    {
       "url": "https://www.mindstudio.ai/blog/deepseek-v4-1-flash-1214-benchmark-test/",
-      "reason": "Vendor blog post comparing DeepSeek model benchmarks, low substance promotional content."
+      "reason": "Benchmark comparison post is light promotional content without independent analysis or novel insight."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/nanbeige-4-33b-vs-minicpm-5-15b/",
-      "reason": "MindStudio vendor comparison blog, repetitive model benchmarking without substantive analysis."
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "reason": "Vendor customer success story is corporate marketing material, not substantive news."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/zaya15-vs-nemotron-benchmark/",
-      "reason": "MindStudio vendor blog with model comparison, low-signal model benchmark post."
+      "url": "https://openai.com/index/global-post-election-report",
+      "reason": "Post-election analysis report is tangential to AI/ML product focus; more policy/social analysis."
+    },
+    {
+      "url": "https://www.techmeme.com/261217/p47#a261217p47",
+      "reason": "Earnings/adoption metrics on Copilot seats are business metrics, not technical or product signal."
+    },
+    {
+      "url": "https://www.techmeme.com/261217/p54#a261217p54",
+      "reason": "Meta internal memo leak is corporate roadmap gossip, low substantive technical value."
     },
     {
       "url": "https://www.mindstudio.ai/blog/skydive-gaming-anti-cheat/",
-      "reason": "Vendor blog speculation on AI gaming implications, low substance hype without technical depth."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/skydive-hands-on-first-impressions/",
-      "reason": "MindStudio vendor impression post on Skydive, light promotional/opinion content."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/skydive-pricing-usage-limits/",
-      "reason": "MindStudio vendor pricing explanation post, low-signal commercial information."
-    },
-    {
-      "url": "https://tactile.earth/cloudburst/",
-      "reason": "Unrelated Show HN about relief maps, no connection to AI/ML/agents topic."
-    },
-    {
-      "url": "https://www.techmeme.com/261216/p56#a261216p56",
-      "reason": "OpenAI IPO speculation item, financial/corporate news unrelated to AI technology substantive work."
-    },
-    {
-      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
-      "reason": "Mathematical theorem result lacking AI/ML relevance; hype-driven inclusion from low-score item."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50927814",
-      "reason": "Meta-commentary complaint about Claude outputs, low substance opinion post with no technical merit."
+      "reason": "Speculative post about gaming anti-cheat implications is tangential to core AI/agent development coverage."
     }
   ]
 }
