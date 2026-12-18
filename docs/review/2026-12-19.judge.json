@@ -3,76 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.28717",
-      "stage": "dropped_source_cap",
-      "reason": "High-relevance agent RL research from arXiv with strong score (11.8) addressing credit attribution in agentic systems."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.27331",
-      "stage": "dropped_source_cap",
-      "reason": "Agent Arena is a substantial benchmark paper (score 10.8) for systematic agentic AI evaluation, directly on-topic."
-    },
-    {
       "url": "https://arxiv.org/abs/2612.28037",
       "stage": "dropped_source_cap",
-      "reason": "Learning potential of small LMs for tool use (score 10.8) is substantive agent capability research from trusted source."
+      "reason": "High-signal arXiv agents paper on small LM learning with tool use deserves inclusion despite source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.28703",
       "stage": "dropped_source_cap",
-      "reason": "LexBench-Web-Fetch benchmark (score 10.8) for agent-oriented browsers is core agentic AI infrastructure research."
+      "reason": "LexBench-Web-Fetch is a substantive agent-oriented benchmark for web interaction that merits retention."
     },
     {
       "url": "https://arxiv.org/abs/2612.28911",
       "stage": "dropped_source_cap",
-      "reason": "Project Alicization technical report (score 10.8) on full-duplex AI companion with memory is substantive agentic system design."
+      "reason": "Project Alicization technical report on full-duplex AI companions with memory is core agent research."
     },
     {
       "url": "https://arxiv.org/abs/2611.39420",
       "stage": "dropped_source_cap",
-      "reason": "Authorization scope for LLM coding agents (score 10.8) addresses critical safety in agent tool use."
+      "reason": "Authorization scope for LLM-based coding agents addresses critical safety gap in agent systems."
     },
     {
       "url": "https://arxiv.org/abs/2612.28783",
       "stage": "dropped_source_cap",
-      "reason": "Latent communication diagnosis in multi-agent LLMs (score 9.8) is substantive agent coordination research."
+      "reason": "Multi-agent LLM latent communication diagnostics is substantive research on agent behavior."
     },
     {
       "url": "https://arxiv.org/abs/2612.27248",
       "stage": "dropped_source_cap",
-      "reason": "Context graph compilation strategies for agentic retrieval (score 9.8) addresses core agent inference optimization."
+      "reason": "Context graph compilation strategies for agentic retrieval is high-relevance agent infrastructure work."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27710",
+      "stage": "dropped_source_cap",
+      "reason": "LLM-as-judge audit of medical AI agent benchmarks is methodologically important evaluation work."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28226",
+      "stage": "dropped_source_cap",
+      "reason": "Network safety via local kernels addresses concrete agent safety challenge with rigorous approach."
     },
     {
       "url": "https://arxiv.org/abs/2607.11698",
       "stage": "dropped_source_cap",
-      "reason": "Agent security vulnerability discovery (score 9.8) is high-signal safety research for production agents."
+      "reason": "Agent-hacking-agents for vulnerability discovery is critical security research for production agents."
     },
     {
-      "url": "https://arxiv.org/abs/2612.27115",
-      "stage": "dropped_source_cap",
-      "reason": "Visual imagination and tool use unification (score 6.8) bridges key agent reasoning modalities."
+      "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison tool release on OpenAI integration is substantive technical contribution from trusted source."
     }
   ],
   "suspect_keeps": [
     {
+      "url": "https://www.mindstudio.ai/blog/perplexity-hydra-1-flash-model/",
+      "reason": "Speculative blog post comparing multi-agent vs single-agent research lacks substantive evidence."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/duckdb-duckal-local-etl-ai-data/",
+      "reason": "Generic how-to blog on DuckDB ETL is tangential vendor tutorial, not core AI research."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/host-claude-code-vps-247/",
+      "reason": "Generic hosting tutorial for Claude Code lacks novelty or substantive AI content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/seven-levels-of-claude-mastery/",
+      "reason": "List-style vendor guidance lacks rigor and reads as marketing content disguised as instruction."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/gemini-4-neon-personality/",
+      "reason": "Speculative narrative about model personality lacks evidence-based analysis."
+    },
+    {
+      "url": "https://www.techmeme.com/261218/p37#a261218p37",
+      "reason": "Stock price movement is financial news unrelated to AI/ML substance or regulatory environment."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-recursive-self-improvement/",
+      "reason": "Speculative interpretation of research without substantive technical contribution or rigor."
+    },
+    {
       "url": "https://www.mindstudio.ai/blog/how-to-vibe-code-game-ai-prompts/",
-      "reason": "Low-substance how-to blog post on prompt engineering for game development; lacks technical depth."
+      "reason": "Entertainment-focused blog post on streaming/gaming lacks relevance to regulated corporate AI pipeline."
     },
     {
       "url": "https://www.mindstudio.ai/blog/run-hydra-perplexity-locally/",
-      "reason": "Vendor tutorial blog (MindStudio) on running Perplexity's tool locally; primarily promotional content."
+      "reason": "Generic how-to guide for running third-party tools is vendor promotion, not substantive content."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage/",
-      "reason": "Product pricing comparison blog lacking substantive AI/ML insight; more consumer-focused marketing."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/loyal-6gb-benchmarks-vs-qwen-bonsai/",
-      "reason": "Benchmark comparison blog between minor model variants; low analytical depth and speculative positioning."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/gemini-titanium-restricted-access/",
-      "reason": "Speculative blog post about Google restricting model access; lacks substantive technical analysis or evidence."
+      "url": "https://www.techmeme.com/261218/p26#a261218p26",
+      "reason": "Technical UI implementation details are low-signal product updates without broader research value."
     }
   ]
 }
