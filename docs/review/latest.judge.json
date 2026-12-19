@@ -1,98 +1,82 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.28037",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "stage": "dropped_source_cap",
-      "reason": "High-signal arXiv agents paper on small LM learning with tool use deserves inclusion despite source cap."
+      "reason": "Official Anthropic blog post on AI safeguards policy—high-signal primary source that merited inclusion despite source cap."
     },
     {
-      "url": "https://arxiv.org/abs/2612.28703",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
       "stage": "dropped_source_cap",
-      "reason": "LexBench-Web-Fetch is a substantive agent-oriented benchmark for web interaction that merits retention."
+      "reason": "Technical deep-dive identifying bugs in Anthropic's Rattle parser—substantive security-relevant AI content from trusted analysis."
     },
     {
-      "url": "https://arxiv.org/abs/2612.28911",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
       "stage": "dropped_source_cap",
-      "reason": "Project Alicization technical report on full-duplex AI companions with memory is core agent research."
+      "reason": "Google's technical release on reducing coding agent token costs—primary source on agent optimization deserved final."
     },
     {
-      "url": "https://arxiv.org/abs/2611.39420",
+      "url": "https://arxiv.org/abs/2612.28930",
       "stage": "dropped_source_cap",
-      "reason": "Authorization scope for LLM-based coding agents addresses critical safety gap in agent systems."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.28783",
-      "stage": "dropped_source_cap",
-      "reason": "Multi-agent LLM latent communication diagnostics is substantive research on agent behavior."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.27248",
-      "stage": "dropped_source_cap",
-      "reason": "Context graph compilation strategies for agentic retrieval is high-relevance agent infrastructure work."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.27710",
-      "stage": "dropped_source_cap",
-      "reason": "LLM-as-judge audit of medical AI agent benchmarks is methodologically important evaluation work."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.28226",
-      "stage": "dropped_source_cap",
-      "reason": "Network safety via local kernels addresses concrete agent safety challenge with rigorous approach."
-    },
-    {
-      "url": "https://arxiv.org/abs/2607.11698",
-      "stage": "dropped_source_cap",
-      "reason": "Agent-hacking-agents for vulnerability discovery is critical security research for production agents."
+      "reason": "ArXiv paper on sub-millisecond inference—substantive ML research from trusted venue dropped despite high relevance."
     },
     {
       "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
       "stage": "dropped_ttl",
-      "reason": "Simon Willison tool release on OpenAI integration is substantive technical contribution from trusted source."
+      "reason": "Simon Willison tool release on LLM via Codex—high signal (10.55) from trusted source dropped by TTL despite freshness."
+    },
+    {
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "stage": "dropped_ttl",
+      "reason": "Performance optimization achieving 107.9 tok/s on RTX 3090—substantive technical content from HN with score 8.7 dropped by TTL."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "stage": "dropped_ttl",
+      "reason": "OpenAI research on human oversight of agent-mediated AI—official primary source on agents/oversight from trusted publisher dropped by TTL."
+    },
+    {
+      "url": "https://github.com/anthropics/rattle",
+      "stage": "dropped_ttl",
+      "reason": "Anthropic's Rattle language repository—official open-source release from trusted publisher (score 7.66) dropped by TTL."
+    },
+    {
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "stage": "dropped_ttl",
+      "reason": "Hugging Face blog on efficient agentic coding adapters—trusted source on agents/reasoning from authoritative publisher dropped by TTL."
+    },
+    {
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "stage": "dropped_ttl",
+      "reason": "OpenAI technical post on ChatGPT UI—primary source on agent/UI integration from trusted publisher dropped by TTL."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/perplexity-hydra-1-flash-model/",
-      "reason": "Speculative blog post comparing multi-agent vs single-agent research lacks substantive evidence."
+      "url": "https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model/",
+      "reason": "MindStudio product review/promotional content on Google model—vendor-adjacent marketing framed as technical analysis."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/duckdb-duckal-local-etl-ai-data/",
-      "reason": "Generic how-to blog on DuckDB ETL is tangential vendor tutorial, not core AI research."
+      "url": "https://www.mindstudio.ai/blog/google-gemini-computer-use-mac/",
+      "reason": "MindStudio tutorial on Gemini features—low-substance how-to guide masquerading as analysis."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/host-claude-code-vps-247/",
-      "reason": "Generic hosting tutorial for Claude Code lacks novelty or substantive AI content."
+      "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-claude-mcp/",
+      "reason": "MindStudio product integration guide—vendor tooling setup tutorial without substantive AI research insight."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/seven-levels-of-claude-mastery/",
-      "reason": "List-style vendor guidance lacks rigor and reads as marketing content disguised as instruction."
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "reason": "OpenAI customer success story—vendor marketing case study on ChatGPT business adoption."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gemini-4-neon-personality/",
-      "reason": "Speculative narrative about model personality lacks evidence-based analysis."
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "reason": "OpenAI customer success story—vendor marketing case study on code review product."
     },
     {
-      "url": "https://www.techmeme.com/261218/p37#a261218p37",
-      "reason": "Stock price movement is financial news unrelated to AI/ML substance or regulatory environment."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-recursive-self-improvement/",
-      "reason": "Speculative interpretation of research without substantive technical contribution or rigor."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/how-to-vibe-code-game-ai-prompts/",
-      "reason": "Entertainment-focused blog post on streaming/gaming lacks relevance to regulated corporate AI pipeline."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/run-hydra-perplexity-locally/",
-      "reason": "Generic how-to guide for running third-party tools is vendor promotion, not substantive content."
-    },
-    {
-      "url": "https://www.techmeme.com/261218/p26#a261218p26",
-      "reason": "Technical UI implementation details are low-signal product updates without broader research value."
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "reason": "OpenAI inference partnership announcement—vendor-focused product promotion masquerading as technical insight."
     }
   ]
 }
