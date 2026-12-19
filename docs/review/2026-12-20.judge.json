@@ -3,80 +3,70 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "stage": "dropped_source_cap",
-      "reason": "Official Anthropic blog post on AI safeguards policy—high-signal primary source that merited inclusion despite source cap."
-    },
-    {
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-      "stage": "dropped_source_cap",
-      "reason": "Technical deep-dive identifying bugs in Anthropic's Rattle parser—substantive security-relevant AI content from trusted analysis."
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-      "stage": "dropped_source_cap",
-      "reason": "Google's technical release on reducing coding agent token costs—primary source on agent optimization deserved final."
-    },
-    {
       "url": "https://arxiv.org/abs/2612.28930",
       "stage": "dropped_source_cap",
-      "reason": "ArXiv paper on sub-millisecond inference—substantive ML research from trusted venue dropped despite high relevance."
+      "reason": "High-quality ArXiv research on efficient inference (0.76ms token prediction) from trusted academic source, substantive ML content that merits inclusion."
     },
     {
       "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
       "stage": "dropped_ttl",
-      "reason": "Simon Willison tool release on LLM via Codex—high signal (10.55) from trusted source dropped by TTL despite freshness."
+      "reason": "Simon Willison tool release (10.53 score) is high-signal developer content from trusted source, cross-day TTL drop appears premature."
+    },
+    {
+      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "stage": "dropped_ttl",
+      "reason": "Major NPR investigation (10.06 score) on OpenAI/Anthropic safety culture with significant public interest, TTL drop is questionable."
     },
     {
       "url": "https://github.com/V3sr/chonk.cpp",
       "stage": "dropped_ttl",
-      "reason": "Performance optimization achieving 107.9 tok/s on RTX 3090—substantive technical content from HN with score 8.7 dropped by TTL."
+      "reason": "High-performing LLM inference code (107.9 tok/s, 8.68 score) demonstrates practical AI/ML innovation, substantive technical content worth retaining."
     },
     {
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "stage": "dropped_ttl",
-      "reason": "OpenAI research on human oversight of agent-mediated AI—official primary source on agents/oversight from trusted publisher dropped by TTL."
+      "reason": "OpenAI research on AI agent oversight (8.58 score) is substantive and timely given agent discussions, should not be TTL-dropped."
+    },
+    {
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "stage": "dropped_ttl",
+      "reason": "High-signal analysis (7.9 score) from trusted Latent Space author on critical AI safety policy issue, substantive commentary deserving retention."
     },
     {
       "url": "https://github.com/anthropics/rattle",
       "stage": "dropped_ttl",
-      "reason": "Anthropic's Rattle language repository—official open-source release from trusted publisher (score 7.66) dropped by TTL."
+      "reason": "Anthropic's formal verification language (7.64 score) is significant technical release with direct AI safety implications, TTL drop questionable."
     },
     {
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "stage": "dropped_ttl",
-      "reason": "Hugging Face blog on efficient agentic coding adapters—trusted source on agents/reasoning from authoritative publisher dropped by TTL."
-    },
-    {
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
-      "stage": "dropped_ttl",
-      "reason": "OpenAI technical post on ChatGPT UI—primary source on agent/UI integration from trusted publisher dropped by TTL."
+      "reason": "Hugging Face technical blog on efficient agentic coding LoRA adapters is substantive ML/AI content from trusted source, should be retained."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model/",
-      "reason": "MindStudio product review/promotional content on Google model—vendor-adjacent marketing framed as technical analysis."
+      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-api-pricing/",
+      "reason": "MindStudio vendor marketing content on pricing; repetitive coverage pattern across multiple MindStudio articles suggests promotional rather than editorial merit."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/google-gemini-computer-use-mac/",
-      "reason": "MindStudio tutorial on Gemini features—low-substance how-to guide masquerading as analysis."
+      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-realtime-video-voice/",
+      "reason": "MindStudio marketing explainer with limited novelty; part of saturated promotional coverage from same low-signal vendor source."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-claude-mcp/",
-      "reason": "MindStudio product integration guide—vendor tooling setup tutorial without substantive AI research insight."
+      "url": "https://www.mindstudio.ai/blog/run-hydra-1-flash-cli-locally/",
+      "reason": "MindStudio tutorial content lacks original insight; duplicates substance of dropped content from same low-authority vendor source."
     },
     {
-      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "reason": "OpenAI customer success story—vendor marketing case study on ChatGPT business adoption."
+      "url": "https://www.mindstudio.ai/blog/ai-skills-2027-software-factories/",
+      "reason": "MindStudio trend prediction article is light opinion content without technical depth or novel research backing claims."
     },
     {
-      "url": "https://openai.com/business/customer-stories/qodo",
-      "reason": "OpenAI customer success story—vendor marketing case study on code review product."
+      "url": "https://www.mindstudio.ai/blog/claude-updates-widgets-duet/",
+      "reason": "MindStudio product feature summary is shallow vendor coverage lacking original analysis or critical perspective."
     },
     {
-      "url": "https://openai.com/index/faster-inference-with-etched",
-      "reason": "OpenAI inference partnership announcement—vendor-focused product promotion masquerading as technical insight."
+      "url": "https://www.techmeme.com/261219/p5#a261219p5",
+      "reason": "Speculative reporting on internal Anthropic discussions lacks substantive evidence; Techmeme summary format reduces signal versus primary sources."
     }
   ]
 }

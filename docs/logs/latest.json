@@ -2,11 +2,11 @@
   "date": "2026-12-20",
   "prompt_version": "v2",
   "pipeline": {
-    "fetched": 125,
-    "after_keyword_filter": 72,
-    "after_dedupe": 68,
-    "after_ttl_filter": 51,
-    "after_source_cap": 13
+    "fetched": 126,
+    "after_keyword_filter": 76,
+    "after_dedupe": 71,
+    "after_ttl_filter": 42,
+    "after_source_cap": 10
   },
   "fetch_status": [
     {
@@ -24,10 +24,10 @@
       "error": null
     },
     {
-      "source": "Simon Willison",
+      "source": "Import AI (Jack Clark)",
       "kind": "rss",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "error": null
     },
     {
@@ -38,17 +38,17 @@
       "error": null
     },
     {
-      "source": "Import AI (Jack Clark)",
+      "source": "AI Snake Oil",
       "kind": "rss",
       "ok": true,
       "items": 0,
       "error": null
     },
     {
-      "source": "AI Snake Oil",
+      "source": "Simon Willison",
       "kind": "rss",
       "ok": true,
-      "items": 0,
+      "items": 9,
       "error": null
     },
     {
@@ -73,17 +73,17 @@
       "error": null
     },
     {
-      "source": "arXiv cs.AI",
-      "kind": "rss",
-      "ok": true,
-      "items": 0,
-      "error": null
-    },
-    {
       "source": "OpenAI News",
       "kind": "rss",
       "ok": true,
       "items": 7,
+      "error": null
+    },
+    {
+      "source": "arXiv cs.AI",
+      "kind": "rss",
+      "ok": true,
+      "items": 0,
       "error": null
     },
     {
@@ -108,13 +108,6 @@
       "error": null
     },
     {
-      "source": "The Pragmatic Engineer",
-      "kind": "rss",
-      "ok": true,
-      "items": 0,
-      "error": null
-    },
-    {
       "source": "Stratechery",
       "kind": "rss",
       "ok": true,
@@ -136,10 +129,10 @@
       "error": null
     },
     {
-      "source": "HN: AI agents",
-      "kind": "hn",
+      "source": "The Pragmatic Engineer",
+      "kind": "rss",
       "ok": true,
-      "items": 1,
+      "items": 0,
       "error": null
     },
     {
@@ -150,17 +143,31 @@
       "error": null
     },
     {
+      "source": "HN: AI agents",
+      "kind": "hn",
+      "ok": true,
+      "items": 1,
+      "error": null
+    },
+    {
       "source": "HN: LLM",
       "kind": "hn",
       "ok": true,
-      "items": 2,
+      "items": 3,
       "error": null
     },
     {
       "source": "HN: Claude",
       "kind": "hn",
       "ok": true,
-      "items": 3,
+      "items": 4,
+      "error": null
+    },
+    {
+      "source": "HN: MCP",
+      "kind": "hn",
+      "ok": true,
+      "items": 4,
       "error": null
     },
     {
@@ -171,13 +178,6 @@
       "error": null
     },
     {
-      "source": "HN: MCP",
-      "kind": "hn",
-      "ok": true,
-      "items": 3,
-      "error": null
-    },
-    {
       "source": "HN: AI regulation",
       "kind": "hn",
       "ok": true,
@@ -185,14 +185,14 @@
       "error": null
     },
     {
-      "source": "HN: eval",
+      "source": "HN: fine-tuning",
       "kind": "hn",
       "ok": true,
-      "items": 1,
+      "items": 0,
       "error": null
     },
     {
-      "source": "HN: fine-tuning",
+      "source": "HN: eval",
       "kind": "hn",
       "ok": true,
       "items": 0,
@@ -222,50 +222,66 @@
   ],
   "dropped_keyword": [
     {
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "summary": "",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "source": "Hugging Face Blog",
+      "score": 2.5,
+      "score_components": {
+        "keyword": 0,
+        "recency": 0.7513,
+        "recency_term": 1.5026,
+        "src_bonus": 1,
+        "hn_bonus": 0.0,
+        "total": 2.502554391312831
+      },
+      "age_days": 1.7
+    },
+    {
       "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
       "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube , datasett",
       "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
       "source": "Simon Willison",
-      "score": 4.72,
+      "score": 4.7,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8592,
-        "recency_term": 1.7185,
+        "recency": 0.8496,
+        "recency_term": 1.6991,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.718487272466931
+        "total": 4.699138385952381
       },
-      "age_days": 1.0
+      "age_days": 1.1
     },
     {
       "title": "datasette-import-from-url 0.1a1",
       "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video . Tags: datasette",
       "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
       "source": "Simon Willison",
-      "score": 4.7,
+      "score": 4.68,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8501,
-        "recency_term": 1.7001,
+        "recency": 0.8404,
+        "recency_term": 1.6808,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.700137404685846
+        "total": 4.680788518194444
       },
-      "age_days": 1.0
+      "age_days": 1.1
     },
     {
       "title": "datasette-open-data-search 0.1a0",
       "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video . Tags: datasette",
       "url": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
       "source": "Simon Willison",
-      "score": 4.7,
+      "score": 4.68,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8497,
-        "recency_term": 1.6994,
+        "recency": 0.84,
+        "recency_term": 1.68,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.699393357017196
+        "total": 4.680044470545635
       },
       "age_days": 1.1
     },
@@ -274,14 +290,14 @@
       "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own. You can use it in pyproject.toml like this: dependencies = [ \"ijson; sys_platform != 'emscripten'\", \"ijson-pyodide; sys_platform == 'emscripten'\", ] Now that Datasette plugins work in Datasette Lite I keep finding dependencies like this that need a Pyodide wh",
       "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
       "source": "Simon Willison",
-      "score": 4.67,
+      "score": 4.65,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8354,
-        "recency_term": 1.6708,
+        "recency": 0.8257,
+        "recency_term": 1.6514,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.670798780211641
+        "total": 4.651449893769842
       },
       "age_days": 1.2
     },
@@ -290,142 +306,110 @@
       "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all datasette Tags: datasette , uv",
       "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
       "source": "Simon Willison",
-      "score": 4.65,
+      "score": 4.63,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8238,
-        "recency_term": 1.6476,
+        "recency": 0.8141,
+        "recency_term": 1.6282,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.647577880658069
+        "total": 4.628228994246031
       },
-      "age_days": 1.2
+      "age_days": 1.3
     },
     {
       "title": "Quoting Gilad Edelman",
       "summary": "The victims here are the writers who don\u2019t cheat, the ones who choose their own words the old-fashioned way\u2014which is to say, at excruciating emotional cost\u2014and set them down, one after the other, until finally, maybe, they\u2019ve got something good enough to send out into the world \u2026 only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publ",
       "url": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
       "source": "Simon Willison",
-      "score": 4.47,
+      "score": 4.45,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7339,
-        "recency_term": 1.4678,
+        "recency": 0.7242,
+        "recency_term": 1.4484,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.467782907010582
+        "total": 4.448434020638228
       },
       "age_days": 1.9
-    },
-    {
-      "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
-      "summary": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) Today's Datasette Advent video is the first by a guest presenter: frequent collaborator Alex Garcia demonstrates his collaborative document editing plugin for Datasette, Datasette Paper . This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and you can also drop custom Datasette widgets into the document. Paste in the URL to a filtered table an",
-      "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
-      "source": "Simon Willison",
-      "score": 4.43,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.7147,
-        "recency_term": 1.4295,
-        "src_bonus": 3,
-        "hn_bonus": 0.0,
-        "total": 4.429469414847883
-      },
-      "age_days": 2.0
-    },
-    {
-      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
-      "summary": "",
-      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
-      "source": "Hugging Face Blog",
-      "score": 2.52,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.761,
-        "recency_term": 1.5219,
-        "src_bonus": 1,
-        "hn_bonus": 0.0,
-        "total": 2.5219032772486774
-      },
-      "age_days": 1.7
     },
     {
       "title": "Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly pets; Amazon deployed 5K+ pairs in 2026 and plans 20K+ in 2027 (Esther Fung/Wall Street Journal)",
       "summary": "Esther Fung / Wall Street Journal : Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly pets; Amazon deployed 5K+ pairs in 2026 and plans 20K+ in 2027 &nbsp; &mdash;&nbsp; They snap doorstep photos, help drivers navigate and warn of nearby dogs, all to shave seconds off deliveries during the holiday rush",
       "url": "https://www.techmeme.com/261219/p14#a261219p14",
       "source": "Techmeme",
-      "score": 3.0,
+      "score": 2.98,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9991,
-        "recency_term": 1.9982,
+        "recency": 0.9894,
+        "recency_term": 1.9789,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.998216107853836
+        "total": 2.978867221643519
       },
-      "age_days": 0.0
+      "age_days": 0.1
     },
     {
       "title": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become \"unavoidable\", and more (Lee Harris/Financial Times)",
       "summary": "Lee Harris / Financial Times : Q&amp;A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become &ldquo;unavoidable&rdquo;, and more &nbsp; &mdash;&nbsp; Thomas Buberl signals openness to Chinese models and argues the technology could increase rather than reduce demand for workers",
       "url": "https://www.techmeme.com/261219/p11#a261219p11",
       "source": "Techmeme",
-      "score": 2.93,
+      "score": 2.92,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9673,
-        "recency_term": 1.9346,
+        "recency": 0.9576,
+        "recency_term": 1.9152,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.9345653141104497
+        "total": 2.915216427906746
       },
-      "age_days": 0.2
+      "age_days": 0.3
     },
     {
       "title": "Crypto theft hit a record $10B in 2026, up from $4.34B in 2025, across 350+ incidents, up ~3x YoY; North Korea-linked attackers are suspected of stealing ~$8B (Chainalysis)",
       "summary": "Chainalysis : Crypto theft hit a record $10B in 2026, up from $4.34B in 2025, across 350+ incidents, up ~3x YoY; North Korea-linked attackers are suspected of stealing ~$8B &nbsp; &mdash;&nbsp; Summary&nbsp; &mdash; Crypto theft hit a record $10 billion in 2026.&nbsp; Losses more than doubled year over year, fueled by major attacks, including the record-breaking Binance hack.",
       "url": "https://www.techmeme.com/261219/p10#a261219p10",
       "source": "Techmeme",
-      "score": 2.91,
+      "score": 2.89,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9549,
-        "recency_term": 1.9098,
+        "recency": 0.9452,
+        "recency_term": 1.8904,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.9097637267228835
+        "total": 2.8904148405522485
       },
-      "age_days": 0.3
+      "age_days": 0.4
     },
     {
       "title": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and is broadly popular locally despite national anti-AI sentiment (CNBC)",
       "summary": "CNBC : A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and is broadly popular locally despite national anti-AI sentiment &nbsp; &mdash;&nbsp; An abandoned Nestl&eacute; factory in upstate New York, roughly 90 miles south of the Canadian border by car &hellip;",
       "url": "https://www.techmeme.com/261219/p9#a261219p9",
       "source": "Techmeme",
-      "score": 2.87,
+      "score": 2.85,
       "score_components": {
         "keyword": 0,
-        "recency": 0.937,
-        "recency_term": 1.874,
+        "recency": 0.9273,
+        "recency_term": 1.8547,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8740461340542325
+        "total": 2.854697247910053
       },
-      "age_days": 0.4
+      "age_days": 0.5
     },
     {
       "title": "A profile of CoreWeave, which pays ~$850M in quarterly interest, lost $709M in Q3, and plans to spend up to $39B this fiscal year, 3x its expected revenue (Rob Copeland/New York Times)",
       "summary": "Rob Copeland / New York Times : A profile of CoreWeave, which pays ~$850M in quarterly interest, lost $709M in Q3, and plans to spend up to $39B this fiscal year, 3x its expected revenue &nbsp; &mdash;&nbsp; A few hours after he officially became a billionaire, Brian Venturo, visibly perspiring, rose to address a packed crowd in the penthouse lounge atop Manhattan's Standard Hotel.",
       "url": "https://www.techmeme.com/261219/p8#a261219p8",
       "source": "Techmeme",
-      "score": 2.84,
+      "score": 2.82,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9192,
-        "recency_term": 1.8383,
+        "recency": 0.9095,
+        "recency_term": 1.819,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8383351551322753
+        "total": 2.818986269017857
       },
       "age_days": 0.6
     },
@@ -434,110 +418,110 @@
       "summary": "Josh Scott / BetaKit : PE firm Haveli Investments agrees to acquire and take private Montreal-based Tecsys, which sells healthcare and distribution supply chain software, for ~$621M &nbsp; &mdash;&nbsp; After nearly 30 years as a public company, Montr&eacute;al technology business Tecsys has struck an $897-million CAD deal &hellip;",
       "url": "https://www.techmeme.com/261219/p6#a261219p6",
       "source": "Techmeme",
-      "score": 2.83,
+      "score": 2.81,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9162,
-        "recency_term": 1.8324,
+        "recency": 0.9065,
+        "recency_term": 1.813,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8323761603406084
+        "total": 2.8130272742559526
       },
-      "age_days": 0.6
+      "age_days": 0.7
     },
     {
       "title": "Report: Alibaba's AI annualized recurring revenue surpassed ~$4.47B, hitting its FY target three months early, driven by revenue from its HappyWan video model (Ann Cao/South China Morning Post)",
       "summary": "Ann Cao / South China Morning Post : Report: Alibaba's AI annualized recurring revenue surpassed ~$4.47B, hitting its FY target three months early, driven by revenue from its HappyWan video model &nbsp; &mdash;&nbsp; Alibaba Group Holding's annualised recurring revenue (ARR) from artificial intelligence models and application services &hellip;",
       "url": "https://www.techmeme.com/261219/p4#a261219p4",
       "source": "Techmeme",
-      "score": 2.83,
+      "score": 2.81,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9132,
-        "recency_term": 1.8264,
+        "recency": 0.9035,
+        "recency_term": 1.8071,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8264303930555554
+        "total": 2.8070815070072754
       },
-      "age_days": 0.6
+      "age_days": 0.7
     },
     {
       "title": "Research: AI-related stocks make up 34% of the average US retail investor's portfolio, raising fears an AI slowdown could hurt consumers and the wider economy (Harriet Clarfelt/Financial Times)",
       "summary": "Harriet Clarfelt / Financial Times : Research: AI-related stocks make up 34% of the average US retail investor's portfolio, raising fears an AI slowdown could hurt consumers and the wider economy &nbsp; &mdash;&nbsp; Concentration of holdings adds to fears that slowdown in the sector could hit American consumers and the wider economy",
       "url": "https://www.techmeme.com/261219/p3#a261219p3",
       "source": "Techmeme",
-      "score": 2.82,
+      "score": 2.8,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9102,
-        "recency_term": 1.8205,
+        "recency": 0.9006,
+        "recency_term": 1.8011,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8204780120171957
+        "total": 2.80112912599537
       },
-      "age_days": 0.6
+      "age_days": 0.7
     },
     {
       "title": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November (Wall Street Journal)",
       "summary": "Wall Street Journal : Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November &nbsp; &mdash;&nbsp; Executives are hiring negotiators and printing crucial records on paper amid increasing hacks&nbsp; &mdash;&nbsp; The CEOs are spooked.",
       "url": "https://www.techmeme.com/261219/p2#a261219p2",
       "source": "Techmeme",
-      "score": 2.82,
+      "score": 2.8,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9093,
-        "recency_term": 1.8185,
+        "recency": 0.8996,
+        "recency_term": 1.7992,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8185335674900793
+        "total": 2.7991846814980157
       },
-      "age_days": 0.6
+      "age_days": 0.7
     },
     {
       "title": "World's biggest insurance broker Marsh received 141 US cyber insurance claims last week, 10x+ its 2025 weekly average of 13, amid a surge in AI-driven attacks (Lee Harris/Financial Times)",
       "summary": "Lee Harris / Financial Times : World's biggest insurance broker Marsh received 141 US cyber insurance claims last week, 10x+ its 2025 weekly average of 13, amid a surge in AI-driven attacks &nbsp; &mdash;&nbsp; Insurers are struggling to cope with a deluge of claims from US companies as cybercriminals run riot",
       "url": "https://www.techmeme.com/261219/p1#a261219p1",
       "source": "Techmeme",
-      "score": 2.82,
+      "score": 2.8,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9087,
-        "recency_term": 1.8175,
+        "recency": 0.8991,
+        "recency_term": 1.7981,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.8174952076190474
+        "total": 2.798146321656746
       },
-      "age_days": 0.6
+      "age_days": 0.7
     },
     {
       "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft (New York Times)",
       "summary": "New York Times : Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft &nbsp; &mdash;&nbsp; In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by &hellip;",
       "url": "https://www.techmeme.com/261218/p48#a261218p48",
       "source": "Techmeme",
-      "score": 2.8,
+      "score": 2.78,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8983,
-        "recency_term": 1.7967,
+        "recency": 0.8887,
+        "recency_term": 1.7773,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 2.7966817154695764
+        "total": 2.777332829540344
       },
-      "age_days": 0.7
+      "age_days": 0.8
     },
     {
       "title": "Market beyond your means",
       "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
       "url": "https://openai.com/index/market-beyond-your-means",
       "source": "OpenAI News",
-      "score": 4.46,
+      "score": 4.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 4.462336477331349
+        "total": 4.442987591415344
       },
       "age_days": 1.9
     },
@@ -546,14 +530,14 @@
       "summary": "The study identifies a need to better measure hurricane wind speeds, assess the prevalence of rainwater intrusion, and address the real-world performance of asphalt shingles to further inform the improvement of building codes.",
       "url": "https://www.nist.gov/news-events/news/2026/12/nist-report-assesses-wind-damage-hurricane-ians-landfall-florida",
       "source": "NIST News",
-      "score": 3.61,
+      "score": 3.59,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8026,
-        "recency_term": 1.6052,
+        "recency": 0.7929,
+        "recency_term": 1.5858,
         "src_bonus": 2,
         "hn_bonus": 0.0,
-        "total": 3.605193620102513
+        "total": 3.5858447342261908
       },
       "age_days": 1.4
     },
@@ -562,254 +546,222 @@
       "summary": "The best Stratechery content from the week of December 14, 2026, including the future of devices in an AI world, widgets and Skydive, and Andy Jassy on Amazon, AWS, and agents.",
       "url": "https://stratechery.com/2026/widgets-and-workbenches/",
       "source": "Stratechery",
-      "score": 3.68,
+      "score": 3.66,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8383,
-        "recency_term": 1.6766,
+        "recency": 0.8286,
+        "recency_term": 1.6573,
         "src_bonus": 2,
         "hn_bonus": 0.0,
-        "total": 3.676622191471561
+        "total": 3.6572733056216933
       },
-      "age_days": 1.1
-    },
-    {
-      "title": "Trees Before Trees: A Natural History of Billions of Years of Plant Evolution",
-      "summary": "94 points \u00b7 16 comments \u00b7 query: eval",
-      "url": "https://lithub.com/trees-before-trees-a-natural-history-of-billions-of-years-of-plant-evolution/",
-      "source": "Hacker News",
-      "score": 2.37,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.7159,
-        "recency_term": 1.4318,
-        "src_bonus": 0,
-        "hn_bonus": 0.94,
-        "total": 2.3717676940674606
-      },
-      "age_days": 2.0
+      "age_days": 1.2
     },
     {
       "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
-      "summary": "155 points \u00b7 248 comments \u00b7 query: RAG",
+      "summary": "156 points \u00b7 248 comments \u00b7 query: RAG",
       "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
       "source": "Hacker News",
-      "score": 3.26,
+      "score": 3.25,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8533,
-        "recency_term": 1.7065,
+        "recency": 0.8436,
+        "recency_term": 1.6872,
         "src_bonus": 0,
-        "hn_bonus": 1.55,
-        "total": 3.256506450628307
+        "hn_bonus": 1.56,
+        "total": 3.247157564854497
       },
-      "age_days": 1.0
-    },
-    {
-      "title": "Show HN: Kitten Red \u2013 compression ratios close to zlib -9, LZ4-like decode speed",
-      "summary": "79 points \u00b7 32 comments \u00b7 query: RAG",
-      "url": "https://github.com/FedNazar/KittenRed",
-      "source": "Hacker News",
-      "score": 2.24,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.7239,
-        "recency_term": 1.4477,
-        "src_bonus": 0,
-        "hn_bonus": 0.79,
-        "total": 2.2377035405291004
-      },
-      "age_days": 1.9
+      "age_days": 1.1
     },
     {
       "title": "DHS Software Used to Find Noncitizen Voters Had a 22% False Positive Rate",
       "summary": "65 points \u00b7 38 comments \u00b7 query: RAG",
       "url": "https://www.techdirt.com/2026/12/18/dhs-software-used-to-find-noncitizen-voters-had-a-22-false-positive-rate/",
       "source": "Hacker News",
-      "score": 2.33,
+      "score": 2.31,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8406,
-        "recency_term": 1.6813,
+        "recency": 0.831,
+        "recency_term": 1.6619,
         "src_bonus": 0,
         "hn_bonus": 0.65,
-        "total": 2.3312815828174602
+        "total": 2.3119326971064815
       },
-      "age_days": 1.1
+      "age_days": 1.2
     },
     {
       "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
-      "summary": "961 points \u00b7 293 comments \u00b7 query: RAG",
+      "summary": "1017 points \u00b7 301 comments \u00b7 query: RAG",
       "url": "https://news.ycombinator.com/item?id=50962809",
       "source": "Hacker News",
-      "score": 5.84,
+      "score": 5.82,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9221,
-        "recency_term": 1.8443,
+        "recency": 0.9125,
+        "recency_term": 1.8249,
         "src_bonus": 0,
         "hn_bonus": 4.0,
-        "total": 5.84427761452381
+        "total": 5.824928728822751
       },
-      "age_days": 0.5
+      "age_days": 0.6
     },
     {
       "title": "An attack with explosive drones in Colombia on Tuesday left more than 50 injured",
       "summary": "95 points \u00b7 135 comments \u00b7 query: RAG",
       "url": "https://www.razon.com.mx/mundo/2026/12/15/ataque-con-drones-explosivos-hoy-martes-en-colombia-deja-mas-de-50-heridos/",
       "source": "Hacker News",
-      "score": 2.62,
+      "score": 2.6,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8338,
-        "recency_term": 1.6676,
+        "recency": 0.8241,
+        "recency_term": 1.6483,
         "src_bonus": 0,
         "hn_bonus": 0.95,
-        "total": 2.617644016600529
+        "total": 2.5982951309126983
       },
       "age_days": 1.2
     },
     {
       "title": "IP address retention by ISPs approved in Germany",
-      "summary": "480 points \u00b7 383 comments \u00b7 query: RAG",
+      "summary": "481 points \u00b7 386 comments \u00b7 query: RAG",
       "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
       "source": "Hacker News",
-      "score": 5.6,
+      "score": 5.58,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7997,
-        "recency_term": 1.5993,
+        "recency": 0.79,
+        "recency_term": 1.58,
         "src_bonus": 0,
         "hn_bonus": 4.0,
-        "total": 5.599347058892196
+        "total": 5.579998173217593
       },
-      "age_days": 1.4
+      "age_days": 1.5
     },
     {
       "title": "\u201cReject all\u201d didn\u2019t stop tracking on popular websites where the click worked",
-      "summary": "351 points \u00b7 181 comments \u00b7 query: RAG",
+      "summary": "354 points \u00b7 184 comments \u00b7 query: RAG",
       "url": "https://opendingo.com/research/2026-11-popular-websites",
       "source": "Hacker News",
-      "score": 5.32,
+      "score": 5.33,
       "score_components": {
         "keyword": 0,
-        "recency": 0.9055,
-        "recency_term": 1.811,
+        "recency": 0.8958,
+        "recency_term": 1.7916,
         "src_bonus": 0,
-        "hn_bonus": 3.51,
-        "total": 5.320980656676587
+        "hn_bonus": 3.54,
+        "total": 5.331631771071429
       },
       "age_days": 0.7
     },
     {
       "title": "Ask HN: Should HN have its own /meet page?",
-      "summary": "367 points \u00b7 167 comments \u00b7 query: RAG",
+      "summary": "367 points \u00b7 168 comments \u00b7 query: RAG",
       "url": "https://news.ycombinator.com/item?id=50950472",
       "source": "Hacker News",
-      "score": 5.28,
+      "score": 5.26,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8051,
-        "recency_term": 1.6102,
+        "recency": 0.7954,
+        "recency_term": 1.5909,
         "src_bonus": 0,
         "hn_bonus": 3.67,
-        "total": 5.280213460876323
+        "total": 5.260864575284391
       },
       "age_days": 1.4
     },
     {
       "title": "Ask HN: What is the point of LICENCE in the AI age?",
-      "summary": "188 points \u00b7 268 comments \u00b7 query: RAG",
+      "summary": "189 points \u00b7 268 comments \u00b7 query: RAG",
       "url": "https://news.ycombinator.com/item?id=50954030",
       "source": "Hacker News",
       "score": 3.54,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8323,
-        "recency_term": 1.6646,
+        "recency": 0.8226,
+        "recency_term": 1.6453,
         "src_bonus": 0,
-        "hn_bonus": 1.88,
-        "total": 3.5446248365013227
+        "hn_bonus": 1.89,
+        "total": 3.535275950919312
+      },
+      "age_days": 1.2
+    },
+    {
+      "title": "City Wikis could make the internet kinda fun again",
+      "summary": "84 points \u00b7 22 comments \u00b7 query: RAG",
+      "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
+      "source": "Hacker News",
+      "score": 2.51,
+      "score_components": {
+        "keyword": 0,
+        "recency": 0.8333,
+        "recency_term": 1.6666,
+        "src_bonus": 0,
+        "hn_bonus": 0.84,
+        "total": 2.506631771001984
       },
       "age_days": 1.2
     },
     {
       "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
-      "summary": "346 points \u00b7 27 comments \u00b7 query: RAG",
+      "summary": "351 points \u00b7 27 comments \u00b7 query: RAG",
       "url": "https://github.com/emberian/swarmholler",
       "source": "Hacker News",
-      "score": 5.14,
+      "score": 5.17,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8388,
-        "recency_term": 1.6775,
+        "recency": 0.8291,
+        "recency_term": 1.6582,
         "src_bonus": 0,
-        "hn_bonus": 3.46,
-        "total": 5.137534889371693
+        "hn_bonus": 3.51,
+        "total": 5.1681860037830685
+      },
+      "age_days": 1.2
+    },
+    {
+      "title": "New versions of CockroachDB are going to be closed source",
+      "summary": "446 points \u00b7 272 comments \u00b7 query: RAG",
+      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+      "source": "Hacker News",
+      "score": 5.69,
+      "score_components": {
+        "keyword": 0,
+        "recency": 0.8455,
+        "recency_term": 1.6911,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 5.691089442913359
       },
       "age_days": 1.1
     },
     {
-      "title": "New versions of CockroachDB are going to be closed source",
-      "summary": "441 points \u00b7 270 comments \u00b7 query: RAG",
-      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
-      "source": "Hacker News",
-      "score": 5.71,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.8552,
-        "recency_term": 1.7104,
-        "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 5.710438328488756
-      },
-      "age_days": 1.0
-    },
-    {
       "title": "Luigi Mangione sentenced to 35 years in prison",
-      "summary": "277 points \u00b7 661 comments \u00b7 query: RAG",
+      "summary": "280 points \u00b7 671 comments \u00b7 query: RAG",
       "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
       "source": "Hacker News",
-      "score": 4.49,
+      "score": 4.5,
       "score_components": {
         "keyword": 0,
-        "recency": 0.8589,
-        "recency_term": 1.7178,
+        "recency": 0.8492,
+        "recency_term": 1.6985,
         "src_bonus": 0,
-        "hn_bonus": 2.77,
-        "total": 4.487815973955026
+        "hn_bonus": 2.8,
+        "total": 4.498467088392857
       },
-      "age_days": 1.0
-    },
-    {
-      "title": "New antibiotic found in Canadian soil targets bacteria that causes tuberculosis",
-      "summary": "115 points \u00b7 16 comments \u00b7 query: RAG",
-      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/new-antibiotic-found-canadian-soil-targets-bacteria-that-causes-tuberculosis-2026-12-16/",
-      "source": "Hacker News",
-      "score": 3.11,
-      "score_components": {
-        "keyword": 0,
-        "recency": 0.9794,
-        "recency_term": 1.9587,
-        "src_bonus": 0,
-        "hn_bonus": 1.15,
-        "total": 3.1087286723280423
-      },
-      "age_days": 0.1
+      "age_days": 1.1
     },
     {
       "title": "GR API Pricing for Relic-Y2K: What It Costs Per Million Tokens",
       "summary": "Relic-Y2K costs $0.10 per million input tokens and $0.30 per million output tokens on General Reasoning's GR API. Here's the full breakdown.",
       "url": "https://www.mindstudio.ai/blog/gr-api-pricing-relic-y2k/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.7480507622255292
+        "total": 1.7287018767195765
       },
       "age_days": 0.9
     },
@@ -818,14 +770,14 @@
       "summary": "How one filmmaker built a short film in two days with Meta's Muse Video 2, including prompt structure, workflow, and where the model still breaks.",
       "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-film-breakdown/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.7480507621759258
+        "total": 1.7287018766898148
       },
       "age_days": 0.9
     },
@@ -834,14 +786,14 @@
       "summary": "Meta's Muse Video 2 generates fast, realistic AI video via API. Here's what drives its cost structure and how it compares to rival video models.",
       "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-pricing/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.7480507621263226
+        "total": 1.7287018766567461
       },
       "age_days": 0.9
     },
@@ -850,14 +802,14 @@
       "summary": "NVIDIA's Cascade-3 is a 30B MoE model with only 3B active parameters that matches much larger agents on SWE-bench and terminal tasks.",
       "url": "https://www.mindstudio.ai/blog/nemotron-cascade-3-agentic-coding/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.7480507620767196
+        "total": 1.7287018766269842
       },
       "age_days": 0.9
     },
@@ -866,14 +818,14 @@
       "summary": "PocketDive is a community-built GitHub tool that lets you trigger ChatGPT Skydive actions on your desktop remotely from your phone.",
       "url": "https://www.mindstudio.ai/blog/pocketdive-skydive-from-phone/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.7480507620271164
+        "total": 1.7287018765972222
       },
       "age_days": 0.9
     },
@@ -882,14 +834,14 @@
       "summary": "Relic-Y2K-20B is trained only on pre-2000 text, so its forecasts can be checked against real history. Here's how it works.",
       "url": "https://www.mindstudio.ai/blog/relic-y2k-20b-point-in-time-model/",
       "source": "MindStudio",
-      "score": 1.75,
+      "score": 1.73,
       "score_components": {
         "keyword": 0,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.74805076198082
+        "total": 1.7287018765674602
       },
       "age_days": 0.9
     },
@@ -898,14 +850,14 @@
       "summary": "OpenUncensored's API serves an uncensored DeepSeek-V4.1-Flash-1214 at 250+ tps. Here's how access, pricing, and local weights compare.",
       "url": "https://www.mindstudio.ai/blog/deepseek-uncensored-api-pricing/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.4623364762169313
+        "total": 1.4429875908201057
       },
       "age_days": 1.9
     },
@@ -914,14 +866,14 @@
       "summary": "Maincode's Matilda Quokka 1 fuses layers from two Qwen 27B models with a Relay layer, cutting base-model training cost sharply.",
       "url": "https://www.mindstudio.ai/blog/matilda-quokka-1-40b-retrofit-transformer/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.462336476167328
+        "total": 1.4429875907903438
       },
       "age_days": 1.9
     },
@@ -930,14 +882,14 @@
       "summary": "Mistral 5 Flash and Nano tested on six coding tasks via Vibe CLI and scored against DeepSeek, Kimi, and GLM on KingBench 4.",
       "url": "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.4623364761210316
+        "total": 1.4429875907638887
       },
       "age_days": 1.9
     },
@@ -946,14 +898,14 @@
       "summary": "Mistral 5's open-weight license allows free commercial use, but SaaS resellers and billion-dollar-revenue firms need a separate Mistral deal.",
       "url": "https://www.mindstudio.ai/blog/mistral-5-nano-flash-license-pricing/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.4623364760714286
+        "total": 1.44298759073082
       },
       "age_days": 1.9
     },
@@ -962,14 +914,14 @@
       "summary": "Mistral 5 Nano and Flash are open-weight MoE models built with Nvidia. Here's how Nano performs on coding, vision, physics, and language tests.",
       "url": "https://www.mindstudio.ai/blog/mistral-5-nano-flash-nemo-release/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.4623364760218254
+        "total": 1.4429875907010583
       },
       "age_days": 1.9
     },
@@ -978,14 +930,14 @@
       "summary": "How to run Mistral 5 Nano locally: its MoE design, 6.7B active parameters, 1M context window, and what hardware and tools you actually need.",
       "url": "https://www.mindstudio.ai/blog/mistral-5-nano-run-locally/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.4623364759722222
+        "total": 1.4429875906712961
       },
       "age_days": 1.9
     },
@@ -994,14 +946,14 @@
       "summary": "New multimodal AI models can reconstruct PINs and passwords from typing video or audio. Here's what changed and how to protect yourself.",
       "url": "https://www.mindstudio.ai/blog/protect-privacy-from-ai-video-analysis/",
       "source": "MindStudio",
-      "score": 1.46,
+      "score": 1.44,
       "score_components": {
         "keyword": 0,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 1.462336475925926
+        "total": 1.4429875906415344
       },
       "age_days": 1.9
     }
@@ -1013,50 +965,101 @@
       "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
       "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
       "source": "Simon Willison",
-      "score": 10.55,
+      "score": 10.53,
       "score_components": {
         "keyword": 6,
-        "recency": 0.7738,
-        "recency_term": 1.5477,
+        "recency": 0.7642,
+        "recency_term": 1.5283,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 10.54769692139881
+        "total": 10.528348037354498
       },
-      "age_days": 1.6,
+      "age_days": 1.7,
       "first_seen": "2026-12-19"
     },
     {
+      "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+      "summary": "317 points \u00b7 201 comments \u00b7 query: Anthropic",
+      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "source": "Hacker News",
+      "score": 10.06,
+      "score_components": {
+        "keyword": 5,
+        "recency": 0.9456,
+        "recency_term": 1.8913,
+        "src_bonus": 0,
+        "hn_bonus": 3.17,
+        "total": 10.061274624606481
+      },
+      "age_days": 0.4,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
+      "summary": "Nathan Lambert / Interconnects AI : Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is &nbsp; &mdash;&nbsp; Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research.",
+      "url": "https://www.techmeme.com/261219/p12#a261219p12",
+      "source": "Techmeme",
+      "score": 8.92,
+      "score_components": {
+        "keyword": 6,
+        "recency": 0.9616,
+        "recency_term": 1.9231,
+        "src_bonus": 1,
+        "hn_bonus": 0.0,
+        "total": 8.923149624540343
+      },
+      "age_days": 0.3,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Indeed: US and UK software jobs mentioning agentic AI rose from ~5% in January to ~12.5% in November; such roles often offer higher salaries across industries (Clara Murray/Financial Times)",
+      "summary": "Clara Murray / Financial Times : Indeed: US and UK software jobs mentioning agentic AI rose from ~5% in January to ~12.5% in November; such roles often offer higher salaries across industries &nbsp; &mdash;&nbsp; Coders capable of using AI agents can command much higher salaries, according to recruitment data",
+      "url": "https://www.techmeme.com/261219/p7#a261219p7",
+      "source": "Techmeme",
+      "score": 8.82,
+      "score_components": {
+        "keyword": 6,
+        "recency": 0.908,
+        "recency_term": 1.816,
+        "src_bonus": 1,
+        "hn_bonus": 0.0,
+        "total": 8.81600346046627
+      },
+      "age_days": 0.6,
+      "first_seen": "2026-12-20"
+    },
+    {
       "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-      "summary": "406 points \u00b7 116 comments \u00b7 query: MCP",
+      "summary": "408 points \u00b7 116 comments \u00b7 query: MCP",
       "url": "https://github.com/V3sr/chonk.cpp",
       "source": "Hacker News",
-      "score": 8.7,
+      "score": 8.68,
       "score_components": {
         "keyword": 3,
-        "recency": 0.8499,
-        "recency_term": 1.6999,
+        "recency": 0.8403,
+        "recency_term": 1.6805,
         "src_bonus": 0,
         "hn_bonus": 4.0,
-        "total": 8.699895995400132
+        "total": 8.680547111233466
       },
       "age_days": 1.1,
       "first_seen": "2026-12-19"
     },
     {
       "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
-      "summary": "509 points \u00b7 97 comments \u00b7 query: agentic",
+      "summary": "510 points \u00b7 97 comments \u00b7 query: agentic",
       "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
       "source": "Hacker News",
-      "score": 8.68,
+      "score": 8.66,
       "score_components": {
         "keyword": 3,
-        "recency": 0.8404,
-        "recency_term": 1.6808,
+        "recency": 0.8307,
+        "recency_term": 1.6614,
         "src_bonus": 0,
         "hn_bonus": 4.0,
-        "total": 8.680785545611773
+        "total": 8.66143666147156
       },
-      "age_days": 1.1,
+      "age_days": 1.2,
       "first_seen": "2026-12-19"
     },
     {
@@ -1064,16 +1067,16 @@
       "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "source": "OpenAI News",
-      "score": 8.6,
+      "score": 8.58,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7996,
-        "recency_term": 1.5992,
+        "recency": 0.7899,
+        "recency_term": 1.5799,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 8.599241233386243
+        "total": 8.579892349265872
       },
-      "age_days": 1.4,
+      "age_days": 1.5,
       "first_seen": "2026-12-19"
     },
     {
@@ -1081,50 +1084,84 @@
       "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
       "url": "https://openai.com/index/introducing-gpt-live-1-2",
       "source": "OpenAI News",
-      "score": 8.56,
+      "score": 8.54,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7788,
-        "recency_term": 1.5576,
+        "recency": 0.7691,
+        "recency_term": 1.5382,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 8.557574566666666
+        "total": 8.538225682566138
       },
-      "age_days": 1.5,
+      "age_days": 1.6,
       "first_seen": "2026-12-19"
     },
     {
-      "title": "UK mountains in the Grand Canyon",
-      "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt , vibe-coding , tools , geospatial , ai , llms",
-      "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
-      "source": "Simon Willison",
-      "score": 8.44,
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+      "summary": "841 points \u00b7 289 comments \u00b7 query: Claude",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "source": "Hacker News",
+      "score": 7.95,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.9744,
+        "recency_term": 1.9488,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 7.948840761908069
+      },
+      "age_days": 0.2,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "summary": "1497 points \u00b7 384 comments \u00b7 query: Claude",
+      "url": "https://github.com/the-shop/mitnc",
+      "source": "Hacker News",
+      "score": 7.92,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.9611,
+        "recency_term": 1.9221,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 7.922124492046958
+      },
+      "age_days": 0.3,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Anthropic\u2019s guardrails against open science will rapidly increase AI risk",
+      "summary": "Dear Anthropic: Knowledge in your hands isn&#8217;t safer than knowledge in ours. Safety is a problem you cannot solve on your own.",
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "source": "Interconnects (Lambert)",
+      "score": 7.9,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7225,
-        "recency_term": 1.4449,
-        "src_bonus": 3,
+        "recency": 0.9501,
+        "recency_term": 1.9003,
+        "src_bonus": 2,
         "hn_bonus": 0.0,
-        "total": 8.444938984570106
+        "total": 7.900272640152116
       },
-      "age_days": 1.9,
-      "first_seen": "2026-12-19"
+      "age_days": 0.3,
+      "first_seen": "2026-12-20"
     },
     {
       "title": "Anthropic's Rattle Language",
-      "summary": "789 points \u00b7 436 comments \u00b7 query: Anthropic",
+      "summary": "791 points \u00b7 439 comments \u00b7 query: Anthropic",
       "url": "https://github.com/anthropics/rattle",
       "source": "Hacker News",
-      "score": 7.66,
+      "score": 7.64,
       "score_components": {
         "keyword": 2,
-        "recency": 0.8279,
-        "recency_term": 1.6558,
+        "recency": 0.8182,
+        "recency_term": 1.6364,
         "src_bonus": 0,
         "hn_bonus": 4.0,
-        "total": 7.6557921591369045
+        "total": 7.636443275049603
       },
-      "age_days": 1.2,
+      "age_days": 1.3,
       "first_seen": "2026-12-19"
     },
     {
@@ -1132,16 +1169,16 @@
       "summary": "Sharp Tech is now available on video, you can watch on YouTube or Spotify.",
       "url": "https://stratechery.com/2026/sharp-tech-on-video-building-new-computers-openais-skydive-and-claude-widgets-physical-world-moats/",
       "source": "Stratechery",
-      "score": 7.59,
+      "score": 7.57,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7966,
-        "recency_term": 1.5933,
+        "recency": 0.787,
+        "recency_term": 1.5739,
         "src_bonus": 2,
         "hn_bonus": 0.0,
-        "total": 7.593288852202381
+        "total": 7.573939968134921
       },
-      "age_days": 1.4,
+      "age_days": 1.5,
       "first_seen": "2026-12-19"
     },
     {
@@ -1149,14 +1186,14 @@
       "summary": "Google's Gemini Titanium and Anthropic's Claude Mythos point to a new pattern: the most capable AI models no longer reach the public at all.",
       "url": "https://www.mindstudio.ai/blog/ai-models-locked-away-public-access/",
       "source": "MindStudio",
-      "score": 7.46,
+      "score": 7.44,
       "score_components": {
         "keyword": 6,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 7.462336471200397
+        "total": 7.442987587149471
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
@@ -1166,33 +1203,84 @@
       "summary": "xQc, Asmongold, and Dr Disrespect are building playable games live by prompting Claude and Codex, turning AI coding into a streaming genre.",
       "url": "https://www.mindstudio.ai/blog/streamers-vibe-coding-video-games/",
       "source": "MindStudio",
-      "score": 7.46,
+      "score": 7.44,
       "score_components": {
         "keyword": 6,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 7.462336471150794
+        "total": 7.442987587116402
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
+    },
+    {
+      "title": "Gemini Helium: Google's Fast New Daily-Driver AI Model, Tested",
+      "summary": "Google's Gemini Helium powers the new Gemini agent with multi-agent coding, bug fixing, and long-document reasoning. Here's how it actually performs.",
+      "url": "https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model/",
+      "source": "MindStudio",
+      "score": 6.73,
+      "score_components": {
+        "keyword": 5,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
+        "src_bonus": 0,
+        "hn_bonus": 0.0,
+        "total": 6.728701872797619
+      },
+      "age_days": 0.9,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Google Gemini Computer Use on Mac: What the Free Agent Can Do",
+      "summary": "Google made Gemini's computer-use agent free on Mac, letting it click, type, and finish tasks in a virtual display while you keep working.",
+      "url": "https://www.mindstudio.ai/blog/google-gemini-computer-use-mac/",
+      "source": "MindStudio",
+      "score": 6.73,
+      "score_components": {
+        "keyword": 5,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
+        "src_bonus": 0,
+        "hn_bonus": 0.0,
+        "total": 6.7287018727645505
+      },
+      "age_days": 0.9,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Meta's Muse Video 2.0 in Claude: Cheap AI Video via Higgsfield MCP",
+      "summary": "How Meta's Muse Video 2.0 works inside Claude through the Higgsfield MCP, what it costs, and how it handles talking heads, UGC ads, and launch videos.",
+      "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-claude-mcp/",
+      "source": "MindStudio",
+      "score": 6.73,
+      "score_components": {
+        "keyword": 5,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
+        "src_bonus": 0,
+        "hn_bonus": 0.0,
+        "total": 6.728701872731481
+      },
+      "age_days": 0.9,
+      "first_seen": "2026-12-20"
     },
     {
       "title": "Quoting Hang Xu",
       "summary": "Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...] Instead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'. &mdash; Hang Xu , with the perfect illustration of working with coding agents Tags: coding-agents , llms , a",
       "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
       "source": "Simon Willison",
-      "score": 6.56,
+      "score": 6.54,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7792,
-        "recency_term": 1.5583,
+        "recency": 0.7695,
+        "recency_term": 1.539,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 6.558338455191799
+        "total": 6.5389895710879635
       },
-      "age_days": 1.5,
+      "age_days": 1.6,
       "first_seen": "2026-12-19"
     },
     {
@@ -1200,31 +1288,82 @@
       "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
       "url": "https://openai.com/index/how-we-built-intelligent-ui",
       "source": "OpenAI News",
-      "score": 6.56,
+      "score": 6.54,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7788,
-        "recency_term": 1.5576,
+        "recency": 0.7691,
+        "recency_term": 1.5382,
         "src_bonus": 3,
         "hn_bonus": 0.0,
-        "total": 6.5575745662500005
+        "total": 6.538225682166005
       },
-      "age_days": 1.5,
+      "age_days": 1.6,
       "first_seen": "2026-12-19"
+    },
+    {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "source": "OpenAI News",
+      "score": 6.44,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.7215,
+        "recency_term": 1.443,
+        "src_bonus": 3,
+        "hn_bonus": 0.0,
+        "total": 6.442987586898148
+      },
+      "age_days": 1.9,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "source": "OpenAI News",
+      "score": 6.44,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.7215,
+        "recency_term": 1.443,
+        "src_bonus": 3,
+        "hn_bonus": 0.0,
+        "total": 6.442987586868386
+      },
+      "age_days": 1.9,
+      "first_seen": "2026-12-20"
+    },
+    {
+      "title": "From better models to faster inference with Etched",
+      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI News",
+      "score": 6.44,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.7215,
+        "recency_term": 1.443,
+        "src_bonus": 3,
+        "hn_bonus": 0.0,
+        "total": 6.442987586835317
+      },
+      "age_days": 1.9,
+      "first_seen": "2026-12-20"
     },
     {
       "title": "How to Build 24/7 Always-On AI Agents: Anthropic's Playbook Explained",
       "summary": "Anthropic's framework for always-on AI agents: event inboxes, timers, memory files, messaging rules, and permission scoping explained step by step.",
       "url": "https://www.mindstudio.ai/blog/anthropic-always-on-ai-agents-playbook/",
       "source": "MindStudio",
-      "score": 6.46,
+      "score": 6.44,
       "score_components": {
         "keyword": 5,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 6.462336470962302
+        "total": 6.442987586802248
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
@@ -1234,14 +1373,14 @@
       "summary": "",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "source": "Hugging Face Blog",
-      "score": 5.46,
+      "score": 5.44,
       "score_components": {
         "keyword": 3,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 5.462336470919312
+        "total": 5.442987586775794
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
@@ -1251,14 +1390,14 @@
       "summary": "How streamers like xQc and Asmongold vibe code games with Claude and Codex, and the prompting techniques that actually work.",
       "url": "https://www.mindstudio.ai/blog/how-to-vibe-code-game-ai-prompts/",
       "source": "MindStudio",
-      "score": 5.46,
+      "score": 5.44,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.462336470873016
+        "total": 5.442987586746032
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
@@ -1268,31 +1407,48 @@
       "summary": "Hydra is Perplexity's open-source multi-agent research harness. Here's how it works, why the model matters, and how to run it with local models like Qwen.",
       "url": "https://www.mindstudio.ai/blog/run-hydra-perplexity-locally/",
       "source": "MindStudio",
-      "score": 5.46,
+      "score": 5.44,
       "score_components": {
         "keyword": 4,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.462336470823413
+        "total": 5.442987586712963
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
+    },
+    {
+      "title": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
+      "summary": "Amanda Caswell / The New Stack : Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain &nbsp; &mdash;&nbsp; Anthropic has released Rattle, a Rust-like programming language that incorporates formal verification into the build process &hellip;",
+      "url": "https://www.techmeme.com/261219/p13#a261219p13",
+      "source": "Techmeme",
+      "score": 4.94,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.971,
+        "recency_term": 1.942,
+        "src_bonus": 1,
+        "hn_bonus": 0.0,
+        "total": 4.941995523161376
+      },
+      "age_days": 0.2,
+      "first_seen": "2026-12-20"
     },
     {
       "title": "Anthropic's Recursive Self-Improvement Report: What It Really Says",
       "summary": "Anthropic Institute's report tracks AI capability growth and recursive self-improvement risk, with important caveats about how benchmarks shape the story.",
       "url": "https://www.mindstudio.ai/blog/anthropic-model-7-recursive-self-improvement/",
       "source": "MindStudio",
-      "score": 4.46,
+      "score": 4.44,
       "score_components": {
         "keyword": 3,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.46233647077381
+        "total": 4.4429875866203705
       },
       "age_days": 1.9,
       "first_seen": "2026-12-19"
@@ -1300,162 +1456,50 @@
   ],
   "dropped_source_cap": [
     {
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "summary": "1518 points \u00b7 593 comments \u00b7 query: Anthropic",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
+      "summary": "94 points \u00b7 22 comments \u00b7 query: MCP",
+      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
       "source": "Hacker News",
-      "score": 7.92,
+      "score": 5.9,
       "score_components": {
-        "keyword": 2,
-        "recency": 0.958,
-        "recency_term": 1.916,
+        "keyword": 3,
+        "recency": 0.9801,
+        "recency_term": 1.9602,
         "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 7.91598726432209
+        "hn_bonus": 0.94,
+        "total": 5.900186660601852
       },
-      "age_days": 0.3
-    },
-    {
-      "title": "Expanding our safeguards on AI research",
-      "summary": "710 points \u00b7 740 comments \u00b7 query: Anthropic",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "source": "Hacker News",
-      "score": 7.77,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.8845,
-        "recency_term": 1.7689,
-        "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 7.768946920367064
-      },
-      "age_days": 0.8
-    },
-    {
-      "title": "Three bugs in Anthropic's verified Rattle parser",
-      "summary": "551 points \u00b7 146 comments \u00b7 query: Anthropic",
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-      "source": "Hacker News",
-      "score": 7.74,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.8698,
-        "recency_term": 1.7396,
-        "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 7.739598375357143
-      },
-      "age_days": 0.9
-    },
-    {
-      "title": "Ask HN: How can one help improve open models?",
-      "summary": "392 points \u00b7 150 comments \u00b7 query: Anthropic",
-      "url": "https://news.ycombinator.com/item?id=50960937",
-      "source": "Hacker News",
-      "score": 7.71,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.8926,
-        "recency_term": 1.7852,
-        "src_bonus": 0,
-        "hn_bonus": 3.92,
-        "total": 7.705213454685847
-      },
-      "age_days": 0.8
-    },
-    {
-      "title": "Google releases an open-source tool that reduces coding agent token usage",
-      "summary": "80 points \u00b7 22 comments \u00b7 query: AI agents",
-      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-      "source": "Hacker News",
-      "score": 6.75,
-      "score_components": {
-        "keyword": 4,
-        "recency": 0.975,
-        "recency_term": 1.9501,
-        "src_bonus": 0,
-        "hn_bonus": 0.8,
-        "total": 6.750087793267196
-      },
-      "age_days": 0.2
-    },
-    {
-      "title": "How to Run Perplexity's Hydra 1 Flash Locally With the Hydra CLI",
-      "summary": "A setup guide to installing the Rust-based Hydra CLI and serving Perplexity's Hydra 1 Flash model locally or via vLLM for multi-agent research.",
-      "url": "https://www.mindstudio.ai/blog/run-hydra-1-flash-cli-locally/",
-      "source": "MindStudio",
-      "score": 6.75,
-      "score_components": {
-        "keyword": 5,
-        "recency": 0.874,
-        "recency_term": 1.7481,
-        "src_bonus": 0,
-        "hn_bonus": 0.0,
-        "total": 6.748050756180556
-      },
-      "age_days": 0.9
+      "age_days": 0.1
     },
     {
       "title": "Next-token prediction in 0.76 milliseconds on a single CPU core",
       "summary": "106 points \u00b7 10 comments \u00b7 query: MCP",
       "url": "https://arxiv.org/abs/2612.28930",
       "source": "Hacker News",
-      "score": 5.79,
+      "score": 5.77,
       "score_components": {
         "keyword": 3,
-        "recency": 0.8653,
-        "recency_term": 1.7307,
+        "recency": 0.8557,
+        "recency_term": 1.7113,
         "src_bonus": 0,
         "hn_bonus": 1.06,
-        "total": 5.790686338151454
+        "total": 5.77133745422619
       },
-      "age_days": 0.9
-    },
-    {
-      "title": "Software Factories: The AI Coding Trend Developers Need by 2027",
-      "summary": "Anthropic, Uber, and Microsoft are building 'software factories' to orchestrate coding agents at scale. Here's what that shift means for developers.",
-      "url": "https://www.mindstudio.ai/blog/ai-skills-2027-software-factories/",
-      "source": "MindStudio",
-      "score": 5.75,
-      "score_components": {
-        "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
-        "src_bonus": 0,
-        "hn_bonus": 0.0,
-        "total": 5.748050756087963
-      },
-      "age_days": 0.9
-    },
-    {
-      "title": "Claude Widgets and Claude Duet: What's New in Anthropic's App",
-      "summary": "Anthropic added custom home-screen widgets to Claude and launched Claude Duet, its always-on agent app, out of general preview this week.",
-      "url": "https://www.mindstudio.ai/blog/claude-updates-widgets-duet/",
-      "source": "MindStudio",
-      "score": 5.75,
-      "score_components": {
-        "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
-        "src_bonus": 0,
-        "hn_bonus": 0.0,
-        "total": 5.748050756041667
-      },
-      "age_days": 0.9
+      "age_days": 1.0
     },
     {
       "title": "GPT-4.1.2 Realtime API Pricing: What 7 Cents a Minute Actually Buys You",
       "summary": "OpenAI's realtime voice and video model costs 7 cents a minute via API, about $4.20 an hour. Here's what that means for builders.",
       "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-api-pricing/",
       "source": "MindStudio",
-      "score": 5.75,
+      "score": 5.73,
       "score_components": {
         "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.748050755992064
+        "total": 5.72870187218254
       },
       "age_days": 0.9
     },
@@ -1464,14 +1508,14 @@
       "summary": "GPT-4.1.2's realtime API lets AI see, hear, and speak at once for about 7 cents a minute. Here's how the full duplex system works.",
       "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-realtime-video-voice/",
       "source": "MindStudio",
-      "score": 5.75,
+      "score": 5.73,
       "score_components": {
         "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.748050755873016
+        "total": 5.728701872152778
       },
       "age_days": 0.9
     },
@@ -1480,14 +1524,14 @@
       "summary": "OpenAI's GPT-6.3 Astra adds deep video and audio understanding plus a persistent mode for long-running tasks. Here's what it actually does.",
       "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-overview/",
       "source": "MindStudio",
-      "score": 5.75,
+      "score": 5.73,
       "score_components": {
         "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.748050755823413
+        "total": 5.728701872123016
       },
       "age_days": 0.9
     },
@@ -1496,78 +1540,78 @@
       "summary": "Loyal 6GB's benchmark scores against Bonsai 2.5 27B and full-precision Qwen 3.8 27B on tool calling, instructions and agentic tasks.",
       "url": "https://www.mindstudio.ai/blog/loyal-6gb-vs-bonsai-ternary-benchmarks/",
       "source": "MindStudio",
-      "score": 5.75,
+      "score": 5.73,
       "score_components": {
         "keyword": 4,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 5.7480507557771165
+        "total": 5.728701872093254
       },
       "age_days": 0.9
     },
     {
-      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
-      "summary": "63 points \u00b7 16 comments \u00b7 query: MCP",
-      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
+      "title": "Cancel Claude and Keep AI Research Open",
+      "summary": "157 points \u00b7 36 comments \u00b7 query: Claude",
+      "url": "https://dumpclaude.com/",
       "source": "Hacker News",
-      "score": 5.61,
+      "score": 5.55,
       "score_components": {
-        "keyword": 3,
-        "recency": 0.9898,
-        "recency_term": 1.9795,
+        "keyword": 2,
+        "recency": 0.9923,
+        "recency_term": 1.9845,
         "src_bonus": 0,
-        "hn_bonus": 0.63,
-        "total": 5.609535544100529
+        "hn_bonus": 1.57,
+        "total": 5.554525284771826
       },
       "age_days": 0.1
     },
     {
-      "title": "Sources: Anthropic staff have discussed whether sentient AI might one day be entitled to moral rights; Anthropic says the discussions were speculative in nature (Cristina Criddle/Financial Times)",
-      "summary": "Cristina Criddle / Financial Times : Sources: Anthropic staff have discussed whether sentient AI might one day be entitled to moral rights; Anthropic says the discussions were speculative in nature &nbsp; &mdash;&nbsp; Staff have discussed whether sentient AI might one day be entitled to moral rights and welfare considerations.",
-      "url": "https://www.techmeme.com/261219/p5#a261219p5",
-      "source": "Techmeme",
-      "score": 4.83,
+      "title": "FLAME: Modified LAME MP3 encoder",
+      "summary": "58 points \u00b7 18 comments \u00b7 query: MCP",
+      "url": "https://github.com/marcoarment/flame",
+      "source": "Hacker News",
+      "score": 5.04,
       "score_components": {
-        "keyword": 2,
-        "recency": 0.9147,
-        "recency_term": 1.8294,
-        "src_bonus": 1,
-        "hn_bonus": 0.0,
-        "total": 4.829403268882276
+        "keyword": 3,
+        "recency": 0.7322,
+        "recency_term": 1.4644,
+        "src_bonus": 0,
+        "hn_bonus": 0.58,
+        "total": 5.044366554589947
       },
-      "age_days": 0.6
+      "age_days": 1.9
     },
     {
       "title": "Brilliant computer chip Din\u00e9 weaving",
-      "summary": "85 points \u00b7 12 comments \u00b7 query: LLM",
+      "summary": "110 points \u00b7 15 comments \u00b7 query: LLM",
       "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
       "source": "Hacker News",
-      "score": 4.81,
+      "score": 5.04,
       "score_components": {
         "keyword": 2,
-        "recency": 0.981,
-        "recency_term": 1.962,
+        "recency": 0.9713,
+        "recency_term": 1.9426,
         "src_bonus": 0,
-        "hn_bonus": 0.85,
-        "total": 4.811959485780423
+        "hn_bonus": 1.1,
+        "total": 5.0426106021891535
       },
-      "age_days": 0.1
+      "age_days": 0.2
     },
     {
       "title": "Dual M5 Ultra Mac Studios vs One 512GB: Which Wins at Local LLM Inference?",
       "summary": "A hands-on benchmark pits two clustered 256GB M5 Ultra Mac Studios against one 512GB unit for LLM inference, prompt processing, and multi-user load.",
       "url": "https://www.mindstudio.ai/blog/m5-ultra-mac-studio-cluster-benchmark/",
       "source": "MindStudio",
-      "score": 4.75,
+      "score": 4.73,
       "score_components": {
         "keyword": 3,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.748050755572089
+        "total": 4.728701871994048
       },
       "age_days": 0.9
     },
@@ -1576,14 +1620,14 @@
       "summary": "n8n's founder explains why the company keeps building self-hostable, open-source tools for data ownership and trust as coding agents clone features fast.",
       "url": "https://www.mindstudio.ai/blog/n8n-open-source-ai-assistant-strategy/",
       "source": "MindStudio",
-      "score": 4.75,
+      "score": 4.73,
       "score_components": {
         "keyword": 3,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.74805075551918
+        "total": 4.728701871964286
       },
       "age_days": 0.9
     },
@@ -1592,14 +1636,14 @@
       "summary": "Step-by-step guide to running SmolSwarm-9B locally as a multi-agent swarm using llama.cpp, GGUF quantization, and the pi-swarm extension for Pi.",
       "url": "https://www.mindstudio.ai/blog/run-smolswarm-9b-locally-pi-swarm/",
       "source": "MindStudio",
-      "score": 4.75,
+      "score": 4.73,
       "score_components": {
         "keyword": 3,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.7480507554728835
+        "total": 4.728701871934524
       },
       "age_days": 0.9
     },
@@ -1608,14 +1652,14 @@
       "summary": "Hugging Face's SmolSwarm trains four 9B agents to out-teamwork 16 untrained ones on math. Here's what it is and how to run it on one GPU.",
       "url": "https://www.mindstudio.ai/blog/smolswarm-9b-agent-swarm-local/",
       "source": "MindStudio",
-      "score": 4.75,
+      "score": 4.73,
       "score_components": {
         "keyword": 3,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.748050755426587
+        "total": 4.728701871904762
       },
       "age_days": 0.9
     },
@@ -1624,62 +1668,62 @@
       "summary": "Hugging Face trained a 9B model so four agents outperform 16, using self-distillation on math traces instead of a bigger teacher model.",
       "url": "https://www.mindstudio.ai/blog/smolswarm-teamwork-training-explained/",
       "source": "MindStudio",
-      "score": 4.75,
+      "score": 4.73,
       "score_components": {
         "keyword": 3,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.748050755376984
+        "total": 4.728701871871693
       },
       "age_days": 0.9
     },
     {
       "title": "Claude Conjectures copies unpublished results, and presents them as its own",
-      "summary": "72 points \u00b7 10 comments \u00b7 query: Claude",
+      "summary": "76 points \u00b7 11 comments \u00b7 query: Claude",
       "url": "https://twitter.com/Jwestrob/status/2133940936669581496",
       "source": "Hacker News",
-      "score": 4.62,
+      "score": 4.64,
       "score_components": {
         "keyword": 2,
-        "recency": 0.949,
-        "recency_term": 1.8981,
+        "recency": 0.9394,
+        "recency_term": 1.8787,
         "src_bonus": 0,
-        "hn_bonus": 0.72,
-        "total": 4.618070596610449
+        "hn_bonus": 0.76,
+        "total": 4.638721713118386
       },
       "age_days": 0.4
     },
     {
       "title": "Ask HN: Intentional Typos on HN?",
-      "summary": "94 points \u00b7 179 comments \u00b7 query: LLM",
+      "summary": "96 points \u00b7 179 comments \u00b7 query: LLM",
       "url": "https://news.ycombinator.com/item?id=50953555",
       "source": "Hacker News",
       "score": 4.6,
       "score_components": {
         "keyword": 2,
-        "recency": 0.8295,
-        "recency_term": 1.659,
+        "recency": 0.8198,
+        "recency_term": 1.6396,
         "src_bonus": 0,
-        "hn_bonus": 0.94,
-        "total": 4.598976681233466
+        "hn_bonus": 0.96,
+        "total": 4.599627797754629
       },
-      "age_days": 1.2
+      "age_days": 1.3
     },
     {
       "title": "Perplexity Hydra 1 Flash: Does Multi-Agent Research Beat One Smart Agent?",
       "summary": "Perplexity's open-weight Hydra 1 Flash trains agent teamwork via RL. A hands-on test against Qwen and GLM checks if the swarm pattern actually works.",
       "url": "https://www.mindstudio.ai/blog/perplexity-hydra-1-flash-model/",
       "source": "MindStudio",
-      "score": 4.46,
+      "score": 4.44,
       "score_components": {
         "keyword": 3,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 4.462336469540344
+        "total": 4.442987586081349
       },
       "age_days": 1.9
     },
@@ -1688,14 +1732,14 @@
       "summary": "Skydive lets ChatGPT see and control your Mac in real time. Here's what it does, how fast it is, and what the early demos actually show.",
       "url": "https://www.mindstudio.ai/blog/chatgpt-skydive-overview/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.7480507552050266
+        "total": 3.728701871762566
       },
       "age_days": 0.9
     },
@@ -1704,14 +1748,14 @@
       "summary": "Gemini Helium costs $1.50 per million input tokens and $7.50 per million output tokens, roughly half of Neon's price for similar intelligence.",
       "url": "https://www.mindstudio.ai/blog/gemini-helium-pricing/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.7480507551554236
+        "total": 3.728701871732804
       },
       "age_days": 0.9
     },
@@ -1720,14 +1764,14 @@
       "summary": "A practical look at clustering M5 Ultra Mac Studios for local LLMs, covering MLX vs TensorFold, Thunderbolt cabling, and real throughput numbers.",
       "url": "https://www.mindstudio.ai/blog/mac-studio-m5-ultra-local-llm-setup/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.748050755109127
+        "total": 3.7287018717030422
       },
       "age_days": 0.9
     },
@@ -1736,14 +1780,14 @@
       "summary": "n8n's CEO responds to claims that Claude Code and other coding agents killed no-code automation, and explains what actually changed.",
       "url": "https://www.mindstudio.ai/blog/n8n-is-n8n-dead-coding-agents/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.748050755062831
+        "total": 3.7287018716732803
       },
       "age_days": 0.9
     },
@@ -1752,14 +1796,14 @@
       "summary": "A practical guide to running Relic-Y2K-20B-Chat, the 1999-knowledge-cutoff model, via Transformers, vLLM, SGLang, or ChatY2K.",
       "url": "https://www.mindstudio.ai/blog/relic-y2k-run-locally-chaty2k/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.7480507550198414
+        "total": 3.7287018716468254
       },
       "age_days": 0.9
     },
@@ -1768,30 +1812,46 @@
       "summary": "A practical guide to self-hosting NVIDIA's Nemotron Cascade-3 30B-A3B coding model with vLLM, covering GPU needs and setup steps.",
       "url": "https://www.mindstudio.ai/blog/run-nemotron-cascade-3-vllm/",
       "source": "MindStudio",
-      "score": 3.75,
+      "score": 3.73,
       "score_components": {
         "keyword": 2,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.748050754973545
+        "total": 3.7287018716170635
       },
       "age_days": 0.9
+    },
+    {
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "summary": "55 points \u00b7 4 comments \u00b7 query: RAG",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "source": "Hacker News",
+      "score": 3.49,
+      "score_components": {
+        "keyword": 1,
+        "recency": 0.9697,
+        "recency_term": 1.9393,
+        "src_bonus": 0,
+        "hn_bonus": 0.55,
+        "total": 3.4893268715939154
+      },
+      "age_days": 0.2
     },
     {
       "title": "Duckal and DuckDB: Local ETL for Cleaning AI and RAG Data",
       "summary": "Duckal runs ETL pipelines on DuckDB to redact PII, dedupe rows and chunk text locally, prepping messy data for RAG and AI workflows.",
       "url": "https://www.mindstudio.ai/blog/duckdb-duckal-local-etl-ai-data/",
       "source": "MindStudio",
-      "score": 3.46,
+      "score": 3.44,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.46233646921627
+        "total": 3.4429875858531744
       },
       "age_days": 1.9
     },
@@ -1800,14 +1860,14 @@
       "summary": "Learn how to host a Claude Code agent on a VPS so it stays online and reachable through Telegram, even when your laptop is off.",
       "url": "https://www.mindstudio.ai/blog/host-claude-code-vps-247/",
       "source": "MindStudio",
-      "score": 3.46,
+      "score": 3.44,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.4623364691732803
+        "total": 3.4429875858267196
       },
       "age_days": 1.9
     },
@@ -1816,14 +1876,14 @@
       "summary": "A practical guide to running Matilda Quokka 1 40B locally via Transformers, vLLM, SGLang or llama.cpp, with VRAM and quantization notes.",
       "url": "https://www.mindstudio.ai/blog/run-matilda-quokka-1-locally/",
       "source": "MindStudio",
-      "score": 3.46,
+      "score": 3.44,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.462336469126984
+        "total": 3.442987585796958
       },
       "age_days": 1.9
     },
@@ -1832,14 +1892,14 @@
       "summary": "A practical breakdown of seven progressive Claude techniques, from desktop setup to self-checking skills, that cut rework on repeat AI tasks.",
       "url": "https://www.mindstudio.ai/blog/seven-levels-of-claude-mastery/",
       "source": "MindStudio",
-      "score": 3.46,
+      "score": 3.44,
       "score_components": {
         "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 3.4623364690806877
+        "total": 3.4429875857671957
       },
       "age_days": 1.9
     },
@@ -1848,14 +1908,14 @@
       "summary": "Meta's open-weight Muse Glimmer 1.5 (30B) runs locally on one GPU with ~23GB VRAM. Setup steps, benchmarks, and real coding agent tests inside.",
       "url": "https://www.mindstudio.ai/blog/meta-muse-glimmer-1-5-local-coding-agent/",
       "source": "MindStudio",
-      "score": 2.75,
+      "score": 2.73,
       "score_components": {
         "keyword": 1,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 2.7480507547453703
+        "total": 2.728701871448413
       },
       "age_days": 0.9
     },
@@ -1864,14 +1924,14 @@
       "summary": "SmolSwarm-9B is a 9B model trained to collaborate with copies of itself, beating bigger untrained swarms on math benchmarks.",
       "url": "https://www.mindstudio.ai/blog/smolswarm-9b-multi-agent-model/",
       "source": "MindStudio",
-      "score": 2.75,
+      "score": 2.73,
       "score_components": {
         "keyword": 1,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 2.7480507547023807
+        "total": 2.7287018714219577
       },
       "age_days": 0.9
     },
@@ -1880,14 +1940,14 @@
       "summary": "Matilda Quokka 1, a 40B retrofit model, beats Qwen3.8-27B and 11 other open models on math, code and SWE-bench. Here's the breakdown.",
       "url": "https://www.mindstudio.ai/blog/matilda-quokka-1-benchmarks-vs-qwen/",
       "source": "MindStudio",
-      "score": 2.46,
+      "score": 2.44,
       "score_components": {
         "keyword": 1,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 2.4623364689451055
+        "total": 2.442987585681217
       },
       "age_days": 1.9
     },
@@ -1896,226 +1956,178 @@
       "summary": "Vibe Pro costs $14.99/month with a $300 usage allowance. Testing Mistral 5 Flash and Nano across six benchmarks used just 1.5% of it.",
       "url": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage/",
       "source": "MindStudio",
-      "score": 2.46,
+      "score": 2.44,
       "score_components": {
         "keyword": 1,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
+        "recency": 0.7215,
+        "recency_term": 1.443,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 2.4623364688988096
+        "total": 2.442987585651455
       },
       "age_days": 1.9
     }
   ],
   "final": [
     {
-      "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
-      "summary": "311 points \u00b7 199 comments \u00b7 query: Anthropic",
-      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "summary": "1758 points \u00b7 653 comments \u00b7 query: Anthropic",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
       "source": "Hacker News",
-      "score": 10.02,
+      "score": 7.9,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.9483,
+        "recency_term": 1.8966,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 7.896638379275794
+      },
+      "age_days": 0.4
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "summary": "743 points \u00b7 758 comments \u00b7 query: Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Hacker News",
+      "score": 7.75,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.8748,
+        "recency_term": 1.7496,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 7.749598035333994
+      },
+      "age_days": 0.9
+    },
+    {
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "summary": "557 points \u00b7 148 comments \u00b7 query: Anthropic",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "Hacker News",
+      "score": 7.72,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.8601,
+        "recency_term": 1.7202,
+        "src_bonus": 0,
+        "hn_bonus": 4.0,
+        "total": 7.720249490337302
+      },
+      "age_days": 1.0
+    },
+    {
+      "title": "Quoting Maciej Ceg\u0142owski",
+      "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing. It was hard to argue across this code/text divide without sou",
+      "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+      "source": "Simon Willison",
+      "score": 6.99,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.9946,
+        "recency_term": 1.9893,
+        "src_bonus": 3,
+        "hn_bonus": 0.0,
+        "total": 6.989297109315476
+      },
+      "age_days": 0.0
+    },
+    {
+      "title": "How to Run Perplexity's Hydra 1 Flash Locally With the Hydra CLI",
+      "summary": "A setup guide to installing the Rust-based Hydra CLI and serving Perplexity's Hydra 1 Flash model locally or via vLLM for multi-agent research.",
+      "url": "https://www.mindstudio.ai/blog/run-hydra-1-flash-cli-locally/",
+      "source": "MindStudio",
+      "score": 6.73,
       "score_components": {
         "keyword": 5,
-        "recency": 0.9553,
-        "recency_term": 1.9106,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
-        "hn_bonus": 3.11,
-        "total": 10.020623505892857
-      },
-      "age_days": 0.3
-    },
-    {
-      "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
-      "summary": "Nathan Lambert / Interconnects AI : Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is &nbsp; &mdash;&nbsp; Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research.",
-      "url": "https://www.techmeme.com/261219/p12#a261219p12",
-      "source": "Techmeme",
-      "score": 8.94,
-      "score_components": {
-        "keyword": 6,
-        "recency": 0.9712,
-        "recency_term": 1.9425,
-        "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 8.942498505800264
+        "total": 6.72870187118717
       },
-      "age_days": 0.2
+      "age_days": 0.9
     },
     {
-      "title": "Indeed: US and UK software jobs mentioning agentic AI rose from ~5% in January to ~12.5% in November; such roles often offer higher salaries across industries (Clara Murray/Financial Times)",
-      "summary": "Clara Murray / Financial Times : Indeed: US and UK software jobs mentioning agentic AI rose from ~5% in January to ~12.5% in November; such roles often offer higher salaries across industries &nbsp; &mdash;&nbsp; Coders capable of using AI agents can command much higher salaries, according to recruitment data",
-      "url": "https://www.techmeme.com/261219/p7#a261219p7",
-      "source": "Techmeme",
-      "score": 8.84,
-      "score_components": {
-        "keyword": 6,
-        "recency": 0.9177,
-        "recency_term": 1.8354,
-        "src_bonus": 1,
-        "hn_bonus": 0.0,
-        "total": 8.835352341699735
-      },
-      "age_days": 0.6
-    },
-    {
-      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
-      "summary": "540 points \u00b7 208 comments \u00b7 query: Claude",
-      "url": "https://news.ycombinator.com/item?id=50968353",
-      "source": "Hacker News",
-      "score": 7.97,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.9841,
-        "recency_term": 1.9682,
-        "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 7.968189643250661
-      },
-      "age_days": 0.1
-    },
-    {
-      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-      "summary": "1313 points \u00b7 356 comments \u00b7 query: Claude",
-      "url": "https://github.com/the-shop/mitnc",
-      "source": "Hacker News",
-      "score": 7.94,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.9707,
-        "recency_term": 1.9415,
-        "src_bonus": 0,
-        "hn_bonus": 4.0,
-        "total": 7.941473373376323
-      },
-      "age_days": 0.2
-    },
-    {
-      "title": "Anthropic\u2019s guardrails against open science will rapidly increase AI risk",
-      "summary": "Dear Anthropic: Knowledge in your hands isn&#8217;t safer than knowledge in ours. Safety is a problem you cannot solve on your own.",
-      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-      "source": "Interconnects (Lambert)",
-      "score": 7.92,
+      "title": "Software Factories: The AI Coding Trend Developers Need by 2027",
+      "summary": "Anthropic, Uber, and Microsoft are building 'software factories' to orchestrate coding agents at scale. Here's what that shift means for developers.",
+      "url": "https://www.mindstudio.ai/blog/ai-skills-2027-software-factories/",
+      "source": "MindStudio",
+      "score": 5.73,
       "score_components": {
         "keyword": 4,
-        "recency": 0.9598,
-        "recency_term": 1.9196,
-        "src_bonus": 2,
-        "hn_bonus": 0.0,
-        "total": 7.919621521468255
-      },
-      "age_days": 0.3
-    },
-    {
-      "title": "Gemini Helium: Google's Fast New Daily-Driver AI Model, Tested",
-      "summary": "Google's Gemini Helium powers the new Gemini agent with multi-agent coding, bug fixing, and long-document reasoning. Here's how it actually performs.",
-      "url": "https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model/",
-      "source": "MindStudio",
-      "score": 6.75,
-      "score_components": {
-        "keyword": 5,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 6.748050754222884
+        "total": 5.728701871157408
       },
       "age_days": 0.9
     },
     {
-      "title": "Google Gemini Computer Use on Mac: What the Free Agent Can Do",
-      "summary": "Google made Gemini's computer-use agent free on Mac, letting it click, type, and finish tasks in a virtual display while you keep working.",
-      "url": "https://www.mindstudio.ai/blog/google-gemini-computer-use-mac/",
+      "title": "Claude Widgets and Claude Duet: What's New in Anthropic's App",
+      "summary": "Anthropic added custom home-screen widgets to Claude and launched Claude Duet, its always-on agent app, out of general preview this week.",
+      "url": "https://www.mindstudio.ai/blog/claude-updates-widgets-duet/",
       "source": "MindStudio",
-      "score": 6.75,
+      "score": 5.73,
       "score_components": {
-        "keyword": 5,
-        "recency": 0.874,
-        "recency_term": 1.7481,
+        "keyword": 4,
+        "recency": 0.8644,
+        "recency_term": 1.7287,
         "src_bonus": 0,
         "hn_bonus": 0.0,
-        "total": 6.748050754176587
+        "total": 5.728701871127646
       },
       "age_days": 0.9
     },
     {
-      "title": "Meta's Muse Video 2.0 in Claude: Cheap AI Video via Higgsfield MCP",
-      "summary": "How Meta's Muse Video 2.0 works inside Claude through the Higgsfield MCP, what it costs, and how it handles talking heads, UGC ads, and launch videos.",
-      "url": "https://www.mindstudio.ai/blog/meta-muse-video-2-claude-mcp/",
-      "source": "MindStudio",
-      "score": 6.75,
-      "score_components": {
-        "keyword": 5,
-        "recency": 0.874,
-        "recency_term": 1.7481,
-        "src_bonus": 0,
-        "hn_bonus": 0.0,
-        "total": 6.748050754126984
-      },
-      "age_days": 0.9
-    },
-    {
-      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-      "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "source": "OpenAI News",
-      "score": 6.46,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
-        "src_bonus": 3,
-        "hn_bonus": 0.0,
-        "total": 6.462336468369709
-      },
-      "age_days": 1.9
-    },
-    {
-      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-      "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
-      "url": "https://openai.com/business/customer-stories/qodo",
-      "source": "OpenAI News",
-      "score": 6.46,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
-        "src_bonus": 3,
-        "hn_bonus": 0.0,
-        "total": 6.462336468323413
-      },
-      "age_days": 1.9
-    },
-    {
-      "title": "From better models to faster inference with Etched",
-      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-      "url": "https://openai.com/index/faster-inference-with-etched",
-      "source": "OpenAI News",
-      "score": 6.46,
-      "score_components": {
-        "keyword": 2,
-        "recency": 0.7312,
-        "recency_term": 1.4623,
-        "src_bonus": 3,
-        "hn_bonus": 0.0,
-        "total": 6.46233646827381
-      },
-      "age_days": 1.9
-    },
-    {
-      "title": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
-      "summary": "Amanda Caswell / The New Stack : Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain &nbsp; &mdash;&nbsp; Anthropic has released Rattle, a Rust-like programming language that incorporates formal verification into the build process &hellip;",
-      "url": "https://www.techmeme.com/261219/p13#a261219p13",
+      "title": "Sources: Anthropic staff have discussed whether sentient AI might one day be entitled to moral rights; Anthropic says the discussions were speculative in nature (Cristina Criddle/Financial Times)",
+      "summary": "Cristina Criddle / Financial Times : Sources: Anthropic staff have discussed whether sentient AI might one day be entitled to moral rights; Anthropic says the discussions were speculative in nature &nbsp; &mdash;&nbsp; Staff have discussed whether sentient AI might one day be entitled to moral rights and welfare considerations.",
+      "url": "https://www.techmeme.com/261219/p5#a261219p5",
       "source": "Techmeme",
-      "score": 4.96,
+      "score": 4.81,
       "score_components": {
         "keyword": 2,
-        "recency": 0.9807,
-        "recency_term": 1.9613,
+        "recency": 0.905,
+        "recency_term": 1.8101,
         "src_bonus": 1,
         "hn_bonus": 0.0,
-        "total": 4.961344404695767
+        "total": 4.810054384259259
       },
-      "age_days": 0.1
+      "age_days": 0.7
+    },
+    {
+      "title": "Ask HN: How can one help improve open models?",
+      "summary": "395 points \u00b7 151 comments \u00b7 query: Anthropic",
+      "url": "https://news.ycombinator.com/item?id=50960937",
+      "source": "Hacker News",
+      "score": 7.72,
+      "score_components": {
+        "keyword": 2,
+        "recency": 0.8829,
+        "recency_term": 1.7659,
+        "src_bonus": 0,
+        "hn_bonus": 3.95,
+        "total": 7.71586456941799
+      },
+      "age_days": 0.8
+    },
+    {
+      "title": "Google releases an open-source tool that reduces coding agent token usage",
+      "summary": "85 points \u00b7 23 comments \u00b7 query: agentic",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "Hacker News",
+      "score": 6.78,
+      "score_components": {
+        "keyword": 4,
+        "recency": 0.9654,
+        "recency_term": 1.9307,
+        "src_bonus": 0,
+        "hn_bonus": 0.85,
+        "total": 6.780738908005953
+      },
+      "age_days": 0.2
     }
   ]
 }
