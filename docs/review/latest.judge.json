@@ -1,72 +1,63 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.28930",
-      "stage": "dropped_source_cap",
-      "reason": "High-quality ArXiv research on efficient inference (0.76ms token prediction) from trusted academic source, substantive ML content that merits inclusion."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison tool release (10.53 score) is high-signal developer content from trusted source, cross-day TTL drop appears premature."
-    },
-    {
       "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
       "stage": "dropped_ttl",
-      "reason": "Major NPR investigation (10.06 score) on OpenAI/Anthropic safety culture with significant public interest, TTL drop is questionable."
+      "reason": "High-signal safety critique (10.09 score) from major news org; Anthropic-relevant and substantive despite TTL drop."
     },
     {
-      "url": "https://github.com/V3sr/chonk.cpp",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "stage": "dropped_ttl",
-      "reason": "High-performing LLM inference code (107.9 tok/s, 8.68 score) demonstrates practical AI/ML innovation, substantive technical content worth retaining."
-    },
-    {
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "stage": "dropped_ttl",
-      "reason": "OpenAI research on AI agent oversight (8.58 score) is substantive and timely given agent discussions, should not be TTL-dropped."
+      "reason": "Official Anthropic policy announcement (7.48 score) with significant industry debate; directly relevant to regulated AI context."
     },
     {
       "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
       "stage": "dropped_ttl",
-      "reason": "High-signal analysis (7.9 score) from trusted Latent Space author on critical AI safety policy issue, substantive commentary deserving retention."
+      "reason": "Substantive critique of Anthropic's research restrictions (7.63 score) from trusted analysis source; policy-relevant."
     },
     {
-      "url": "https://github.com/anthropics/rattle",
-      "stage": "dropped_ttl",
-      "reason": "Anthropic's formal verification language (7.64 score) is significant technical release with direct AI safety implications, TTL drop questionable."
+      "url": "https://arxiv.org/abs/2612.28930",
+      "stage": "dropped_source_cap",
+      "reason": "ArXiv ML research on inference efficiency (5.55 score); core AI/agents content from trusted source."
     },
     {
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
       "stage": "dropped_ttl",
-      "reason": "Hugging Face technical blog on efficient agentic coding LoRA adapters is substantive ML/AI content from trusted source, should be retained."
+      "reason": "Technical critique of Anthropic's Rattle verified parser (7.45 score); substantive product analysis."
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "stage": "dropped_ttl",
+      "reason": "Official Google tool for coding agents (6.76 score); directly relevant to AI agents pipeline content."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis (6.72 score) from trusted AI commentator; likely substantive despite generic title."
     }
   ],
   "suspect_keeps": [
     {
+      "url": "https://www.mindstudio.ai/blog/anthropic-claude-genome-gazing-biology/",
+      "reason": "Speculative science content from vendor blog lacking substance; low signal despite Claude mention."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-projects-cloud-coding/",
+      "reason": "Vendor marketing explainer (MindStudio) of existing Claude feature; low-substance promotional content."
+    },
+    {
       "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-api-pricing/",
-      "reason": "MindStudio vendor marketing content on pricing; repetitive coverage pattern across multiple MindStudio articles suggests promotional rather than editorial merit."
+      "reason": "MindStudio pricing breakdown blog; vendor commentary rather than substantive technical or policy content."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-realtime-video-voice/",
-      "reason": "MindStudio marketing explainer with limited novelty; part of saturated promotional coverage from same low-signal vendor source."
+      "url": "https://github.com/LEXUGE/robotic",
+      "reason": "Tool to block Anthropic traffic (7.89 score); activist code without substantive AI/ML content; more policy backlash than technical signal."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/run-hydra-1-flash-cli-locally/",
-      "reason": "MindStudio tutorial content lacks original insight; duplicates substance of dropped content from same low-authority vendor source."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/ai-skills-2027-software-factories/",
-      "reason": "MindStudio trend prediction article is light opinion content without technical depth or novel research backing claims."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/claude-updates-widgets-duet/",
-      "reason": "MindStudio product feature summary is shallow vendor coverage lacking original analysis or critical perspective."
-    },
-    {
-      "url": "https://www.techmeme.com/261219/p5#a261219p5",
-      "reason": "Speculative reporting on internal Anthropic discussions lacks substantive evidence; Techmeme summary format reduces signal versus primary sources."
+      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+      "reason": "Image link about Cloudflare fingerprinting; unrelated to AI/ML/agents pipeline mission."
     }
   ]
 }
