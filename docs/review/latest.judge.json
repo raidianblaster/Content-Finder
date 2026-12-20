@@ -5,59 +5,94 @@
     {
       "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
       "stage": "dropped_ttl",
-      "reason": "High-signal safety critique (10.09 score) from major news org; Anthropic-relevant and substantive despite TTL drop."
+      "reason": "High-signal governance story on AI safety priorities at leading labs; dropped by cross-day TTL despite 10.08 score."
     },
     {
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "url": "https://www.techmeme.com/261220/p18#a261220p18",
       "stage": "dropped_ttl",
-      "reason": "Official Anthropic policy announcement (7.48 score) with significant industry debate; directly relevant to regulated AI context."
+      "reason": "Substantive critique of Anthropic's pretraining research block policy; high relevance to AI governance and dropped by TTL."
     },
     {
       "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
       "stage": "dropped_ttl",
-      "reason": "Substantive critique of Anthropic's research restrictions (7.63 score) from trusted analysis source; policy-relevant."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.28930",
-      "stage": "dropped_source_cap",
-      "reason": "ArXiv ML research on inference efficiency (5.55 score); core AI/agents content from trusted source."
+      "reason": "Expert analysis from Lambert (Interconnects) on Anthropic's research restrictions; dropped by TTL despite 7.61 score."
     },
     {
       "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
       "stage": "dropped_ttl",
-      "reason": "Technical critique of Anthropic's Rattle verified parser (7.45 score); substantive product analysis."
+      "reason": "Technical critique of Anthropic's Rattle verified language; substantive code quality analysis dropped by TTL."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison technical post on Datasette infrastructure; trusted source dropped by cross-day TTL."
+    },
+    {
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "stage": "dropped_source_cap",
+      "reason": "Open-source security tool against AI-powered attacks; relevant ML/security content dropped by source cap."
+    },
+    {
+      "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+      "stage": "dropped_source_cap",
+      "reason": "Major mathematical result from OpenAI; high-signal ML research dropped by source cap despite 4.61 score."
+    },
+    {
+      "url": "https://github.com/anthropics/rattle/issues/1307",
+      "stage": "dropped_source_cap",
+      "reason": "Direct discussion of Anthropic's Rattle language governance; substantive community input dropped by source cap."
+    },
+    {
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "stage": "dropped_ttl",
+      "reason": "High-signal governance critique on scientific freedom and AI labs; dropped by TTL despite 7.61 score."
     },
     {
       "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
       "stage": "dropped_ttl",
-      "reason": "Official Google tool for coding agents (6.76 score); directly relevant to AI agents pipeline content."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison analysis (6.72 score) from trusted AI commentator; likely substantive despite generic title."
+      "reason": "Substantive tool release for AI agent efficiency; relevant infrastructure content dropped by TTL."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-claude-genome-gazing-biology/",
-      "reason": "Speculative science content from vendor blog lacking substance; low signal despite Claude mention."
+      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-realtime-video-voice/",
+      "reason": "MindStudio vendor blog with limited technical depth; kept despite repetitive source dominating pipeline."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-projects-cloud-coding/",
-      "reason": "Vendor marketing explainer (MindStudio) of existing Claude feature; low-substance promotional content."
+      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-overview/",
+      "reason": "Generic model overview from MindStudio; low substance, kept as final despite source-cap issues."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-api-pricing/",
-      "reason": "MindStudio pricing breakdown blog; vendor commentary rather than substantive technical or policy content."
+      "url": "https://www.mindstudio.ai/blog/loyal-6gb-vs-bonsai-ternary-benchmarks/",
+      "reason": "MindStudio benchmark post lacking depth or novel findings; kept despite repetitive vendor content."
     },
     {
-      "url": "https://github.com/LEXUGE/robotic",
-      "reason": "Tool to block Anthropic traffic (7.89 score); activist code without substantive AI/ML content; more policy backlash than technical signal."
+      "url": "https://dumpclaude.com/",
+      "reason": "Low-substance political campaign site disguised as news; kept despite being advocacy without substantive analysis."
     },
     {
-      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
-      "reason": "Image link about Cloudflare fingerprinting; unrelated to AI/ML/agents pipeline mission."
+      "url": "https://www.techmeme.com/261220/p13#a261220p13",
+      "reason": "Speculative financial/lending story with limited AI substance; kept as final despite tangential relevance."
+    },
+    {
+      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
+      "reason": "Pennsylvania surveillance law article; unrelated to AI/ML and kept despite clear off-topic nature."
+    },
+    {
+      "url": "https://www.techmeme.com/261220/p7#a261220p7",
+      "reason": "Enmacc funding round with AI agent mention; venture announcement lacks substantive AI content."
+    },
+    {
+      "url": "https://www.techmeme.com/261220/p6#a261220p6",
+      "reason": "Japanese sovereign AI announcement; kept as final but light on technical details or independent analysis."
+    },
+    {
+      "url": "https://www.daniellitt.com/research-preview/",
+      "reason": "Novelty project ('chatbot that refuses requests'); lacks substantive ML/AI research or technical contribution."
+    },
+    {
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "reason": "Cost-optimization tips post; kept as final but low substance relative to governance/safety content dropped by TTL."
     }
   ]
 }
