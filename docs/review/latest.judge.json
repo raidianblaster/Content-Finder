@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-      "stage": "dropped_ttl",
-      "reason": "High-signal governance story on AI safety priorities at leading labs; dropped by cross-day TTL despite 10.08 score."
-    },
-    {
-      "url": "https://www.techmeme.com/261220/p18#a261220p18",
-      "stage": "dropped_ttl",
-      "reason": "Substantive critique of Anthropic's pretraining research block policy; high relevance to AI governance and dropped by TTL."
-    },
-    {
-      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-      "stage": "dropped_ttl",
-      "reason": "Expert analysis from Lambert (Interconnects) on Anthropic's research restrictions; dropped by TTL despite 7.61 score."
-    },
-    {
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-      "stage": "dropped_ttl",
-      "reason": "Technical critique of Anthropic's Rattle verified language; substantive code quality analysis dropped by TTL."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison technical post on Datasette infrastructure; trusted source dropped by cross-day TTL."
-    },
-    {
-      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "url": "https://arxiv.org/abs/2612.30753",
       "stage": "dropped_source_cap",
-      "reason": "Open-source security tool against AI-powered attacks; relevant ML/security content dropped by source cap."
+      "reason": "High-relevance agentic AI workflow paper from arXiv with strong score (10.79) addressing enterprise customer service agents in dual-control environments."
     },
     {
-      "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+      "url": "https://arxiv.org/abs/2612.29884",
       "stage": "dropped_source_cap",
-      "reason": "Major mathematical result from OpenAI; high-signal ML research dropped by source cap despite 4.61 score."
+      "reason": "Substantive technical contribution on compute-disk decoupled sandboxes for AI agents with high score (10.79), directly relevant to agent infrastructure."
     },
     {
-      "url": "https://github.com/anthropics/rattle/issues/1307",
+      "url": "https://arxiv.org/abs/2612.30988",
       "stage": "dropped_source_cap",
-      "reason": "Direct discussion of Anthropic's Rattle language governance; substantive community input dropped by source cap."
+      "reason": "Multi-agent coordination paper for supply chain resilience with high score (10.79), clear agent systems relevance dropped by source cap."
     },
     {
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "stage": "dropped_ttl",
-      "reason": "High-signal governance critique on scientific freedom and AI labs; dropped by TTL despite 7.61 score."
+      "url": "https://arxiv.org/abs/2612.29781",
+      "stage": "dropped_source_cap",
+      "reason": "Novel agentic approach to mathematical discovery with token budget constraints (score 9.79) addresses practical agent optimization."
     },
     {
-      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-      "stage": "dropped_ttl",
-      "reason": "Substantive tool release for AI agent efficiency; relevant infrastructure content dropped by TTL."
+      "url": "https://arxiv.org/abs/2612.30197",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-focused paper on adaptive runtime supervision for tool-using LLMs (score 9.79) directly relevant to regulated agent deployment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.30546",
+      "stage": "dropped_source_cap",
+      "reason": "Agent learning mechanism paper on internalizing scaffolds through reinforcement learning (score 9.79) with clear technical substance."
+    },
+    {
+      "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+      "stage": "dropped_source_cap",
+      "reason": "Major news from Reuters about OpenAI halting agent experiment (score 8.65) with clear governance/safety implications dropped by source cap."
+    },
+    {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "stage": "dropped_source_cap",
+      "reason": "Official Anthropic product release for Opus 5.6 and Sonnet 5.6 (score 7.96) from primary trusted source dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29645",
+      "stage": "dropped_source_cap",
+      "reason": "NVIDIA-Labs open-source computer agent framework (NOCA) for secure scalable computer use (score 6.79) substantive agent infrastructure tool."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29823",
+      "stage": "dropped_source_cap",
+      "reason": "Neurosymbolic AI methodology for safe industrial agent deployment (score 6.79) addresses regulated environment concerns."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-4-1-2-realtime-video-voice/",
-      "reason": "MindStudio vendor blog with limited technical depth; kept despite repetitive source dominating pipeline."
+      "url": "https://www.mindstudio.ai/blog/gemini-helium-agent-swarms-demos/",
+      "reason": "Speculative blog post about Google model capabilities with unsourced claims lacks verification despite agent topic relevance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gpt-6-3-astra-overview/",
-      "reason": "Generic model overview from MindStudio; low substance, kept as final despite source-cap issues."
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-no-chain-of-thought/",
+      "reason": "MindStudio blog making unverified claims about Anthropic model hidden reasoning; appears to be promotional speculation rather than sourced reporting."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/loyal-6gb-vs-bonsai-ternary-benchmarks/",
-      "reason": "MindStudio benchmark post lacking depth or novel findings; kept despite repetitive vendor content."
+      "url": "https://www.mindstudio.ai/blog/how-to-install-rattle-anthropic/",
+      "reason": "Low-substance tutorial blog post on installing Rattle; primarily vendor educational content without substantive AI/agents research contribution."
     },
     {
-      "url": "https://dumpclaude.com/",
-      "reason": "Low-substance political campaign site disguised as news; kept despite being advocacy without substantive analysis."
+      "url": "https://www.mindstudio.ai/blog/basalt-inference-engine-concurrent-requests-benchmark/",
+      "reason": "Benchmarking blog post of unverified inference engine; lacks third-party validation and appears to be vendor marketing."
     },
     {
-      "url": "https://www.techmeme.com/261220/p13#a261220p13",
-      "reason": "Speculative financial/lending story with limited AI substance; kept as final despite tangential relevance."
+      "url": "https://www.mindstudio.ai/blog/meta-muse-glimmer-1-5-benchmark/",
+      "reason": "Speculative blog post questioning benchmark score jump without source documentation; lacks rigor for regulated corporate news pipeline."
     },
     {
-      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
-      "reason": "Pennsylvania surveillance law article; unrelated to AI/ML and kept despite clear off-topic nature."
+      "url": "https://news.ycombinator.com/item?id=50993690",
+      "reason": "Generic HN discussion thread asking philosophical question about AI improvement; low signal meta-commentary without substantive content."
     },
     {
-      "url": "https://www.techmeme.com/261220/p7#a261220p7",
-      "reason": "Enmacc funding round with AI agent mention; venture announcement lacks substantive AI content."
+      "url": "https://www.mindstudio.ai/blog/nvidia-qwen4-35b-nvfp4-quantized/",
+      "reason": "MindStudio blog making unverified performance claims about quantized model; appears promotional without independent validation."
     },
     {
-      "url": "https://www.techmeme.com/261220/p6#a261220p6",
-      "reason": "Japanese sovereign AI announcement; kept as final but light on technical details or independent analysis."
+      "url": "https://www.mindstudio.ai/blog/relic-y2k-benchmarks-forecasting/",
+      "reason": "Speculative blog post with clickbait framing about 1999-inspired model forecasting; lacks substantive technical or news value."
     },
     {
-      "url": "https://www.daniellitt.com/research-preview/",
-      "reason": "Novelty project ('chatbot that refuses requests'); lacks substantive ML/AI research or technical contribution."
+      "url": "https://www.techmeme.com/261221/p30#a261221p30",
+      "reason": "Brief announcement of Indian supply chain startup funding unrelated to AI/agents; appears to be low-relevance financial news inclusion."
     },
     {
-      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-      "reason": "Cost-optimization tips post; kept as final but low substance relative to governance/safety content dropped by TTL."
+      "url": "https://news.ycombinator.com/item?id=50983558",
+      "reason": "Windows NT 4.0 Easter egg historical trivia completely unrelated to AI, agents, or current research; irrelevant inclusion."
     }
   ]
 }
