@@ -3,96 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.26529",
-      "stage": "dropped_ttl",
-      "reason": "High-signal agents/safety benchmark paper on guardrail evaluation—dropped by TTL despite clear relevance to regulated AI deployment."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.27611",
-      "stage": "dropped_ttl",
-      "reason": "Substantive agents research on agentic cost of compression—dropped by TTL despite strong relevance to agent efficiency and production deployment."
-    },
-    {
-      "url": "https://commontraces.org/",
-      "stage": "dropped_ttl",
-      "reason": "Open-source LLM agent research infrastructure from trusted community—dropped by TTL despite high collaboration signal."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.29884",
-      "stage": "dropped_ttl",
-      "reason": "Agents infrastructure paper on sandbox pooling for AI agents—dropped by TTL despite direct relevance to agent deployment scale."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison analysis of Claude agent capabilities and limitations—dropped by TTL despite trusted source on agentic AI."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.23942",
+      "url": "https://arxiv.org/abs/2612.31562",
       "stage": "dropped_source_cap",
-      "reason": "Agents paper on LLM-guided circuit generation—high score (12.79) from trusted arXiv source dropped at source cap."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.35284",
-      "stage": "dropped_source_cap",
-      "reason": "Agents paper on autonomous dexterous manipulation from learning—score 11.79 from arXiv dropped at source cap."
-    },
-    {
-      "url": "https://arxiv.org/abs/2606.03762",
-      "stage": "dropped_source_cap",
-      "reason": "High-signal agents paper on data curation for agentic RL—score 11.79 from arXiv dropped at source cap."
+      "reason": "High-quality arXiv agent systems research (Pirates of America benchmark) with score 10.79 from trusted source deserves consideration despite source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.33171",
       "stage": "dropped_source_cap",
-      "reason": "Agents post-training benchmark for domain-level capabilities—score 10.79 from arXiv dropped at source cap."
+      "reason": "Substantive agent post-training research (PostTrainBench-Pro) with score 10.79 addressing compute-aware capabilities under source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.33857",
       "stage": "dropped_source_cap",
-      "reason": "Safety-critical agents paper on existential risk in AI delegation—score 10.79 from arXiv dropped at source cap."
+      "reason": "Safety-critical arXiv paper on existential risk and agent misalignment with score 10.79 dropped solely due to source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34804",
+      "stage": "dropped_source_cap",
+      "reason": "Agent RAG research (ORACLE) combining offline RL with education applications, score 10.79, relevant to regulated corporate use."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33978",
+      "stage": "dropped_source_cap",
+      "reason": "Enterprise AI systems paper on tool use and agent decisions in financial domain with score 10.79 directly relevant to regulated environment."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51010756",
+      "stage": "dropped_ttl",
+      "reason": "High-signal discussion (Ask HN: Are you going to stop using Claude at work?) with score 9.94 on current Claude reliability concerns."
+    },
+    {
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "stage": "dropped_ttl",
+      "reason": "DeepMind security oversight for agents with score 9.89 from trusted source directly addresses regulated environment risk management."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26529",
+      "stage": "dropped_ttl",
+      "reason": "Critical arXiv review of agent guardrail evaluation (Long-Horizon Security, Short-Horizon Benchmarks) with score 13.79 addresses AI safety assessment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27611",
+      "stage": "dropped_ttl",
+      "reason": "Substantive research on agentic cost of model compression (Uncovering the Agentic Cost of Low-Rank Compression) score 11.79 relevant to deployment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.21220",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-focused arXiv paper (RoboSafe: Safeguarding Embodied Agents via Executable Safety Logic) with score 5.79 addressing agent governance."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/openai-voyager-gpt-ada-model/",
-      "reason": "Low-substance vendor speculation about undocumented OpenAI models—kept despite being unverified gossip rather than substantive research."
+      "url": "https://www.mindstudio.ai/blog/claude-opus-5-6-pricing-access/",
+      "reason": "Vendor marketing blog post on Claude pricing/access with score 3.73 lacks substantive technical or business signal."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "Blog post on running uncensored models with score 2.73 is vendor promotion without clear relevance to regulated corporate AI."
     },
     {
       "url": "https://www.mindstudio.ai/blog/kimi-k3-2-flash-first-look/",
-      "reason": "Lightweight product announcement repackaging—kept despite minimal original analysis or contribution."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
-      "reason": "How-to guide for running uncensored models—kept despite being tangential to regulated corporate AI and potentially misaligned with governance concerns."
+      "reason": "MindStudio product review with score 2.73 is low-substance vendor hype without substantive technical or policy insight."
     },
     {
       "url": "https://www.mindstudio.ai/blog/basalt-inference-engine-concurrent-requests-benchmark/",
-      "reason": "Narrow performance micro-benchmark—kept despite low strategic signal for agentic systems evaluation."
-    },
-    {
-      "url": "https://www.beautifulpublicdata.com/places-renamed/",
-      "reason": "Geographic metadata visualization unrelated to AI or agents—kept despite being off-topic for AI product pipeline."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=50983558",
-      "reason": "Windows NT easter egg trivia—kept despite having no relevance to AI, agents, or current systems."
+      "reason": "Vendor inference engine benchmark post with score 2.44 lacks depth and appears to be promotional content."
     },
     {
       "url": "https://anthwopic.com/constitution-2026",
-      "reason": "Likely spoofed domain masquerading as Anthropic—kept despite being a potential security/misinformation red flag."
+      "reason": "URL and title suggest potentially misleading/parody content (\"Cwaude's Constitution\") with score 4.72, lacks authenticity signal."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
-      "reason": "Guide for circumventing safety measures—kept despite tension with regulated corporate governance focus."
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "reason": "Geographic data visualization with score 5.85 is unrelated to AI/agents and appears to be dropped-TTL topic drift."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
+      "reason": "YouTube video titled sensationally (\"AI Shitshow\") with score 4.22 lacks substantive detail for review."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50983558",
+      "reason": "Windows NT 4.0 Easter egg post with score 5.66 is completely unrelated to AI/agents; appears to be dropped-source_cap noise."
+    },
+    {
+      "url": "https://github.com/day50-dev/unrefuse",
+      "reason": "GitHub tool for bypassing Claude refusals with score 5.13 may promote misuse without substantive technical merit."
     },
     {
       "url": "https://www.mindstudio.ai/blog/smolswarm-benchmarks-aops-smallmath/",
-      "reason": "Narrow benchmark micro-comparison with limited strategic depth—kept despite low signal-to-noise."
-    },
-    {
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "reason": "Vendor customer success story lacking technical depth—kept despite being soft marketing content rather than substantive research."
+      "reason": "MindStudio benchmark blog with score 2.73 is vendor-adjacent product comparison without independent analysis."
     }
   ]
 }
