@@ -1,78 +1,98 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.30988",
-      "stage": "dropped_source_cap",
-      "reason": "High-quality arXiv agent/multi-agent coordination paper with score 10.77 from trusted source deserves inclusion over lower-scoring content."
-    },
-    {
-      "url": "https://arxiv.org/abs/2604.20791",
-      "stage": "dropped_source_cap",
-      "reason": "Substantive clinical LLM evaluation paper (10.77 score) from arXiv addressing safety-critical domain concerns."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.29781",
-      "stage": "dropped_source_cap",
-      "reason": "Agent research paper on efficient mathematical discovery (9.77) dropped by source cap despite clear agent/agentic relevance."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.30197",
-      "stage": "dropped_source_cap",
-      "reason": "Safety-focused agent paper on runtime supervision for tool-using LLMs (9.77) dropped despite high signal for regulated environments."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.30830",
-      "stage": "dropped_source_cap",
-      "reason": "Technical contribution to RAG efficiency (9.77) from trusted arXiv dropped by source cap despite practical relevance."
-    },
-    {
-      "url": "https://arxiv.org/abs/2611.21299",
-      "stage": "dropped_source_cap",
-      "reason": "Agent paper on proof discovery and formal verification (8.77) addresses substantive AI/math research with high technical merit."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.29645",
-      "stage": "dropped_source_cap",
-      "reason": "NVIDIA-Labs agent paper on secure computer use (6.77) from trusted corporate research lab dropped by source cap."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.29911",
+      "url": "https://arxiv.org/abs/2612.26529",
       "stage": "dropped_ttl",
-      "reason": "High-scoring (11.77) paper on compiling governance into executable enforcement for AI agents addresses critical compliance need."
+      "reason": "High-signal agents/safety benchmark paper on guardrail evaluation—dropped by TTL despite clear relevance to regulated AI deployment."
     },
     {
-      "url": "https://arxiv.org/abs/2611.28103",
+      "url": "https://arxiv.org/abs/2612.27611",
       "stage": "dropped_ttl",
-      "reason": "Decentralized multi-agent coordination architecture paper (11.77) from arXiv with strong technical merit crossed TTL."
+      "reason": "Substantive agents research on agentic cost of compression—dropped by TTL despite strong relevance to agent efficiency and production deployment."
     },
     {
       "url": "https://commontraces.org/",
       "stage": "dropped_ttl",
-      "reason": "Agent logging infrastructure for open-source LLM research (11.15 score) is substantive infrastructure resource lost to TTL."
+      "reason": "Open-source LLM agent research infrastructure from trusted community—dropped by TTL despite high collaboration signal."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29884",
+      "stage": "dropped_ttl",
+      "reason": "Agents infrastructure paper on sandbox pooling for AI agents—dropped by TTL despite direct relevance to agent deployment scale."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis of Claude agent capabilities and limitations—dropped by TTL despite trusted source on agentic AI."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23942",
+      "stage": "dropped_source_cap",
+      "reason": "Agents paper on LLM-guided circuit generation—high score (12.79) from trusted arXiv source dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35284",
+      "stage": "dropped_source_cap",
+      "reason": "Agents paper on autonomous dexterous manipulation from learning—score 11.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.03762",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal agents paper on data curation for agentic RL—score 11.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33171",
+      "stage": "dropped_source_cap",
+      "reason": "Agents post-training benchmark for domain-level capabilities—score 10.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33857",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-critical agents paper on existential risk in AI delegation—score 10.79 from arXiv dropped at source cap."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/loyal-6gb-benchmark-tool-calling/",
-      "reason": "MindStudio vendor blog post on model benchmarking (4.71) lacks substantive technical depth or novel research contribution."
+      "url": "https://www.mindstudio.ai/blog/openai-voyager-gpt-ada-model/",
+      "reason": "Low-substance vendor speculation about undocumented OpenAI models—kept despite being unverified gossip rather than substantive research."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/openai-eim1-agents-daughter-model-incident/",
-      "reason": "MindStudio blog post (4.71) on OpenAI incident uses sensationalist framing without authoritative sourcing or technical analysis."
+      "url": "https://www.mindstudio.ai/blog/kimi-k3-2-flash-first-look/",
+      "reason": "Lightweight product announcement repackaging—kept despite minimal original analysis or contribution."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/gemini-neon-gemma-local-inference-speedup/",
-      "reason": "MindStudio vendor content (3.71) on model optimization lacks independent verification or substantive technical documentation."
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "How-to guide for running uncensored models—kept despite being tangential to regulated corporate AI and potentially misaligned with governance concerns."
     },
     {
-      "url": "https://simmsreeve.com/blog/lucky/",
-      "reason": "Personal opinion blog post (7.89) on Anthropic policy lacks journalistic rigor or substantive technical/regulatory analysis."
+      "url": "https://www.mindstudio.ai/blog/basalt-inference-engine-concurrent-requests-benchmark/",
+      "reason": "Narrow performance micro-benchmark—kept despite low strategic signal for agentic systems evaluation."
     },
     {
-      "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-      "reason": "Reuters article (8.63) uses dramatic framing; substance appears promotional rather than investigative journalism on agent safety."
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "reason": "Geographic metadata visualization unrelated to AI or agents—kept despite being off-topic for AI product pipeline."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50983558",
+      "reason": "Windows NT easter egg trivia—kept despite having no relevance to AI, agents, or current systems."
+    },
+    {
+      "url": "https://anthwopic.com/constitution-2026",
+      "reason": "Likely spoofed domain masquerading as Anthropic—kept despite being a potential security/misinformation red flag."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "Guide for circumventing safety measures—kept despite tension with regulated corporate governance focus."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/smolswarm-benchmarks-aops-smallmath/",
+      "reason": "Narrow benchmark micro-comparison with limited strategic depth—kept despite low signal-to-noise."
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "reason": "Vendor customer success story lacking technical depth—kept despite being soft marketing content rather than substantive research."
     }
   ]
 }

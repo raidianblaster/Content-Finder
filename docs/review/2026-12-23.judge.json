@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-23",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.26529",
+      "stage": "dropped_ttl",
+      "reason": "High-signal agents/safety benchmark paper on guardrail evaluation—dropped by TTL despite clear relevance to regulated AI deployment."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27611",
+      "stage": "dropped_ttl",
+      "reason": "Substantive agents research on agentic cost of compression—dropped by TTL despite strong relevance to agent efficiency and production deployment."
+    },
+    {
+      "url": "https://commontraces.org/",
+      "stage": "dropped_ttl",
+      "reason": "Open-source LLM agent research infrastructure from trusted community—dropped by TTL despite high collaboration signal."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29884",
+      "stage": "dropped_ttl",
+      "reason": "Agents infrastructure paper on sandbox pooling for AI agents—dropped by TTL despite direct relevance to agent deployment scale."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison analysis of Claude agent capabilities and limitations—dropped by TTL despite trusted source on agentic AI."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23942",
+      "stage": "dropped_source_cap",
+      "reason": "Agents paper on LLM-guided circuit generation—high score (12.79) from trusted arXiv source dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35284",
+      "stage": "dropped_source_cap",
+      "reason": "Agents paper on autonomous dexterous manipulation from learning—score 11.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.03762",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal agents paper on data curation for agentic RL—score 11.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33171",
+      "stage": "dropped_source_cap",
+      "reason": "Agents post-training benchmark for domain-level capabilities—score 10.79 from arXiv dropped at source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33857",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-critical agents paper on existential risk in AI delegation—score 10.79 from arXiv dropped at source cap."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/openai-voyager-gpt-ada-model/",
+      "reason": "Low-substance vendor speculation about undocumented OpenAI models—kept despite being unverified gossip rather than substantive research."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/kimi-k3-2-flash-first-look/",
+      "reason": "Lightweight product announcement repackaging—kept despite minimal original analysis or contribution."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "How-to guide for running uncensored models—kept despite being tangential to regulated corporate AI and potentially misaligned with governance concerns."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/basalt-inference-engine-concurrent-requests-benchmark/",
+      "reason": "Narrow performance micro-benchmark—kept despite low strategic signal for agentic systems evaluation."
+    },
+    {
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "reason": "Geographic metadata visualization unrelated to AI or agents—kept despite being off-topic for AI product pipeline."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50983558",
+      "reason": "Windows NT easter egg trivia—kept despite having no relevance to AI, agents, or current systems."
+    },
+    {
+      "url": "https://anthwopic.com/constitution-2026",
+      "reason": "Likely spoofed domain masquerading as Anthropic—kept despite being a potential security/misinformation red flag."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "Guide for circumventing safety measures—kept despite tension with regulated corporate governance focus."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/smolswarm-benchmarks-aops-smallmath/",
+      "reason": "Narrow benchmark micro-comparison with limited strategic depth—kept despite low signal-to-noise."
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "reason": "Vendor customer success story lacking technical depth—kept despite being soft marketing content rather than substantive research."
+    }
+  ]
+}
