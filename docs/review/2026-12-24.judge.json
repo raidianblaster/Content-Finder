@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-24",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.35587",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal agents benchmark (LegitOnEdge) on edge reliability from trusted arXiv source with score 12.79, should have survived source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35713",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive agentic LLM evaluation (CliniAtlas) on healthcare benchmark with score 11.79, core relevance to agents domain."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35915",
+      "stage": "dropped_source_cap",
+      "reason": "Multi-modal RAG systematic evaluation from arXiv (score 10.79), directly relevant to AI/agents infrastructure."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36092",
+      "stage": "dropped_source_cap",
+      "reason": "Human-AI agent supervision study (score 10.79) addresses critical safety/governance concern for agentic systems."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36377",
+      "stage": "dropped_source_cap",
+      "reason": "Agent-driven chip design from RTL to layout (score 10.79) demonstrates concrete agentic capability breakthrough."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37731",
+      "stage": "dropped_source_cap",
+      "reason": "FARM: cost-effective compiler bug detection via agentic reasoning (score 10.79), practical agent application."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35728",
+      "stage": "dropped_source_cap",
+      "reason": "FinMAS indirect prompt injection in financial multi-agent systems (score 9.79), critical safety research for agents."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37536",
+      "stage": "dropped_source_cap",
+      "reason": "Learning memory for long-term AI agents (score 9.79), core capability research for sustained agent operation."
+    },
+    {
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "stage": "dropped_source_cap",
+      "reason": "Technical comparison of sandboxing for AI agent execution (score 8.76), infrastructure critical for safe agent deployment."
+    },
+    {
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "stage": "dropped_ttl",
+      "reason": "Google DeepMind real-time agent security oversight (score 9.61) from trusted source, high-signal safety content."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/pack-of-pups-benchmark-vs-qwen4/",
+      "reason": "Low-substance benchmark comparison (score 2.73) lacks depth for curated pipeline."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/kimi-k3-2-flash-first-look/",
+      "reason": "Routine model benchmark post (score 2.44) from vendor-adjacent site with minimal AI/ML insight."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/smolswarm-benchmarks-aops-smallmath/",
+      "reason": "Low-signal benchmark review (score 2.44) lacks substantive technical contribution."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/obliterated-ai-models-hermes-agent/",
+      "reason": "How-to guide (score 2.44) for running uncensored models, promotional content without deep technical value."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/intellect-4-benchmarks-vs-glm-deepseek/",
+      "reason": "Routine model comparison (score 2.44) lacks novel insights or high-signal analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/relic-y2k-benchmark-results/",
+      "reason": "Low-substance benchmark post (score 2.73) with minimal technical depth."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51028704",
+      "reason": "Generic meta-discussion (score 4.82) unrelated to AI/ML, should not have passed topic filters."
+    },
+    {
+      "url": "https://www.república.it/en/europe/people/2026/12/22/news/mantua_veterinarian_creates_valle_limosa_waterbird_sanctuary-425815685/",
+      "reason": "Human interest story (score 4.35) about veterinarian wildlife sanctuary, completely off-topic for AI pipeline."
+    },
+    {
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "reason": "Geographic data visualization (score 5.79) unrelated to AI/ML, misclassified for final."
+    },
+    {
+      "url": "https://github.com/manurueda/dardo",
+      "reason": "Network monitoring tool reimplementation (score 6.19) has no AI/ML relevance, topic drift."
+    }
+  ]
+}
