@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-25",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.38225",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality arXiv paper on Gemini 4's medical capabilities with strong relevance score (11.79); substantive AI/ML content from trusted source that deserved retention."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39625",
+      "stage": "dropped_source_cap",
+      "reason": "Agent-focused arXiv paper on agentic AI and capability-safety frontier (10.79) addresses critical safety concerns; core AI/agents topic cut despite solid score."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39079",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive arXiv paper on multimodal multilingual agentic RAG (10.79) with direct relevance to agent systems; should have survived source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37731",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper on agentic reasoning for compiler bug detection (10.79) demonstrates applied agent capabilities; high signal content filtered by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37840",
+      "stage": "dropped_source_cap",
+      "reason": "Safety-focused arXiv paper on behavioral safety evidence in LLM deployment (9.79) addresses critical alignment concerns; substantive research cut by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38895",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper on securing agentic AI with OS-level capabilities (9.79) is core safety infrastructure research; high-signal content unjustifiably dropped."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.05441",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper measuring persistent memory impact on LLM agents (9.79) provides empirical agent behavior insights; relevant research filtered by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.18351",
+      "stage": "dropped_source_cap",
+      "reason": "arXiv paper on least-privilege learning for terminal and MCP agents (9.79) addresses security-critical agent design; substantive work lost to source cap."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51025030",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal Hacker News discussion about Anthropic employment (8.24) from trusted source about major AI safety lab; relevant to industry insights but cut."
+    },
+    {
+      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "stage": "dropped_ttl",
+      "reason": "High-signal article on Anthropic's autonomous agent company testing (10.69) crosses into day-2 filtering despite strong relevance to agentic AI development."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/openai-voyager-access-locked-frontier-ai/",
+      "reason": "MindStudio blog post on GPT-Ada access (5.44) is vendor marketing content disguised as news; low-substance promotional material."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/caliper-harness-local-coding-tool/",
+      "reason": "MindStudio blog on Caliper tool (4.73) is vendor marketing for proprietary tooling; promotional content masquerading as educational."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/switch-rooms-multi-agent-collaboration/",
+      "reason": "MindStudio blog on tool features (4.73) is vendor marketing for Claude integration; marketing content without substantive research or news value."
+    },
+    {
+      "url": "https://www.techmeme.com/261224/p11#a261224p11",
+      "reason": "Techmeme summary of Amazon dropping Artificial film about Sam Altman (4.82) is entertainment/corporate drama with tangential AI relevance; low signal noise."
+    },
+    {
+      "url": "https://www.techmeme.com/261224/p14#a261224p14",
+      "reason": "Techmeme on Pangram 4.2 detecting frontier models (4.86) is vendor product announcement; promotional content without substantive technical contribution."
+    },
+    {
+      "url": "https://www.techmeme.com/261224/p15#a261224p15",
+      "reason": "Techmeme on OpenAI's ECI metric update (4.87) is vendor marketing of internal metrics; lacks independent analysis or substantive news."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/bike-around-new-york-opus-demo/",
+      "reason": "MindStudio demo coverage (3.44) is promotional content for Anthropic Claude; vendor marketing without technical substance."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/building-saas-ai-2027/",
+      "reason": "MindStudio opinion on SaaS development (3.44) is speculative vendor marketing; lacks substantive research or credible source contribution."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/pack-of-pups-benchmark-vs-qwen4/",
+      "reason": "MindStudio model comparison (2.44) is vendor marketing content; lacks rigor and appears designed to promote proprietary benchmarking."
+    },
+    {
+      "url": "https://nissestyrelsen.dk/en/index.html",
+      "reason": "Danish gnome agency parody link (5.29) is off-topic and unrelated to AI/ML; humorous but editorial failure to filter noise."
+    }
+  ]
+}
