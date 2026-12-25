@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-26",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.31168",
+      "stage": "dropped_source_cap",
+      "reason": "High-relevance arXiv agents paper on agentic commerce with strong score (11.79) from trusted source deserved to pass source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.20986",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive agents research (AutoMOOSE agentic AI) from arXiv with solid score (10.79) dropped by source cap despite relevance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.26171",
+      "stage": "dropped_source_cap",
+      "reason": "FrontierOR Challenge paper on agentic algorithm design (10.79 score) is core agent research unnecessarily capped."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.35806",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic RAG with SFIA framework (10.79 score) is substantive structured knowledge extraction work dropped by source limits."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40565",
+      "stage": "dropped_source_cap",
+      "reason": "MAC-Nav multi-agent collaboration via reasoning traces (9.79 score) addresses core multi-agent coordination research."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40789",
+      "stage": "dropped_source_cap",
+      "reason": "Query rewriting security paper for RAG agents (9.79 score) covers important agent safety attack surface."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40776",
+      "stage": "dropped_source_cap",
+      "reason": "Ontology Bound paper on evaluating enterprise LLM agents (8.79 score) addresses critical evaluation methodology for agents."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40697",
+      "stage": "dropped_source_cap",
+      "reason": "DeRTL agentic RTL generation (8.79 score) demonstrates agents in hardware design, substantive application paper."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.02132",
+      "stage": "final",
+      "reason": "High-signal agent safety paper on tool abuse (12.79 score) made it through but many similar-scored papers were dropped."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/caveman-token-reduction-skill/",
+      "reason": "MindStudio blog on token reduction technique is vendor marketing content disguised as educational material."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/nvidia-dory2-benchmarks-vs-qwen-gemma/",
+      "reason": "Model benchmark comparison blog is low-substance promotional content for MindStudio's platform."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/loyal-puli-30b-ternary-model/",
+      "reason": "MindStudio blog post explaining a compressed model is vendor-centric marketing, not substantive research."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51039208",
+      "reason": "Ask HN thread about Apple hardware leasing is off-topic consumer advice, not AI/ML/agent-relevant content."
+    }
+  ]
+}
