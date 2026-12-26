@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-27",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive AI safety research on LLM behavior from trusted LessWrong source; high-signal content unfairly dropped by source cap."
+    },
+    {
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "stage": "dropped_source_cap",
+      "reason": "Official Google developer blog on AI platform infrastructure (ADK/MCP); authoritative source content dropped by source cap."
+    },
+    {
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "stage": "dropped_source_cap",
+      "reason": "Peer-reviewed Science journal study on LLM safety and medical advice—high-signal research dropped by source cap."
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "stage": "dropped_source_cap",
+      "reason": "Authoritative AI model ranking and benchmarking from Artificial Analysis; dropped despite clear relevance and high score."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "stage": "dropped_ttl",
+      "reason": "High-signal Ask HN on Anthropic's training practices and consent; substantive community discussion dropped by TTL despite 9.11 score."
+    },
+    {
+      "url": "https://www.techmeme.com/261225/p14#a261225p14",
+      "stage": "dropped_ttl",
+      "reason": "Important disclosure about Anthropic's biosafety decisions affecting model training; dropped by TTL despite high relevance and 7.73 score."
+    },
+    {
+      "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+      "stage": "dropped_ttl",
+      "reason": "Substantive essay on AI developer practices and LLM limitations; dropped by TTL despite 7.38 score and clear relevance."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison technical content on Datasette plugins with AI/LLM relevance; dropped by TTL from trusted source despite 6.59 score."
+    },
+    {
+      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "stage": "dropped_ttl",
+      "reason": "Substantive technical content on compiler design relevant to AI tooling; dropped by TTL despite 6.53 score."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "stage": "final",
+      "reason": "Meta-commentary on AI ecosystem productivity lacks substantive signal; borderline keep but weak content."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "reason": "Debunking of viral misinformation; low substantive signal, primarily negative commentary on false rumors."
+    },
+    {
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+      "reason": "Vague user warning without technical details; lacks substantive specificity or evidence."
+    },
+    {
+      "url": "https://www.techmeme.com/261226/p9#a261226p9",
+      "reason": "Speculative opinion piece ('software moats are over') framed as industry analysis; low-substance hot take."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51053147",
+      "reason": "Ask HN: fiction book recommendations; completely off-topic and unrelated to AI/ML/agents."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/",
+      "reason": "Speculative claim ('43,000-agent workforce') presented as fact; vendor marketing content without verification."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/",
+      "reason": "Vague clickbait headline about alleged audit with unclear sourcing; likely vendor marketing."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/t3os-agent-operating-system/",
+      "reason": "MindStudio product tutorial/marketing for third-party tool; low editorial substance."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "reason": "Brief quote citation without context or analysis; minimal substantive content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/t3os-worth-using/",
+      "reason": "MindStudio product review/marketing; vendor-focused content with limited independent analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/why-frontier-labs-restrict-best-models/",
+      "reason": "MindStudio speculation on vendor strategy; editorial content without sourced reporting."
+    }
+  ]
+}
