@@ -3,75 +3,76 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-      "stage": "dropped_source_cap",
-      "reason": "High-signal Claude model benchmark ranking from trusted source, dropped only due to source cap despite score 4.38."
-    },
-    {
       "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
       "stage": "dropped_ttl",
-      "reason": "Simon Willison curated Anthropic research quote, high-signal trusted source dropped by TTL despite score 7.51."
+      "reason": "High-signal Simon Willison content on Anthropic leadership dropped by TTL despite 7.5 score and trusted source."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/t3os-agent-operating-system/",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "stage": "dropped_ttl",
-      "reason": "AI agents operating system tutorial with score 7.45, substantive agents content dropped by TTL cross-day filter."
+      "reason": "Official Google DeepMind post on critical AI safety guardrails dropped by TTL despite 6.91 score and high relevance."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/",
+      "url": "https://www.techmeme.com/261227/p6#a261227p6",
       "stage": "dropped_ttl",
-      "reason": "Substantive Anthropic AI agents workforce analysis (score 6.45) dropped by TTL despite clear ML/agents relevance."
+      "reason": "Substantive AI benchmark progress analysis (ARC-AGI-3) dropped by TTL despite 5.81 score and clear relevance."
     },
     {
       "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
       "stage": "dropped_ttl",
-      "reason": "LessWrong technical analysis of LLM safety/behavior (score 5.97), substantive ML research dropped by TTL."
+      "reason": "LessWrong research on LLM safety mechanisms dropped by TTL despite 5.96 score and substantive ML content."
     },
     {
       "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
       "stage": "dropped_ttl",
-      "reason": "Science journal study on LLM medical safety behavior (score 5.68), peer-reviewed AI research dropped by TTL."
+      "reason": "Peer-reviewed Science journal study on LLM medical safety dropped by TTL despite 5.67 score and high signal."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/",
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
       "stage": "dropped_ttl",
-      "reason": "Analysis of frontier AI model access policy (score 5.45), substantive AI governance content dropped by TTL."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-      "stage": "dropped_keyword",
-      "reason": "Simon Willison curated interview (score 4.86), high-signal trusted source dropped by keyword filter."
-    },
-    {
-      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
-      "stage": "dropped_keyword",
-      "reason": "AI model regulation policy update (score 3.09), substantive AI governance content dropped despite relevance."
+      "reason": "Important community warning about Claude Opus 5.6 issues dropped by TTL despite 7.63 score and urgent relevance."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen",
-      "reason": "Gary Marcus earnings/revenue speculation about Anthropic lacks substantive analysis; borderline vendor-focused opinion piece."
+      "url": "https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/",
+      "reason": "Low-substance (3.73 score) technical tutorial about obscure model deployment lacks editorial merit for final."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/",
-      "reason": "Sensationalist claim about unreleased Anthropic model rewriting biology; unverified speculation without substantive evidence."
+      "url": "https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/",
+      "reason": "Sensationalized headline (3.73 score) about unverified math claim reads as clickbait hype without substantiation."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/",
-      "reason": "Generic prompting tips for Claude; low-substance how-to content that repackages basic user guidance."
+      "url": "https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/",
+      "reason": "Low-signal (2.73 score) model comparison of niche ternary models lacks broader relevance."
     },
     {
-      "url": "https://news.ycombinator.com/item?id=51067587",
-      "reason": "Generic meta-discussion thread (skills for 2027) with no substantive AI/ML content; community discussion noise."
+      "url": "https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/",
+      "reason": "Low-signal (2.73 score) obscure model benchmark lacks editorial substance or verified credibility."
     },
     {
-      "url": "https://news.ycombinator.com/item?id=51073954",
-      "reason": "Meta-discussion thread about human-made software with tangential AI relevance; low-signal opinion poll."
+      "url": "https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/",
+      "reason": "Despite 9.73 score, appears to be vendor product marketing for Ardia browser positioning as Arc alternative."
     },
     {
-      "url": "https://tinyapps.org/",
-      "reason": "Catalog of legacy Windows/Mac software completely unrelated to AI/ML; misclassified by keyword filter."
+      "url": "https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/",
+      "reason": "Low-signal (2.44 score) technical spec review lacks substantive analysis or news value."
+    },
+    {
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "reason": "Debunking of false AI hype (9.34 score) is meta-commentary rather than substantive AI/ML content."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "reason": "Meta discussion thread (8.62 score) about software ecosystem lacks technical substance or actionable information."
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "reason": "Model performance comparison (4.38 score) is routine vendor benchmarking without independent analysis."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "reason": "Personal/editorial reflection (7.87 score) lacks substantive AI/ML technical or business content."
     }
   ]
 }
