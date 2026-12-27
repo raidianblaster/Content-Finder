@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-28",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "stage": "dropped_source_cap",
+      "reason": "High-signal Claude model benchmark ranking from trusted source, dropped only due to source cap despite score 4.38."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison curated Anthropic research quote, high-signal trusted source dropped by TTL despite score 7.51."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/t3os-agent-operating-system/",
+      "stage": "dropped_ttl",
+      "reason": "AI agents operating system tutorial with score 7.45, substantive agents content dropped by TTL cross-day filter."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/",
+      "stage": "dropped_ttl",
+      "reason": "Substantive Anthropic AI agents workforce analysis (score 6.45) dropped by TTL despite clear ML/agents relevance."
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "stage": "dropped_ttl",
+      "reason": "LessWrong technical analysis of LLM safety/behavior (score 5.97), substantive ML research dropped by TTL."
+    },
+    {
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "stage": "dropped_ttl",
+      "reason": "Science journal study on LLM medical safety behavior (score 5.68), peer-reviewed AI research dropped by TTL."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/",
+      "stage": "dropped_ttl",
+      "reason": "Analysis of frontier AI model access policy (score 5.45), substantive AI governance content dropped by TTL."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "stage": "dropped_keyword",
+      "reason": "Simon Willison curated interview (score 4.86), high-signal trusted source dropped by keyword filter."
+    },
+    {
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "stage": "dropped_keyword",
+      "reason": "AI model regulation policy update (score 3.09), substantive AI governance content dropped despite relevance."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen",
+      "reason": "Gary Marcus earnings/revenue speculation about Anthropic lacks substantive analysis; borderline vendor-focused opinion piece."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/",
+      "reason": "Sensationalist claim about unreleased Anthropic model rewriting biology; unverified speculation without substantive evidence."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/",
+      "reason": "Generic prompting tips for Claude; low-substance how-to content that repackages basic user guidance."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51067587",
+      "reason": "Generic meta-discussion thread (skills for 2027) with no substantive AI/ML content; community discussion noise."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51073954",
+      "reason": "Meta-discussion thread about human-made software with tangential AI relevance; low-signal opinion poll."
+    },
+    {
+      "url": "https://tinyapps.org/",
+      "reason": "Catalog of legacy Windows/Mac software completely unrelated to AI/ML; misclassified by keyword filter."
+    }
+  ]
+}

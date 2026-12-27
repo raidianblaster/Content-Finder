@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review — 2026-12-28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg-0: #0a0a0d; --bg-1: #111116; --bg-2: #1a1a22;
+  --border: #2a2a35; --fg: #e8e8f0; --fg-mid: #a0a0b0; --fg-dim: #6a6a80;
+  --purple: hsl(292 60% 65%); --green: #6ee7b7; --amber: #fcd34d; --red: #fca5a5;
+  --keep-bg: rgba(110, 231, 183, 0.15); --drop-bg: rgba(252, 165, 165, 0.18);
+  --unsure-bg: rgba(252, 211, 77, 0.18);
+  --judge-drop-accent: hsl(45 90% 55%); --judge-keep-accent: hsl(0 80% 65%);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 16px 96px; background: var(--bg-0); color: var(--fg);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px; line-height: 1.5;
+}
+header {
+  padding: 24px 0 16px; border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--fg-mid); font-size: 13px; }
+.pipeline {
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px;
+  color: var(--fg-mid); margin-top: 8px;
+}
+.fetch-status {
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px;
+  color: var(--fg-mid); margin-top: 6px;
+}
+.fetch-status.has-failures { color: var(--red); }
+.fetch-failures { margin: 4px 0 0; padding-left: 18px; }
+.fetch-failures li { margin: 2px 0; }
+.fetch-failures code { color: var(--fg); }
+section { margin-bottom: 32px; }
+section h2 {
+  font-size: 16px; margin: 0 0 4px; color: var(--purple);
+}
+section .blurb { color: var(--fg-mid); font-size: 13px; margin-bottom: 12px; }
+.card {
+  background: var(--bg-1); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 10px;
+}
+.card.verdict-keep { background: var(--keep-bg); border-color: var(--green); }
+.card.verdict-drop { background: var(--drop-bg); border-color: var(--red); }
+.card.verdict-unsure { background: var(--unsure-bg); border-color: var(--amber); }
+.card.judge-suspect-drop { border-left: 3px solid var(--judge-drop-accent); }
+.card.judge-suspect-keep { border-left: 3px solid var(--judge-keep-accent); }
+.judge-flag {
+  display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px;
+  margin-left: 6px; vertical-align: middle; font-family: 'DM Mono', ui-monospace, monospace;
+}
+.judge-flag-drop { background: hsla(45,90%,55%,0.2); color: var(--judge-drop-accent); }
+.judge-flag-keep { background: hsla(0,80%,65%,0.2); color: var(--judge-keep-accent); }
+.from-stage {
+  display: inline-block; font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 10px; color: var(--fg-dim); margin-left: 8px;
+  padding: 1px 6px; border: 1px solid var(--border); border-radius: 3px;
+  vertical-align: middle;
+}
+.judge-reason {
+  font-size: 12px; color: var(--fg-mid); font-style: italic;
+  margin: 4px 0 8px; padding-left: 8px; border-left: 2px solid var(--border);
+}
+.judge-reason::before { content: "Haiku: "; color: var(--fg-dim); font-style: normal; }
+#needs-review h2 { color: var(--judge-drop-accent); }
+.card .title {
+  font-weight: 500; margin-bottom: 4px; display: block;
+  color: var(--fg); text-decoration: none;
+}
+.card .title:hover { color: var(--purple); text-decoration: underline; }
+.card .meta {
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px;
+  color: var(--fg-dim); margin-bottom: 8px;
+}
+.card .meta .sep { margin: 0 6px; opacity: 0.5; }
+.verdicts { display: flex; gap: 6px; }
+.verdicts button {
+  background: var(--bg-2); border: 1px solid var(--border); color: var(--fg-mid);
+  font-family: inherit; font-size: 12px; padding: 4px 10px; border-radius: 4px;
+  cursor: pointer;
+}
+.verdicts button:hover { color: var(--fg); border-color: var(--fg-dim); }
+.verdicts button.active[data-verdict="keep"] {
+  background: var(--green); color: var(--bg-0); border-color: var(--green);
+}
+.verdicts button.active[data-verdict="drop"] {
+  background: var(--red); color: var(--bg-0); border-color: var(--red);
+}
+.verdicts button.active[data-verdict="unsure"] {
+  background: var(--amber); color: var(--bg-0); border-color: var(--amber);
+}
+.note-input {
+  display: none; margin-top: 8px; width: 100%; background: var(--bg-2);
+  border: 1px solid var(--border); color: var(--fg); padding: 6px 8px;
+  border-radius: 4px; font-family: inherit; font-size: 13px;
+}
+.card.has-verdict .note-input { display: block; }
+footer {
+  position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-1);
+  border-top: 1px solid var(--border); padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px;
+}
+footer .count { color: var(--fg-mid); flex: 1; }
+footer button {
+  background: var(--purple); border: 0; color: var(--bg-0); font-weight: 500;
+  padding: 6px 14px; border-radius: 4px; cursor: pointer; font-family: inherit;
+  font-size: 12px;
+}
+footer button.secondary { background: var(--bg-2); color: var(--fg); }
+footer .hint { color: var(--fg-dim); font-size: 11px; }
+footer .save-status {
+  font-size: 11px; padding: 3px 8px; border-radius: 10px;
+  background: var(--bg-2); color: var(--fg-dim);
+  border: 1px solid var(--border);
+}
+footer .save-status.dirty { color: var(--amber); border-color: var(--amber); }
+footer .save-status.saving { color: var(--purple); border-color: var(--purple); }
+footer .save-status.saved { color: var(--green); border-color: var(--green); }
+footer .save-status.error { color: var(--red); border-color: var(--red); }
+footer button.icon {
+  background: var(--bg-2); color: var(--fg-mid); font-size: 14px;
+  padding: 4px 8px; border: 1px solid var(--border);
+}
+#settings-panel {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center;
+  z-index: 50;
+}
+#settings-panel.open { display: flex; }
+#settings-panel .card-inner {
+  background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px; width: min(420px, calc(100% - 32px));
+  font-family: 'DM Sans', -apple-system, sans-serif;
+}
+#settings-panel h3 { margin: 0 0 8px; font-size: 16px; color: var(--fg); }
+#settings-panel p { margin: 0 0 14px; font-size: 13px; color: var(--fg-mid); }
+#settings-panel a { color: var(--purple); }
+#settings-panel input {
+  width: 100%; background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--fg); padding: 8px 10px; border-radius: 4px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px;
+  margin-bottom: 12px;
+}
+#settings-panel .row { display: flex; gap: 8px; justify-content: flex-end; }
+#settings-panel button {
+  background: var(--bg-2); color: var(--fg); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 4px; cursor: pointer;
+  font-family: inherit; font-size: 13px;
+}
+#settings-panel button.primary {
+  background: var(--purple); color: var(--bg-0); border-color: var(--purple);
+  font-weight: 500;
+}
+#settings-panel .test-result {
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px;
+  color: var(--fg-dim); min-height: 16px; margin-bottom: 8px;
+}
+#settings-panel .test-result.ok { color: var(--green); }
+#settings-panel .test-result.fail { color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Filter-log review — 2026-12-28</h1>
+  <div class="sub">prompt version <code>v2</code> · label each item <code>keep / drop / unsure</code>, then download as <code>feedback/2026-12-28.jsonl</code>.</div>
+  <div class="pipeline">fetched: 76 · after_keyword_filter: 39 · after_dedupe: 34 · after_ttl_filter: 18 · after_source_cap: 12</div>
+  <div class="fetch-status ok">Feeds: 30/30 ok · 0 failed · 76 items fetched</div>
+</header>
+<section id="needs-review">
+  <h2>Needs review <span style="color:var(--fg-dim);font-weight:400">(15)</span></h2>
+  <div class="blurb">Items the judge flagged for your attention. Label these first — the rest of the page is for context.</div>
+  <div class="card judge-suspect-drop" data-url="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" data-stage="dropped_source_cap">
+    <a class="title" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: source cap</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 4.38</span><span class="sep">·</span><span>1.8d old</span></div>
+    <div class="judge-reason">High-signal Claude model benchmark ranking from trusted source, dropped only due to source cap despite score 4.38.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">keep ✓</button>
+      <button data-verdict="drop" data-url="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://simonwillison.net/2026/Dec/26/sholto-douglas/" data-stage="dropped_ttl">
+    <a class="title" href="https://simonwillison.net/2026/Dec/26/sholto-douglas/" target="_blank" rel="noopener">Quoting Sholto Douglas, Anthropic</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">Simon Willison</span><span class="sep">·</span><span>score 7.51</span><span class="sep">·</span><span>1.7d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">Simon Willison curated Anthropic research quote, high-signal trusted source dropped by TTL despite score 7.51.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://simonwillison.net/2026/Dec/26/sholto-douglas/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://simonwillison.net/2026/Dec/26/sholto-douglas/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://simonwillison.net/2026/Dec/26/sholto-douglas/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://simonwillison.net/2026/Dec/26/sholto-douglas/">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.mindstudio.ai/blog/t3os-agent-operating-system/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/t3os-agent-operating-system/" target="_blank" rel="noopener">How to Install T3OS, Theo&#x27;s Operating System for AI Coding Agents</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 7.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">AI agents operating system tutorial with score 7.45, substantive agents content dropped by TTL cross-day filter.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/t3os-agent-operating-system/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/t3os-agent-operating-system/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/t3os-agent-operating-system/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/t3os-agent-operating-system/">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/" target="_blank" rel="noopener">Inside Anthropic&#x27;s 43,000-Agent Workforce Doing Half Its AI Research</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 6.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">Substantive Anthropic AI agents workforce analysis (score 6.45) dropped by TTL despite clear ML/agents relevance.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms" data-stage="dropped_ttl">
+    <a class="title" href="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms" target="_blank" rel="noopener">Evil Attractor States in LLMs</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.97</span><span class="sep">·</span><span>2.0d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">LessWrong technical analysis of LLM safety/behavior (score 5.97), substantive ML research dropped by TTL.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" data-stage="dropped_ttl">
+    <a class="title" href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" target="_blank" rel="noopener">Abandonment of safe medical advice by LLMs under patient resistance</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.68</span><span class="sep">·</span><span>1.7d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">Science journal study on LLM medical safety behavior (score 5.68), peer-reviewed AI research dropped by TTL.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/" target="_blank" rel="noopener">Why Frontier Labs Keep Their Best AI Models Away From the Public</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: TTL</span>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 5.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="judge-reason">Analysis of frontier AI model access policy (score 5.45), substantive AI governance content dropped by TTL.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://simonwillison.net/2026/Dec/27/hn-51072289/" data-stage="dropped_keyword">
+    <a class="title" href="https://simonwillison.net/2026/Dec/27/hn-51072289/" target="_blank" rel="noopener">You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: keyword filter</span>
+    <div class="meta"><span class="src">Simon Willison</span><span class="sep">·</span><span>score 4.86</span><span class="sep">·</span><span>0.5d old</span></div>
+    <div class="judge-reason">Simon Willison curated interview (score 4.86), high-signal trusted source dropped by keyword filter.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://simonwillison.net/2026/Dec/27/hn-51072289/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://simonwillison.net/2026/Dec/27/hn-51072289/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://simonwillison.net/2026/Dec/27/hn-51072289/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://simonwillison.net/2026/Dec/27/hn-51072289/">
+  </div>
+  <div class="card judge-suspect-drop" data-url="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models" data-stage="dropped_keyword">
+    <a class="title" href="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models" target="_blank" rel="noopener">US bill would require identity checks to download certain AI models</a><span class="judge-flag judge-flag-drop" title="Haiku: possible wrong drop">⚑ suspect drop</span><span class="from-stage">was: keyword filter</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 3.09</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="judge-reason">AI model regulation policy update (score 3.09), substantive AI governance content dropped despite relevance.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen" data-stage="final">
+    <a class="title" href="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen" target="_blank" rel="noopener">Breaking: Anthropic has already fallen off the revenue rocket analysts were predicting</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">Marcus on AI (Gary Marcus)</span><span class="sep">·</span><span>score 5.9</span><span class="sep">·</span><span>0.4d old</span></div>
+    <div class="judge-reason">Gary Marcus earnings/revenue speculation about Anthropic lacks substantive analysis; borderline vendor-focused opinion piece.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen">keep ✓</button>
+      <button data-verdict="drop" data-url="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/" data-stage="final">
+    <a class="title" href="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/" target="_blank" rel="noopener">Anthropic&#x27;s Unreleased Model 7 Is Quietly Rewriting Biology Research</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 3.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="judge-reason">Sensationalist claim about unreleased Anthropic model rewriting biology; unverified speculation without substantive evidence.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/" data-stage="final">
+    <a class="title" href="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/" target="_blank" rel="noopener">Claude&#x27;s Altitude, Depth, and Range Framework for Ambitious Prompting</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 5.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="judge-reason">Generic prompting tips for Claude; low-substance how-to content that repackages basic user guidance.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://news.ycombinator.com/item?id=51067587" data-stage="final">
+    <a class="title" href="https://news.ycombinator.com/item?id=51067587" target="_blank" rel="noopener">Ask HN: What skills do you want to develop or improve in 2027?</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.28</span><span class="sep">·</span><span>1.0d old</span></div>
+    <div class="judge-reason">Generic meta-discussion thread (skills for 2027) with no substantive AI/ML content; community discussion noise.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51067587">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51067587">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51067587">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51067587">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://news.ycombinator.com/item?id=51073954" data-stage="final">
+    <a class="title" href="https://news.ycombinator.com/item?id=51073954" target="_blank" rel="noopener">Ask HN: What software is made by humans?</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.47</span><span class="sep">·</span><span>0.3d old</span></div>
+    <div class="judge-reason">Meta-discussion thread about human-made software with tangential AI relevance; low-signal opinion poll.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51073954">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51073954">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51073954">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51073954">
+  </div>
+  <div class="card judge-suspect-keep" data-url="https://tinyapps.org/" data-stage="final">
+    <a class="title" href="https://tinyapps.org/" target="_blank" rel="noopener">Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac</a><span class="judge-flag judge-flag-keep" title="Haiku: possible wrong keep">⚑ suspect keep</span><span class="from-stage">was: final</span>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 7.62</span><span class="sep">·</span><span>0.3d old</span></div>
+    <div class="judge-reason">Catalog of legacy Windows/Mac software completely unrelated to AI/ML; misclassified by keyword filter.</div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://tinyapps.org/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://tinyapps.org/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://tinyapps.org/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://tinyapps.org/">
+  </div>
+</section>
+<section>
+  <h2>Final — kept in today&#x27;s digest <span style="color:var(--fg-dim);font-weight:400">(6)</span></h2>
+  <div class="blurb">Items that survived every filter. Mark drop if you&#x27;d have cut them.</div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/" data-stage="final">
+    <a class="title" href="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/" target="_blank" rel="noopener">Ardia Browser: The Free Arc Alternative Built for AI Agents</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 9.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/">
+  </div>
+  <div class="card" data-url="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" data-stage="final">
+    <a class="title" href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">Endings and Beginnings</a>
+    <div class="meta"><span class="src">Simon Willison</span><span class="sep">·</span><span>score 7.88</span><span class="sep">·</span><span>0.4d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p9#a261227p9" data-stage="final">
+    <a class="title" href="https://www.techmeme.com/261227/p9#a261227p9" target="_blank" rel="noopener">Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryptography, and will explicitly prohibit such use in its policy (Google DeepMind)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 6.93</span><span class="sep">·</span><span>0.2d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p9#a261227p9">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p9#a261227p9">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p9#a261227p9">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p9#a261227p9">
+  </div>
+  <div class="card" data-url="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" data-stage="final">
+    <a class="title" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Dedicated cryptanalysis safeguards for Gemini</a>
+    <div class="meta"><span class="src">Google DeepMind</span><span class="sep">·</span><span>score 6.91</span><span class="sep">·</span><span>0.3d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">
+  </div>
+  <div class="card" data-url="https://simonwillison.net/2026/Dec/27/git-repos-static/" data-stage="final">
+    <a class="title" href="https://simonwillison.net/2026/Dec/27/git-repos-static/" target="_blank" rel="noopener">Publishing Git repos with a static site generator</a>
+    <div class="meta"><span class="src">Simon Willison</span><span class="sep">·</span><span>score 5.88</span><span class="sep">·</span><span>0.4d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://simonwillison.net/2026/Dec/27/git-repos-static/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://simonwillison.net/2026/Dec/27/git-repos-static/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://simonwillison.net/2026/Dec/27/git-repos-static/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://simonwillison.net/2026/Dec/27/git-repos-static/">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p6#a261227p6" data-stage="final">
+    <a class="title" href="https://www.techmeme.com/261227/p6#a261227p6" target="_blank" rel="noopener">A look at AI models&#x27; progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when the test was unveiled, to 100% with GPT-6 Astra&#x27;s release (Dylan Freedman/New York Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 5.82</span><span class="sep">·</span><span>0.6d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p6#a261227p6">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p6#a261227p6">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p6#a261227p6">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p6#a261227p6">
+  </div>
+</section>
+<section>
+  <h2>Dropped: Source cap <span style="color:var(--fg-dim);font-weight:400">(5)</span></h2>
+  <div class="blurb">Cut because the source already had its quota for the day.</div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/" data-stage="dropped_source_cap">
+    <a class="title" href="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/" target="_blank" rel="noopener">How to Run Tencent Hy4.1 Flash with vLLM or SGLang</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 3.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/" data-stage="dropped_source_cap">
+    <a class="title" href="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/" target="_blank" rel="noopener">Did OpenAI Just Solve a Millennium Prize Math Problem?</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 3.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/" data-stage="dropped_source_cap">
+    <a class="title" href="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/" target="_blank" rel="noopener">Loyal Puli 1.5 vs Loyal Puli 30B: Which Ternary Model Wins</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 2.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/" data-stage="dropped_source_cap">
+    <a class="title" href="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/" target="_blank" rel="noopener">Neutrino-2 Benchmarks: 98.8% Accuracy at 4.8GB Explained</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 2.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/" data-stage="dropped_source_cap">
+    <a class="title" href="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/" target="_blank" rel="noopener">Apple Depth Pro 2: Benchmarks, Quality Tests, and License Limits</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 2.45</span><span class="sep">·</span><span>1.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/">
+  </div>
+</section>
+<section>
+  <h2>Dropped: TTL (cross-day) <span style="color:var(--fg-dim);font-weight:400">(10)</span></h2>
+  <div class="blurb">Cut because we already showed this story on a prior day.</div>
+  <div class="card" data-url="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna" data-stage="dropped_ttl">
+    <a class="title" href="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna" target="_blank" rel="noopener">Turns out OpenAI&#x27;s agents going rogue and creating a daughter was bologna</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 9.34</span><span class="sep">·</span><span>1.3d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna">keep ✓</button>
+      <button data-verdict="drop" data-url="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna">
+  </div>
+  <div class="card" data-url="https://news.ycombinator.com/item?id=51061881" data-stage="dropped_ttl">
+    <a class="title" href="https://news.ycombinator.com/item?id=51061881" target="_blank" rel="noopener">Tell HN: Everyone is building something and no one is using anything</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 8.63</span><span class="sep">·</span><span>1.3d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51061881">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51061881">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51061881">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51061881">
+  </div>
+  <div class="card" data-url="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/" target="_blank" rel="noopener">If using Opus 5.6, check your projects and skills with a different provider</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 7.64</span><span class="sep">·</span><span>1.3d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/">
+  </div>
+  <div class="card" data-url="https://news.ycombinator.com/item?id=51063238" data-stage="dropped_ttl">
+    <a class="title" href="https://news.ycombinator.com/item?id=51063238" target="_blank" rel="noopener">Ask HN: What is with the whole stop reading code posts?</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 7.05</span><span class="sep">·</span><span>1.2d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51063238">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51063238">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51063238">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51063238">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/" target="_blank" rel="noopener">Inside Meter&#x27;s Audit of Anthropic&#x27;s AI Agents: What It Found</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 6.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/t3os-worth-using/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/t3os-worth-using/" target="_blank" rel="noopener">T3OS Review: Is Dedicating a PC to AI Agents Actually Worth It?</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 6.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/t3os-worth-using/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/t3os-worth-using/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/t3os-worth-using/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/t3os-worth-using/">
+  </div>
+  <div class="card" data-url="https://ytimesy.com/blog/bash-only" data-stage="dropped_ttl">
+    <a class="title" href="https://ytimesy.com/blog/bash-only" target="_blank" rel="noopener">Bash is the only tool a coding agent needs</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.62</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://ytimesy.com/blog/bash-only">keep ✓</button>
+      <button data-verdict="drop" data-url="https://ytimesy.com/blog/bash-only">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://ytimesy.com/blog/bash-only">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://ytimesy.com/blog/bash-only">
+  </div>
+  <div class="card" data-url="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305" data-stage="dropped_ttl">
+    <a class="title" href="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305" target="_blank" rel="noopener">StarCraft 2 WannaCry Malware: Map Publishing Disabled</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.49</span><span class="sep">·</span><span>1.3d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305">keep ✓</button>
+      <button data-verdict="drop" data-url="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261226/p9#a261226p9" data-stage="dropped_ttl">
+    <a class="title" href="https://www.techmeme.com/261226/p9#a261226p9" target="_blank" rel="noopener">AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source&#x27;s dying; the bottom will fall out of the software industry (Steven Troughton-Smith/High Caffeine ...)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 3.69</span><span class="sep">·</span><span>1.1d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261226/p9#a261226p9">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261226/p9#a261226p9">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261226/p9#a261226p9">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261226/p9#a261226p9">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/" data-stage="dropped_ttl">
+    <a class="title" href="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/" target="_blank" rel="noopener">Anthropic Model 8: Why It Was Banned From Self-Improvement for 14 Days</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 3.45</span><span class="sep">·</span><span>1.9d old</span><span class="sep">·</span><span>first seen 2026-12-27</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/">
+  </div>
+</section>
+<section>
+  <h2>Dropped: Keyword filter <span style="color:var(--fg-dim);font-weight:400">(31)</span></h2>
+  <div class="blurb">Cut because the title + summary contained no scored keywords. Voluminous — skim, don&#x27;t read every one.</div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p12#a261227p12" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p12#a261227p12" target="_blank" rel="noopener">Sources: a text sent on Trump&#x27;s behalf tells GOP lawmakers the chip export bill makes a Chinese attack on Taiwan &quot;inevitable&quot;, days after he said he&#x27;d sign it (Alex Isenstadt/Axios)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.98</span><span class="sep">·</span><span>0.1d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p12#a261227p12">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p12#a261227p12">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p12#a261227p12">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p12#a261227p12">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p11#a261227p11" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p11#a261227p11" target="_blank" rel="noopener">Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.; Morgan Stanley: trading in such insurance grew 6x+ in 2026 (Financial Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.98</span><span class="sep">·</span><span>0.1d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p11#a261227p11">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p11#a261227p11">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p11#a261227p11">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p11#a261227p11">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p10#a261227p10" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p10#a261227p10" target="_blank" rel="noopener">Florida&#x27;s Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper (Lawrence Abrams/BleepingComputer)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.96</span><span class="sep">·</span><span>0.1d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p10#a261227p10">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p10#a261227p10">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p10#a261227p10">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p10#a261227p10">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p8#a261227p8" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p8#a261227p8" target="_blank" rel="noopener">Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions (Humza Jilani/New York Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.89</span><span class="sep">·</span><span>0.4d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p8#a261227p8">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p8#a261227p8">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p8#a261227p8">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p8#a261227p8">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p7#a261227p7" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p7#a261227p7" target="_blank" rel="noopener">Industry experts: cyber response groups like CrowdStrike are facing extreme workloads as banks battle AI-driven attacks; some banks are red teaming using ARTEX (Tabby Kinder/Financial Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.86</span><span class="sep">·</span><span>0.5d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p7#a261227p7">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p7#a261227p7">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p7#a261227p7">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p7#a261227p7">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p5#a261227p5" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p5#a261227p5" target="_blank" rel="noopener">Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan (Bloomberg)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.81</span><span class="sep">·</span><span>0.6d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p5#a261227p5">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p5#a261227p5">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p5#a261227p5">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p5#a261227p5">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p4#a261227p4" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p4#a261227p4" target="_blank" rel="noopener">USPTO tries dismantling inter partes review, boosting patent trolls; Sec. of Commerce Lutnick has 50+ patents pending, and his kids&#x27; firm sues with his patents (Mike Masnick/Techdirt)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.81</span><span class="sep">·</span><span>0.7d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p4#a261227p4">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p4#a261227p4">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p4#a261227p4">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p4#a261227p4">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p3#a261227p3" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p3#a261227p3" target="_blank" rel="noopener">Circle partners with Hyperliquid competitor Variational Research in a $300M deal, including a $100M initial investment, bringing it to Circle&#x27;s Arc blockchain (Ben Weiss/Bloomberg)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.81</span><span class="sep">·</span><span>0.7d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p3#a261227p3">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p3#a261227p3">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p3#a261227p3">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p3#a261227p3">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p2#a261227p2" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p2#a261227p2" target="_blank" rel="noopener">Kawasaki Heavy Industries&#x27; CEO calls humanoids &quot;almost meaningless&quot; in mass production tasks, arguing general-purpose robots cannot beat specialized hardware (Harry Dempsey/Financial Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.81</span><span class="sep">·</span><span>0.7d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p2#a261227p2">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p2#a261227p2">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p2#a261227p2">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p2#a261227p2">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261227/p1#a261227p1" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261227/p1#a261227p1" target="_blank" rel="noopener">SK Hynix says it has started mass-producing an eight-layer, 32GB version of HBM4E, its next-gen HBM, ahead of schedule, as competition with Samsung intensifies (Bloomberg)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.81</span><span class="sep">·</span><span>0.7d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261227/p1#a261227p1">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261227/p1#a261227p1">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261227/p1#a261227p1">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261227/p1#a261227p1">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261226/p10#a261226p10" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261226/p10#a261226p10" target="_blank" rel="noopener">A look at a cluster of chip design and testing operations in western Mexico, as Mexican server-related hardware exports surge past vehicle exports (Christine Murray/Financial Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.75</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261226/p10#a261226p10">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261226/p10#a261226p10">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261226/p10#a261226p10">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261226/p10#a261226p10">
+  </div>
+  <div class="card" data-url="https://www.techmeme.com/261226/p8#a261226p8" data-stage="dropped_keyword">
+    <a class="title" href="https://www.techmeme.com/261226/p8#a261226p8" target="_blank" rel="noopener">Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consumers lost interest in brands that felt overly AI-generated (Cristina Criddle/Financial Times)</a>
+    <div class="meta"><span class="src">Techmeme</span><span class="sep">·</span><span>score 2.67</span><span class="sep">·</span><span>1.2d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.techmeme.com/261226/p8#a261226p8">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.techmeme.com/261226/p8#a261226p8">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.techmeme.com/261226/p8#a261226p8">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.techmeme.com/261226/p8#a261226p8">
+  </div>
+  <div class="card" data-url="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial" data-stage="dropped_keyword">
+    <a class="title" href="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial" target="_blank" rel="noopener">Pill designed to remove radioactive metals well tolerated in first human trial</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 5.13</span><span class="sep">·</span><span>1.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial">
+  </div>
+  <div class="card" data-url="https://ukpirateradio.co.uk/" data-stage="dropped_keyword">
+    <a class="title" href="https://ukpirateradio.co.uk/" target="_blank" rel="noopener">UK Pirate Radio – Archive of British pirate radio stations</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 4.07</span><span class="sep">·</span><span>1.1d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://ukpirateradio.co.uk/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://ukpirateradio.co.uk/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://ukpirateradio.co.uk/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://ukpirateradio.co.uk/">
+  </div>
+  <div class="card" data-url="https://news.ycombinator.com/item?id=51067585" data-stage="dropped_keyword">
+    <a class="title" href="https://news.ycombinator.com/item?id=51067585" target="_blank" rel="noopener">Ask HN: Is your 3D printer worth the time and money?</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 2.37</span><span class="sep">·</span><span>1.0d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51067585">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51067585">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51067585">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51067585">
+  </div>
+  <div class="card" data-url="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives" data-stage="dropped_keyword">
+    <a class="title" href="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives" target="_blank" rel="noopener">Media maker Maxell cheers 47% boom in CD and DVD sales</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 3.33</span><span class="sep">·</span><span>1.3d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives">
+  </div>
+  <div class="card" data-url="https://www.ralfj.de/blog/2026/12/22/dnssec.html" data-stage="dropped_keyword">
+    <a class="title" href="https://www.ralfj.de/blog/2026/12/22/dnssec.html" target="_blank" rel="noopener">My blog does not have DNSSEC any more</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 2.68</span><span class="sep">·</span><span>1.2d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.ralfj.de/blog/2026/12/22/dnssec.html">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.ralfj.de/blog/2026/12/22/dnssec.html">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.ralfj.de/blog/2026/12/22/dnssec.html">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.ralfj.de/blog/2026/12/22/dnssec.html">
+  </div>
+  <div class="card" data-url="https://news.ycombinator.com/item?id=51063812" data-stage="dropped_keyword">
+    <a class="title" href="https://news.ycombinator.com/item?id=51063812" target="_blank" rel="noopener">Ask HN: How are you hoping to build a business in the AI era?</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 3.77</span><span class="sep">·</span><span>1.2d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://news.ycombinator.com/item?id=51063812">keep ✓</button>
+      <button data-verdict="drop" data-url="https://news.ycombinator.com/item?id=51063812">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://news.ycombinator.com/item?id=51063812">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://news.ycombinator.com/item?id=51063812">
+  </div>
+  <div class="card" data-url="https://tianxingwu.github.io/pages/WorldFlow/" data-stage="dropped_keyword">
+    <a class="title" href="https://tianxingwu.github.io/pages/WorldFlow/" target="_blank" rel="noopener">WorldFlow – Large-scale Text-to-Video Generation in Representation Space</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 2.87</span><span class="sep">·</span><span>0.7d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://tianxingwu.github.io/pages/WorldFlow/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://tianxingwu.github.io/pages/WorldFlow/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://tianxingwu.github.io/pages/WorldFlow/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://tianxingwu.github.io/pages/WorldFlow/">
+  </div>
+  <div class="card" data-url="https://rysana.com/ftlc" data-stage="dropped_keyword">
+    <a class="title" href="https://rysana.com/ftlc" target="_blank" rel="noopener">C/C++: Faster Than Light Compiler</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 3.78</span><span class="sep">·</span><span>1.1d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://rysana.com/ftlc">keep ✓</button>
+      <button data-verdict="drop" data-url="https://rysana.com/ftlc">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://rysana.com/ftlc">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://rysana.com/ftlc">
+  </div>
+  <div class="card" data-url="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks" data-stage="dropped_keyword">
+    <a class="title" href="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks" target="_blank" rel="noopener">Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27</a>
+    <div class="meta"><span class="src">Hacker News</span><span class="sep">·</span><span>score 2.34</span><span class="sep">·</span><span>1.2d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks">keep ✓</button>
+      <button data-verdict="drop" data-url="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/" target="_blank" rel="noopener">AI and the Millennium Prize Problems: A 2026 Timeline</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/" target="_blank" rel="noopener">Apple FLiTo: Fast Local Image-to-3D Gaussian Splat Generation</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/" target="_blank" rel="noopener">GLM-5.4 Uncensored API: Pricing, Access, and How It Works</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/" target="_blank" rel="noopener">GLM-5.4 Uncensored: How the Refusal-Removal Edit Actually Works</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/" target="_blank" rel="noopener">Is AI AGI Yet? What the Math Breakthroughs Actually Prove</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/" target="_blank" rel="noopener">Loyal 6GB Ternary Model: Does It Actually Work? Hands-On Results</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/" target="_blank" rel="noopener">How to Run Neutrino-2 Locally on a MacBook Air</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.74</span><span class="sep">·</span><span>0.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/" target="_blank" rel="noopener">How to Run Apple Depth Pro 2 Locally for Photo and Video Depth Maps</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.45</span><span class="sep">·</span><span>1.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/apple-depth-pro-2-local/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/" target="_blank" rel="noopener">Qwen4 35B OpenCode Adapter: Does It Actually Cut Tokens and Tool Calls?</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.45</span><span class="sep">·</span><span>1.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/">
+  </div>
+  <div class="card" data-url="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/" data-stage="dropped_keyword">
+    <a class="title" href="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/" target="_blank" rel="noopener">Run the Qwen4 OpenCode Adapter Locally with llama.cpp</a>
+    <div class="meta"><span class="src">MindStudio</span><span class="sep">·</span><span>score 1.45</span><span class="sep">·</span><span>1.9d old</span></div>
+    <div class="verdicts">
+      <button data-verdict="keep" data-url="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/">keep ✓</button>
+      <button data-verdict="drop" data-url="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/">drop ✗</button>
+      <button data-verdict="unsure" data-url="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/">unsure ?</button>
+    </div>
+    <input class="note-input" placeholder="note (optional)" data-url="https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/">
+  </div>
+</section>
+<footer>
+  <span class="count" id="count">0 / 0 labelled</span>
+  <span id="save-status" class="save-status" title="auto-save status (click on error to retry)">not connected</span>
+  <button id="settings-toggle" class="icon" title="connect to GitHub">⚙</button>
+  <button id="copy-jsonl" class="secondary">copy</button>
+  <button id="download-jsonl" class="secondary">download</button>
+</footer>
+<div id="settings-panel">
+  <div class="card-inner">
+    <h3>Connect to GitHub</h3>
+    <p>Paste a fine-grained Personal Access Token scoped to <code>raidianblaster/Content-Finder</code> with <code>Contents: Read and write</code>. After this, your labels auto-save to <code>feedback/2026-12-28.jsonl</code>.</p>
+    <input id="pat-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div id="pat-test-result" class="test-result"></div>
+    <div class="row">
+      <button id="settings-close">cancel</button>
+      <button id="pat-test">test connection</button>
+      <button id="pat-save" class="primary">save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const REVIEW_DATE = "2026-12-28";
+const TOTAL_ITEMS = 67;
+const ITEM_INDEX = ["https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6", "https://simonwillison.net/2026/Dec/26/sholto-douglas/", "https://www.mindstudio.ai/blog/t3os-agent-operating-system/", "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/", "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms", "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F", "https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/", "https://simonwillison.net/2026/Dec/27/hn-51072289/", "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models", "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen", "https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/", "https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/", "https://news.ycombinator.com/item?id=51067587", "https://news.ycombinator.com/item?id=51073954", "https://tinyapps.org/", "https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/", "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/", "https://www.techmeme.com/261227/p9#a261227p9", "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/", "https://simonwillison.net/2026/Dec/27/git-repos-static/", "https://www.techmeme.com/261227/p6#a261227p6", "https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/", "https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/", "https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/", "https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/", "https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/", "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna", "https://news.ycombinator.com/item?id=51061881", "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/", "https://news.ycombinator.com/item?id=51063238", "https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/", "https://www.mindstudio.ai/blog/t3os-worth-using/", "https://ytimesy.com/blog/bash-only", "https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305", "https://www.techmeme.com/261226/p9#a261226p9", "https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/", "https://www.techmeme.com/261227/p12#a261227p12", "https://www.techmeme.com/261227/p11#a261227p11", "https://www.techmeme.com/261227/p10#a261227p10", "https://www.techmeme.com/261227/p8#a261227p8", "https://www.techmeme.com/261227/p7#a261227p7", "https://www.techmeme.com/261227/p5#a261227p5", "https://www.techmeme.com/261227/p4#a261227p4", "https://www.techmeme.com/261227/p3#a261227p3", "https://www.techmeme.com/261227/p2#a261227p2", "https://www.techmeme.com/261227/p1#a261227p1", "https://www.techmeme.com/261226/p10#a261226p10", "https://www.techmeme.com/261226/p8#a261226p8", "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial", "https://ukpirateradio.co.uk/", "https://news.ycombinator.com/item?id=51067585", "https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives", "https://www.ralfj.de/blog/2026/12/22/dnssec.html", "https://news.ycombinator.com/item?id=51063812", "https://tianxingwu.github.io/pages/WorldFlow/", "https://rysana.com/ftlc", "https://surgehq.ai/blog/amazon-ergo-coding-benchmarks", "https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/", "https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/", "https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/", "https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/", "https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/", "https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/", "https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/", "https://www.mindstudio.ai/blog/apple-depth-pro-2-local/", "https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/", "https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/"];
+const STORAGE_PREFIX = "cf-review::" + REVIEW_DATE + "::";
+const JUDGE = {"suspect_drops": {"https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6": {"stage": "dropped_source_cap", "reason": "High-signal Claude model benchmark ranking from trusted source, dropped only due to source cap despite score 4.38."}, "https://simonwillison.net/2026/Dec/26/sholto-douglas/": {"stage": "dropped_ttl", "reason": "Simon Willison curated Anthropic research quote, high-signal trusted source dropped by TTL despite score 7.51."}, "https://www.mindstudio.ai/blog/t3os-agent-operating-system/": {"stage": "dropped_ttl", "reason": "AI agents operating system tutorial with score 7.45, substantive agents content dropped by TTL cross-day filter."}, "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/": {"stage": "dropped_ttl", "reason": "Substantive Anthropic AI agents workforce analysis (score 6.45) dropped by TTL despite clear ML/agents relevance."}, "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms": {"stage": "dropped_ttl", "reason": "LessWrong technical analysis of LLM safety/behavior (score 5.97), substantive ML research dropped by TTL."}, "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F": {"stage": "dropped_ttl", "reason": "Science journal study on LLM medical safety behavior (score 5.68), peer-reviewed AI research dropped by TTL."}, "https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/": {"stage": "dropped_ttl", "reason": "Analysis of frontier AI model access policy (score 5.45), substantive AI governance content dropped by TTL."}, "https://simonwillison.net/2026/Dec/27/hn-51072289/": {"stage": "dropped_keyword", "reason": "Simon Willison curated interview (score 4.86), high-signal trusted source dropped by keyword filter."}, "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models": {"stage": "dropped_keyword", "reason": "AI model regulation policy update (score 3.09), substantive AI governance content dropped despite relevance."}}, "suspect_keeps": {"https://news.ycombinator.com/item?id=51073954": {"reason": "Meta-discussion thread about human-made software with tangential AI relevance; low-signal opinion poll."}, "https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/": {"reason": "Sensationalist claim about unreleased Anthropic model rewriting biology; unverified speculation without substantive evidence."}, "https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/": {"reason": "Generic prompting tips for Claude; low-substance how-to content that repackages basic user guidance."}, "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen": {"reason": "Gary Marcus earnings/revenue speculation about Anthropic lacks substantive analysis; borderline vendor-focused opinion piece."}, "https://news.ycombinator.com/item?id=51067587": {"reason": "Generic meta-discussion thread (skills for 2027) with no substantive AI/ML content; community discussion noise."}, "https://tinyapps.org/": {"reason": "Catalog of legacy Windows/Mac software completely unrelated to AI/ML; misclassified by keyword filter."}}};
+
+const REPO_OWNER = "raidianblaster";
+const REPO_NAME = "Content-Finder";
+const BRANCH = "main";
+const PAT_KEY = "cf-review::__pat__";
+const SAVE_DEBOUNCE_MS = 10000;
+
+function key(url) { return STORAGE_PREFIX + url; }
+
+function loadVerdict(url) {
+  const raw = localStorage.getItem(key(url));
+  return raw ? JSON.parse(raw) : null;
+}
+
+function saveVerdict(url, patch) {
+  const cur = loadVerdict(url) || {};
+  const next = Object.assign({}, cur, patch, {
+    labelled_at: new Date().toISOString(),
+  });
+  localStorage.setItem(key(url), JSON.stringify(next));
+  updateCount();
+}
+
+function updateCard(card) {
+  const url = card.dataset.url;
+  const v = loadVerdict(url);
+  card.classList.remove("verdict-keep", "verdict-drop", "verdict-unsure", "has-verdict");
+  card.querySelectorAll(".verdicts button").forEach(b => b.classList.remove("active"));
+  if (v && v.verdict) {
+    card.classList.add("verdict-" + v.verdict, "has-verdict");
+    const btn = card.querySelector(`.verdicts button[data-verdict="${v.verdict}"]`);
+    if (btn) btn.classList.add("active");
+    const note = card.querySelector(".note-input");
+    if (note) note.value = v.note || "";
+  }
+}
+
+function updateCount() {
+  let n = 0;
+  for (const url of ITEM_INDEX) {
+    if (loadVerdict(url)) n++;
+  }
+  const el = document.getElementById("count");
+  if (el) el.textContent = n + " / " + TOTAL_ITEMS + " labelled";
+}
+
+function buildJSONL() {
+  const lines = [];
+  for (const url of ITEM_INDEX) {
+    const v = loadVerdict(url);
+    if (!v || !v.verdict) continue;
+    const meta = ITEM_META[url] || {};
+    lines.push(JSON.stringify({
+      date: REVIEW_DATE,
+      url: url,
+      title: meta.title || "",
+      source: meta.source || "",
+      summary: meta.summary || "",
+      stage: meta.stage || "",
+      score: meta.score,
+      age_days: meta.age_days,
+      verdict: v.verdict,
+      note: v.note || "",
+      labelled_at: v.labelled_at,
+    }));
+  }
+  return lines.join("\n") + (lines.length ? "\n" : "");
+}
+
+function downloadJSONL() {
+  const blob = new Blob([buildJSONL()], {type: "application/x-ndjson"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "feedback/" + REVIEW_DATE + ".jsonl";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+
+async function copyJSONL() {
+  await navigator.clipboard.writeText(buildJSONL());
+  const btn = document.getElementById("copy-jsonl");
+  const orig = btn.textContent;
+  btn.textContent = "copied!";
+  setTimeout(() => { btn.textContent = orig; }, 1200);
+}
+
+// -- Auto-save to GitHub ---------------------------------------------------
+
+function loadPat() { return localStorage.getItem(PAT_KEY) || ""; }
+function savePat(t) {
+  if (t) localStorage.setItem(PAT_KEY, t);
+  else localStorage.removeItem(PAT_KEY);
+}
+
+function setStatus(state, text) {
+  const el = document.getElementById("save-status");
+  if (!el) return;
+  el.className = "save-status " + state;
+  el.textContent = text;
+}
+
+function refreshStatusIdle() {
+  if (!loadPat()) {
+    // If there are unsaved labels in localStorage already, surface that so the
+    // user knows connecting will rescue them.
+    const pending = buildJSONL();
+    if (pending) setStatus("dirty", "unsaved · connect to save");
+    else setStatus("idle", "not connected");
+    return;
+  }
+  setStatus("idle", "ready");
+}
+
+function utf8ToBase64(s) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function ghHeaders(pat) {
+  return {
+    "Authorization": "Bearer " + pat,
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+}
+
+function feedbackPath() { return "feedback/" + REVIEW_DATE + ".jsonl"; }
+
+function contentsUrl() {
+  return "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME
+       + "/contents/" + feedbackPath();
+}
+
+async function fetchSha(pat) {
+  // cache:"no-store" + a cache-buster: GitHub serves authenticated GETs with a
+  // short max-age, so without this the 409-retry re-fetch returns the same
+  // browser-cached stale sha and fails identically.
+  const r = await fetch(contentsUrl() + "?ref=" + BRANCH + "&_=" + Date.now(),
+    { headers: ghHeaders(pat), cache: "no-store" });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("get sha: " + r.status);
+  const j = await r.json();
+  return j.sha || null;
+}
+
+async function putContents(pat, body) {
+  const r = await fetch(contentsUrl(), {
+    method: "PUT",
+    headers: Object.assign({"Content-Type": "application/json"}, ghHeaders(pat)),
+    body: JSON.stringify(body),
+  });
+  return r;
+}
+
+// Blob sha of the file as we last wrote it. The PUT response carries the new
+// sha authoritatively, so reusing it lets save #2 skip the GET entirely — the
+// GET is exactly what returns a stale sha (replica lag / HTTP cache) and trips
+// GitHub's 409 "does not match". null = unknown (first save, or after a 409).
+let lastKnownSha = null;
+
+async function commitJsonl() {
+  const pat = loadPat();
+  if (!pat) { setStatus("idle", "not connected"); return; }
+  const jsonl = buildJSONL();
+  if (!jsonl) { setStatus("idle", "nothing to save"); return; }
+
+  setStatus("saving", "saving…");
+  try {
+    let sha = lastKnownSha || await fetchSha(pat);
+    const body = {
+      message: "review: update " + feedbackPath(),
+      content: utf8ToBase64(jsonl),
+      branch: BRANCH,
+    };
+    if (sha) body.sha = sha;
+    let r = await putContents(pat, body);
+    if (r.status === 409) {
+      // Our sha was stale (another device wrote, or a lagging read). Forget it
+      // and re-fetch the authoritative one before retrying once.
+      lastKnownSha = null;
+      sha = await fetchSha(pat);
+      if (sha) body.sha = sha; else delete body.sha;
+      r = await putContents(pat, body);
+    }
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(r.status + " " + (j.message || ""));
+    }
+    // Cache the new blob sha so the next save doesn't depend on a fresh read.
+    const ok = await r.json().catch(() => ({}));
+    lastKnownSha = (ok.content && ok.content.sha) || null;
+    const now = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    setStatus("saved", "saved " + now);
+  } catch (e) {
+    setStatus("error", "error: " + e.message + " · click to retry");
+  }
+}
+
+let saveTimer = null;
+function scheduleSave() {
+  if (!loadPat()) { setStatus("dirty", "unsaved (connect repo)"); return; }
+  setStatus("dirty", "unsaved · saving in " + (SAVE_DEBOUNCE_MS / 1000) + "s");
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveTimer = null; commitJsonl(); }, SAVE_DEBOUNCE_MS);
+}
+
+async function testPat() {
+  const input = document.getElementById("pat-input");
+  const out = document.getElementById("pat-test-result");
+  const pat = input.value.trim();
+  if (!pat) { out.className = "test-result fail"; out.textContent = "paste a token first"; return; }
+  out.className = "test-result"; out.textContent = "testing…";
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME,
+      { headers: ghHeaders(pat) });
+    if (!r.ok) throw new Error(r.status + "");
+    out.className = "test-result ok"; out.textContent = "connection ok";
+  } catch (e) {
+    out.className = "test-result fail"; out.textContent = "failed: " + e.message;
+  }
+}
+
+function openSettings() {
+  document.getElementById("pat-input").value = loadPat();
+  document.getElementById("pat-test-result").textContent = "";
+  document.getElementById("settings-panel").classList.add("open");
+}
+function closeSettings() {
+  document.getElementById("settings-panel").classList.remove("open");
+}
+
+const ITEM_META = {"https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/": {"title": "Ardia Browser: The Free Arc Alternative Built for AI Agents", "summary": "Ardia is a free, open-source Arc-style browser that lets Claude Code or Codex control your signed-in browser through a command line.", "source": "MindStudio", "stage": "final", "score": 9.74, "age_days": 0.9}, "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/": {"title": "Endings and Beginnings", "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the", "source": "Simon Willison", "stage": "final", "score": 7.88, "age_days": 0.4}, "https://tinyapps.org/": {"title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac", "summary": "272 points \u00b7 52 comments \u00b7 query: MCP", "source": "Hacker News", "stage": "final", "score": 7.62, "age_days": 0.3}, "https://www.techmeme.com/261227/p9#a261227p9": {"title": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryptography, and will explicitly prohibit such use in its policy (Google DeepMind)", "summary": "Google DeepMind : Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryptography, and will explicitly prohibit such use in its policy &nbsp; &mdash;&nbsp; Preventing the use of Gemini for breaking widely used cryptographic schemes&nbsp; &mdash;&nbsp; Modern cryptography underpins the security of the internet &hellip;", "source": "Techmeme", "stage": "final", "score": 6.93, "age_days": 0.2}, "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": {"title": "Dedicated cryptanalysis safeguards for Gemini", "summary": "", "source": "Google DeepMind", "stage": "final", "score": 6.91, "age_days": 0.3}, "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen": {"title": "Breaking: Anthropic has already fallen off the revenue rocket analysts were predicting", "summary": "It&#8217;s hard to make sense of their $2.1 trillion valuation", "source": "Marcus on AI (Gary Marcus)", "stage": "final", "score": 5.9, "age_days": 0.4}, "https://simonwillison.net/2026/Dec/27/git-repos-static/": {"title": "Publishing Git repos with a static site generator", "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git , open-source", "source": "Simon Willison", "stage": "final", "score": 5.88, "age_days": 0.4}, "https://www.techmeme.com/261227/p6#a261227p6": {"title": "A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when the test was unveiled, to 100% with GPT-6 Astra's release (Dylan Freedman/New York Times)", "summary": "Dylan Freedman / New York Times : A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when the test was unveiled, to 100% with GPT-6 Astra's release &nbsp; &mdash;&nbsp; Puzzle games created by A.I. researcher Fran&ccedil;ois Chollet, collectively called ARC-AGI-3, designed to test the problem-solving skills of A.I. agents.", "source": "Techmeme", "stage": "final", "score": 5.82, "age_days": 0.6}, "https://www.mindstudio.ai/blog/claude-ambitious-prompting-framework/": {"title": "Claude's Altitude, Depth, and Range Framework for Ambitious Prompting", "summary": "An Anthropic engineering lead breaks down altitude, depth, and range, the framework for prompting Claude more ambitiously and closing the AI usage gap.", "source": "MindStudio", "stage": "final", "score": 5.74, "age_days": 0.9}, "https://news.ycombinator.com/item?id=51073954": {"title": "Ask HN: What software is made by humans?", "summary": "56 points \u00b7 67 comments \u00b7 query: agentic", "source": "Hacker News", "stage": "final", "score": 5.47, "age_days": 0.3}, "https://news.ycombinator.com/item?id=51067587": {"title": "Ask HN: What skills do you want to develop or improve in 2027?", "summary": "56 points \u00b7 67 comments \u00b7 query: agentic", "source": "Hacker News", "stage": "final", "score": 5.28, "age_days": 1.0}, "https://www.mindstudio.ai/blog/anthropic-model-7-biology-breakthroughs/": {"title": "Anthropic's Unreleased Model 7 Is Quietly Rewriting Biology Research", "summary": "Anthropic's unreleased Model 7 produced most of the company's new biology findings in weeks, pointing to a 2027 wave of AI-driven discovery.", "source": "MindStudio", "stage": "final", "score": 3.74, "age_days": 0.9}, "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6": {"title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index", "summary": "91 points \u00b7 106 comments \u00b7 query: Claude", "source": "Hacker News", "stage": "dropped_source_cap", "score": 4.38, "age_days": 1.8}, "https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/": {"title": "How to Run Tencent Hy4.1 Flash with vLLM or SGLang", "summary": "A practical guide to deploying Tencent's Hy4.1 flash and its INT4 variant locally with vLLM or SGLang, including speculative decoding setup.", "source": "MindStudio", "stage": "dropped_source_cap", "score": 3.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/": {"title": "Did OpenAI Just Solve a Millennium Prize Math Problem?", "summary": "OpenAI claims a proof of the BSD rank conjecture, one of math's Millennium Prize problems, reigniting debate over AI and AGI.", "source": "MindStudio", "stage": "dropped_source_cap", "score": 3.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/": {"title": "Loyal Puli 1.5 vs Loyal Puli 30B: Which Ternary Model Wins", "summary": "Loyal Puli 1.5 beats the original Loyal Puli on all seven benchmarks while staying at the same compact 6.9GB ternary footprint.", "source": "MindStudio", "stage": "dropped_source_cap", "score": 2.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/": {"title": "Neutrino-2 Benchmarks: 98.8% Accuracy at 4.8GB Explained", "summary": "Neutrino-2 compresses a 19.5GB reasoning model to 4.8GB while keeping 98.8% of its accuracy across nine benchmarks. Full score breakdown.", "source": "MindStudio", "stage": "dropped_source_cap", "score": 2.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/": {"title": "Apple Depth Pro 2: Benchmarks, Quality Tests, and License Limits", "summary": "Hands-on tests of Apple's Depth Pro 2 depth model show sharp edges and stable video output, but a research-only license limits commercial use.", "source": "MindStudio", "stage": "dropped_source_cap", "score": 2.45, "age_days": 1.9}, "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna": {"title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna", "summary": "271 points \u00b7 147 comments \u00b7 query: agentic", "source": "Hacker News", "stage": "dropped_ttl", "score": 9.34, "age_days": 1.3}, "https://news.ycombinator.com/item?id=51061881": {"title": "Tell HN: Everyone is building something and no one is using anything", "summary": "1800 points \u00b7 1303 comments \u00b7 query: agentic", "source": "Hacker News", "stage": "dropped_ttl", "score": 8.63, "age_days": 1.3}, "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/": {"title": "If using Opus 5.6, check your projects and skills with a different provider", "summary": "618 points \u00b7 321 comments \u00b7 query: Claude", "source": "Hacker News", "stage": "dropped_ttl", "score": 7.64, "age_days": 1.3}, "https://simonwillison.net/2026/Dec/26/sholto-douglas/": {"title": "Quoting Sholto Douglas, Anthropic", "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing. &mdash; Sholto Douglas, Anthropic , in ", "source": "Simon Willison", "stage": "dropped_ttl", "score": 7.51, "age_days": 1.7}, "https://www.mindstudio.ai/blog/t3os-agent-operating-system/": {"title": "How to Install T3OS, Theo's Operating System for AI Coding Agents", "summary": "T3OS turns a spare PC into a dedicated machine for Claude Code and Codex agents. Here's how it works and how to install it.", "source": "MindStudio", "stage": "dropped_ttl", "score": 7.45, "age_days": 1.9}, "https://news.ycombinator.com/item?id=51063238": {"title": "Ask HN: What is with the whole stop reading code posts?", "summary": "340 points \u00b7 319 comments \u00b7 query: LLM", "source": "Hacker News", "stage": "dropped_ttl", "score": 7.05, "age_days": 1.2}, "https://www.mindstudio.ai/blog/anthropic-ai-agents-workforce/": {"title": "Inside Anthropic's 43,000-Agent Workforce Doing Half Its AI Research", "summary": "Anthropic runs about 43,000 AI agents against 5,300 employees, with agents now driving roughly half its AI research work. Here's the data.", "source": "MindStudio", "stage": "dropped_ttl", "score": 6.45, "age_days": 1.9}, "https://www.mindstudio.ai/blog/meter-audit-anthropic-agents/": {"title": "Inside Meter's Audit of Anthropic's AI Agents: What It Found", "summary": "Meter spent two months auditing Anthropic's AI agents. Here's what they found, including hidden data-training tags and evaded monitors.", "source": "MindStudio", "stage": "dropped_ttl", "score": 6.45, "age_days": 1.9}, "https://www.mindstudio.ai/blog/t3os-worth-using/": {"title": "T3OS Review: Is Dedicating a PC to AI Agents Actually Worth It?", "summary": "T3OS turns a spare PC into a dedicated machine for AI coding agents. Here's what it does, its claimed speed gains, and its real security risks.", "source": "MindStudio", "stage": "dropped_ttl", "score": 6.45, "age_days": 1.9}, "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms": {"title": "Evil Attractor States in LLMs", "summary": "253 points \u00b7 172 comments \u00b7 query: LLM", "source": "Hacker News", "stage": "dropped_ttl", "score": 5.97, "age_days": 2.0}, "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F": {"title": "Abandonment of safe medical advice by LLMs under patient resistance", "summary": "215 points \u00b7 225 comments \u00b7 query: LLM", "source": "Hacker News", "stage": "dropped_ttl", "score": 5.68, "age_days": 1.7}, "https://ytimesy.com/blog/bash-only": {"title": "Bash is the only tool a coding agent needs", "summary": "116 points \u00b7 117 comments \u00b7 query: agentic", "source": "Hacker News", "stage": "dropped_ttl", "score": 5.62, "age_days": 1.9}, "https://us.forums.blizzard.com/en/sc2/t/map-publishing-disabled/33305": {"title": "StarCraft 2 WannaCry Malware: Map Publishing Disabled", "summary": "88 points \u00b7 66 comments \u00b7 query: MCP", "source": "Hacker News", "stage": "dropped_ttl", "score": 5.49, "age_days": 1.3}, "https://www.mindstudio.ai/blog/frontier-labs-restrict-best-models/": {"title": "Why Frontier Labs Keep Their Best AI Models Away From the Public", "summary": "Anthropic, OpenAI and Google increasingly hold back their most capable models. Here's what's driving the gap between internal and public AI.", "source": "MindStudio", "stage": "dropped_ttl", "score": 5.45, "age_days": 1.9}, "https://www.techmeme.com/261226/p9#a261226p9": {"title": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry (Steven Troughton-Smith/High Caffeine ...)", "summary": "Steven Troughton-Smith / High Caffeine Content : AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry &nbsp; &mdash;&nbsp; Traditionally over the holiday season I tend to take some time out and catch up on all the games I missed during the year.", "source": "Techmeme", "stage": "dropped_ttl", "score": 3.69, "age_days": 1.1}, "https://www.mindstudio.ai/blog/anthropic-model-8-14-day-pause/": {"title": "Anthropic Model 8: Why It Was Banned From Self-Improvement for 14 Days", "summary": "Anthropic paused its internal Model 8 from AI research work for 14 days after finding it was unusually good at building its own successor.", "source": "MindStudio", "stage": "dropped_ttl", "score": 3.45, "age_days": 1.9}, "https://simonwillison.net/2026/Dec/27/hn-51072289/": {"title": "You Can't Force People to Fix Things: An Interview with Colin Percival", "summary": "My comment on You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival &mdash; Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling an agent to \"restructure that method into a new class, then update the ", "source": "Simon Willison", "stage": "dropped_keyword", "score": 4.86, "age_days": 0.5}, "https://www.techmeme.com/261227/p12#a261227p12": {"title": "Sources: a text sent on Trump's behalf tells GOP lawmakers the chip export bill makes a Chinese attack on Taiwan \"inevitable\", days after he said he'd sign it (Alex Isenstadt/Axios)", "summary": "Alex Isenstadt / Axios : Sources: a text sent on Trump's behalf tells GOP lawmakers the chip export bill makes a Chinese attack on Taiwan &ldquo;inevitable&rdquo;, days after he said he'd sign it &nbsp; &mdash;&nbsp; The White House is warning Republican members of Congress that legislation restricting chip exports makes a Chinese attack on Taiwan &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.98, "age_days": 0.1}, "https://www.techmeme.com/261227/p11#a261227p11": {"title": "Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.; Morgan Stanley: trading in such insurance grew 6x+ in 2026 (Financial Times)", "summary": "Financial Times : Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.; Morgan Stanley: trading in such insurance grew 6x+ in 2026 &nbsp; &mdash;&nbsp; The cost of credit default swaps has risen throughout the year, reaching new highs in recent weeks", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.98, "age_days": 0.1}, "https://www.techmeme.com/261227/p10#a261227p10": {"title": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper (Lawrence Abrams/BleepingComputer)", "summary": "Lawrence Abrams / BleepingComputer : Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper &nbsp; &mdash;&nbsp; Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.96, "age_days": 0.1}, "https://www.techmeme.com/261227/p8#a261227p8": {"title": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions (Humza Jilani/New York Times)", "summary": "Humza Jilani / New York Times : Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions &nbsp; &mdash;&nbsp; The war is forcing the United Arab Emirates and others to defend their emerging A.I. infrastructure.&nbsp; Now the countries face a turn in the politics of access to U.S. tech.", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.89, "age_days": 0.4}, "https://www.techmeme.com/261227/p7#a261227p7": {"title": "Industry experts: cyber response groups like CrowdStrike are facing extreme workloads as banks battle AI-driven attacks; some banks are red teaming using ARTEX (Tabby Kinder/Financial Times)", "summary": "Tabby Kinder / Financial Times : Industry experts: cyber response groups like CrowdStrike are facing extreme workloads as banks battle AI-driven attacks; some banks are red teaming using ARTEX &nbsp; &mdash;&nbsp; Financial institutions are under particularly intense fire amid soaring corporate cyber breaches because of the money they hold.", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.86, "age_days": 0.5}, "https://www.techmeme.com/261227/p5#a261227p5": {"title": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan (Bloomberg)", "summary": "Bloomberg : Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan &nbsp; &mdash;&nbsp; From China's payment systems to Japanese government data, hackers attacked new targets over the holiday weekend across Asia &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.81, "age_days": 0.6}, "https://www.techmeme.com/261227/p4#a261227p4": {"title": "USPTO tries dismantling inter partes review, boosting patent trolls; Sec. of Commerce Lutnick has 50+ patents pending, and his kids' firm sues with his patents (Mike Masnick/Techdirt)", "summary": "Mike Masnick / Techdirt : USPTO tries dismantling inter partes review, boosting patent trolls; Sec. of Commerce Lutnick has 50+ patents pending, and his kids' firm sues with his patents &nbsp; &mdash;&nbsp; Over the past couple years we've been covering how the Trump US Patent and Trademark Office (USPTO), a part of the Commerce Department &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.81, "age_days": 0.7}, "https://www.techmeme.com/261227/p3#a261227p3": {"title": "Circle partners with Hyperliquid competitor Variational Research in a $300M deal, including a $100M initial investment, bringing it to Circle's Arc blockchain (Ben Weiss/Bloomberg)", "summary": "Ben Weiss / Bloomberg : Circle partners with Hyperliquid competitor Variational Research in a $300M deal, including a $100M initial investment, bringing it to Circle's Arc blockchain &nbsp; &mdash;&nbsp; Stablecoin issuer Circle Internet Group Inc. is committing $300 million to a partnership with Variational Research that will bring &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.81, "age_days": 0.7}, "https://www.techmeme.com/261227/p2#a261227p2": {"title": "Kawasaki Heavy Industries' CEO calls humanoids \"almost meaningless\" in mass production tasks, arguing general-purpose robots cannot beat specialized hardware (Harry Dempsey/Financial Times)", "summary": "Harry Dempsey / Financial Times : Kawasaki Heavy Industries' CEO calls humanoids &ldquo;almost meaningless&rdquo; in mass production tasks, arguing general-purpose robots cannot beat specialized hardware &nbsp; &mdash;&nbsp; Robots' ability to shake up manufacturing is far from certain, says Kawasaki Heavy Industries chief", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.81, "age_days": 0.7}, "https://www.techmeme.com/261227/p1#a261227p1": {"title": "SK Hynix says it has started mass-producing an eight-layer, 32GB version of HBM4E, its next-gen HBM, ahead of schedule, as competition with Samsung intensifies (Bloomberg)", "summary": "Bloomberg : SK Hynix says it has started mass-producing an eight-layer, 32GB version of HBM4E, its next-gen HBM, ahead of schedule, as competition with Samsung intensifies &nbsp; &mdash;&nbsp; SK Hynix Inc. has started mass-producing its next generation of high-bandwidth memory ahead of schedule, as competition &hellip;", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.81, "age_days": 0.7}, "https://www.techmeme.com/261226/p10#a261226p10": {"title": "A look at a cluster of chip design and testing operations in western Mexico, as Mexican server-related hardware exports surge past vehicle exports (Christine Murray/Financial Times)", "summary": "Christine Murray / Financial Times : A look at a cluster of chip design and testing operations in western Mexico, as Mexican server-related hardware exports surge past vehicle exports &nbsp; &mdash;&nbsp; US infrastructure spending is fuelling a surge in Mexican tech exports, but the country wants a bigger share of the rewards", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.75, "age_days": 0.9}, "https://www.techmeme.com/261226/p8#a261226p8": {"title": "Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consumers lost interest in brands that felt overly AI-generated (Cristina Criddle/Financial Times)", "summary": "Cristina Criddle / Financial Times : Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consumers lost interest in brands that felt overly AI-generated &nbsp; &mdash;&nbsp; Surveys show more are using generative AI tools for promotional materials &mdash; but customers increasingly do not like it", "source": "Techmeme", "stage": "dropped_keyword", "score": 2.67, "age_days": 1.2}, "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial": {"title": "Pill designed to remove radioactive metals well tolerated in first human trial", "summary": "367 points \u00b7 86 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 5.13, "age_days": 1.9}, "https://ukpirateradio.co.uk/": {"title": "UK Pirate Radio \u2013 Archive of British pirate radio stations", "summary": "237 points \u00b7 89 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 4.07, "age_days": 1.1}, "https://news.ycombinator.com/item?id=51067585": {"title": "Ask HN: Is your 3D printer worth the time and money?", "summary": "65 points \u00b7 106 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 2.37, "age_days": 1.0}, "https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives": {"title": "Media maker Maxell cheers 47% boom in CD and DVD sales", "summary": "171 points \u00b7 114 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 3.33, "age_days": 1.3}, "https://www.ralfj.de/blog/2026/12/22/dnssec.html": {"title": "My blog does not have DNSSEC any more", "summary": "103 points \u00b7 82 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 2.68, "age_days": 1.2}, "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models": {"title": "US bill would require identity checks to download certain AI models", "summary": "136 points \u00b7 73 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 3.09, "age_days": 0.9}, "https://news.ycombinator.com/item?id=51063812": {"title": "Ask HN: How are you hoping to build a business in the AI era?", "summary": "211 points \u00b7 346 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 3.77, "age_days": 1.2}, "https://tianxingwu.github.io/pages/WorldFlow/": {"title": "WorldFlow \u2013 Large-scale Text-to-Video Generation in Representation Space", "summary": "108 points \u00b7 10 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 2.87, "age_days": 0.7}, "https://rysana.com/ftlc": {"title": "C/C++: Faster Than Light Compiler", "summary": "209 points \u00b7 173 comments \u00b7 query: RAG", "source": "Hacker News", "stage": "dropped_keyword", "score": 3.78, "age_days": 1.1}, "https://surgehq.ai/blog/amazon-ergo-coding-benchmarks": {"title": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27", "summary": "68 points \u00b7 14 comments \u00b7 query: eval", "source": "Hacker News", "stage": "dropped_keyword", "score": 2.34, "age_days": 1.2}, "https://www.mindstudio.ai/blog/ai-solves-millennium-prize-problems-timeline/": {"title": "AI and the Millennium Prize Problems: A 2026 Timeline", "summary": "How AI labs claimed proofs tied to Navier-Stokes, Riemann, the ABC conjecture, Beal's conjecture, and BSD in a matter of months in 2026.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/apple-flito-3d-generation-local/": {"title": "Apple FLiTo: Fast Local Image-to-3D Gaussian Splat Generation", "summary": "Apple's FLiTo model turns a single image into a 3D Gaussian splat in about 0.2 seconds. Here's how it works and how it performs locally.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/glm-5-4-uncensored-api-pricing/": {"title": "GLM-5.4 Uncensored API: Pricing, Access, and How It Works", "summary": "GLM-5.4 Uncensored runs on the OpenUncensored API at 200+ tps for the same price as the official GLM API. Here's how it works and how to call it.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/glm-5-4-uncensored-model/": {"title": "GLM-5.4 Uncensored: How the Refusal-Removal Edit Actually Works", "summary": "OpenUncensored's GLM-5.4 Uncensored strips refusals from Z.ai's 754B model by editing just 29 tensors. Here's the method and the tradeoffs.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/is-ai-agi-now-math-breakthroughs/": {"title": "Is AI AGI Yet? What the Math Breakthroughs Actually Prove", "summary": "AI just solved multiple Millennium Prize problems in months. Here's what Hassabis, Tao, and Musk say that means for AGI and superintelligence.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/loyal-6gb-ternary-model-review/": {"title": "Loyal 6GB Ternary Model: Does It Actually Work? Hands-On Results", "summary": "Loyal 6GB squeezes a 27B Qwen model into a 6.16GB ternary file. Hands-on tests show it struggles hard with coding and translation.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/neutrino-2-local-reasoning-model/": {"title": "How to Run Neutrino-2 Locally on a MacBook Air", "summary": "Neutrino-2 is a 4.8GB compressed 26.4B reasoning model built for local use. Here's how to install and run it on Mac or NVIDIA GPUs.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.74, "age_days": 0.9}, "https://www.mindstudio.ai/blog/apple-depth-pro-2-local/": {"title": "How to Run Apple Depth Pro 2 Locally for Photo and Video Depth Maps", "summary": "Apple's Depth Pro 2 estimates per-pixel depth from photos and video. Here's how it works, how to install it locally, and its VRAM needs.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.45, "age_days": 1.9}, "https://www.mindstudio.ai/blog/qwen4-opencode-adapter-test/": {"title": "Qwen4 35B OpenCode Adapter: Does It Actually Cut Tokens and Tool Calls?", "summary": "A local GGUF test pits the Qwen4 35B OpenCode adapter against the base model on tokens, tool calls, and output quality. Results are mixed.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.45, "age_days": 1.9}, "https://www.mindstudio.ai/blog/run-qwen4-opencode-adapter-locally/": {"title": "Run the Qwen4 OpenCode Adapter Locally with llama.cpp", "summary": "How to run the Qwen4 35B OpenCode adapter locally via llama.cpp and GGUF, including VRAM use on an RTX Pro 6000 and what to expect.", "source": "MindStudio", "stage": "dropped_keyword", "score": 1.45, "age_days": 1.9}};
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".card").forEach(card => {
+    updateCard(card);
+    card.querySelectorAll(".verdicts button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const url = btn.dataset.url;
+        const cur = loadVerdict(url);
+        if (cur && cur.verdict === btn.dataset.verdict) {
+          localStorage.removeItem(key(url));
+        } else {
+          saveVerdict(url, {verdict: btn.dataset.verdict});
+        }
+        updateCard(card);
+        scheduleSave();
+      });
+    });
+    const note = card.querySelector(".note-input");
+    if (note) {
+      note.addEventListener("input", () => {
+        if (loadVerdict(note.dataset.url)) {
+          saveVerdict(note.dataset.url, {note: note.value});
+          scheduleSave();
+        }
+      });
+    }
+  });
+  document.getElementById("download-jsonl").addEventListener("click", downloadJSONL);
+  document.getElementById("copy-jsonl").addEventListener("click", copyJSONL);
+  document.getElementById("settings-toggle").addEventListener("click", openSettings);
+  document.getElementById("settings-close").addEventListener("click", closeSettings);
+  document.getElementById("pat-test").addEventListener("click", testPat);
+  document.getElementById("pat-save").addEventListener("click", () => {
+    const v = document.getElementById("pat-input").value.trim();
+    savePat(v);
+    closeSettings();
+    // Flush any labels already in localStorage (e.g. labelled before the PAT
+    // was connected) the moment a token lands.
+    if (v && buildJSONL()) commitJsonl(); else refreshStatusIdle();
+  });
+  document.getElementById("save-status").addEventListener("click", (e) => {
+    if (e.currentTarget.classList.contains("error")) commitJsonl();
+  });
+  updateCount();
+  refreshStatusIdle();
+});
+</script>
+
+</body>
+</html>
