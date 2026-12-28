@@ -1,78 +1,61 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "stage": "dropped_source_cap",
+      "reason": "FastAPI MCP integration is substantive ML/agents infrastructure content that merited retention despite source cap."
+    },
+    {
+      "url": "https://echo.ls/smb1-ace/",
+      "stage": "dropped_source_cap",
+      "reason": "Novel ML application (neural nets via code execution) deserves coverage despite source cap constraints."
+    },
+    {
+      "url": "https://www.techmeme.com/261228/p9#a261228p9",
+      "stage": "dropped_source_cap",
+      "reason": "China's tiered AI governance framework is substantive regulatory AI policy content warranting retention."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
       "stage": "dropped_ttl",
-      "reason": "High-signal Simon Willison content on Anthropic leadership dropped by TTL despite 7.5 score and trusted source."
+      "reason": "Simon Willison's trusted voice on AI/tech should override cross-day TTL filter at score 7.58."
     },
     {
       "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "stage": "dropped_ttl",
-      "reason": "Official Google DeepMind post on critical AI safety guardrails dropped by TTL despite 6.91 score and high relevance."
-    },
-    {
-      "url": "https://www.techmeme.com/261227/p6#a261227p6",
-      "stage": "dropped_ttl",
-      "reason": "Substantive AI benchmark progress analysis (ARC-AGI-3) dropped by TTL despite 5.81 score and clear relevance."
-    },
-    {
-      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-      "stage": "dropped_ttl",
-      "reason": "LessWrong research on LLM safety mechanisms dropped by TTL despite 5.96 score and substantive ML content."
-    },
-    {
-      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
-      "stage": "dropped_ttl",
-      "reason": "Peer-reviewed Science journal study on LLM medical safety dropped by TTL despite 5.67 score and high signal."
-    },
-    {
-      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
-      "stage": "dropped_ttl",
-      "reason": "Important community warning about Claude Opus 5.6 issues dropped by TTL despite 7.63 score and urgent relevance."
+      "reason": "Official DeepMind security research on LLM cryptanalysis is high-signal AI safety content."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/how-to-run-hy4-1-flash-vllm-sglang/",
-      "reason": "Low-substance (3.73 score) technical tutorial about obscure model deployment lacks editorial merit for final."
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "reason": "Unverified sensational claim about trojan in Claude Desktop appears fabricated/misleading hype."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/openai-millennium-prize-proof-bsd/",
-      "reason": "Sensationalized headline (3.73 score) about unverified math claim reads as clickbait hype without substantiation."
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "reason": "Decontextualized quote about Claude lethal authority is likely misrepresented social media rumor."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/loyal-puli-1-5-30b-vs-puli/",
-      "reason": "Low-signal (2.73 score) model comparison of niche ternary models lacks broader relevance."
+      "url": "https://news.ycombinator.com/item?id=51080871",
+      "reason": "Meta-discussion about HN moderation is low-substance noise rather than substantive AI content."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/neutrino-2-benchmark-accuracy/",
-      "reason": "Low-signal (2.73 score) obscure model benchmark lacks editorial substance or verified credibility."
+      "url": "https://www.mindstudio.ai/blog/ai-agents-steering-each-other/",
+      "reason": "MindStudio vendor blog with sensationalized headline lacks credible sourcing or evidence."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ardia-browser-ai-agent-control/",
-      "reason": "Despite 9.73 score, appears to be vendor product marketing for Ardia browser positioning as Arc alternative."
+      "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
+      "reason": "Speculative MindStudio blog post about an obscure language lacks substantive technical merit."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/apple-depth-pro-2-benchmark-license/",
-      "reason": "Low-signal (2.44 score) technical spec review lacks substantive analysis or news value."
+      "url": "https://de-claude.net/",
+      "reason": "Unclear activist/protest site with no concrete technical or policy substance."
     },
     {
-      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
-      "reason": "Debunking of false AI hype (9.34 score) is meta-commentary rather than substantive AI/ML content."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=51061881",
-      "reason": "Meta discussion thread (8.62 score) about software ecosystem lacks technical substance or actionable information."
-    },
-    {
-      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-      "reason": "Model performance comparison (4.38 score) is routine vendor benchmarking without independent analysis."
-    },
-    {
-      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-      "reason": "Personal/editorial reflection (7.87 score) lacks substantive AI/ML technical or business content."
+      "url": "https://www.techmeme.com/261228/p14#a261228p14",
+      "reason": "OpenAI IPO/revenue speculation is financial earnings content, not substantive AI/ML development."
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "stage": "dropped_source_cap",
+      "reason": "FastAPI MCP integration is substantive ML/agents infrastructure content that merited retention despite source cap."
+    },
+    {
+      "url": "https://echo.ls/smb1-ace/",
+      "stage": "dropped_source_cap",
+      "reason": "Novel ML application (neural nets via code execution) deserves coverage despite source cap constraints."
+    },
+    {
+      "url": "https://www.techmeme.com/261228/p9#a261228p9",
+      "stage": "dropped_source_cap",
+      "reason": "China's tiered AI governance framework is substantive regulatory AI policy content warranting retention."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison's trusted voice on AI/tech should override cross-day TTL filter at score 7.58."
+    },
+    {
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "stage": "dropped_ttl",
+      "reason": "Official DeepMind security research on LLM cryptanalysis is high-signal AI safety content."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "reason": "Unverified sensational claim about trojan in Claude Desktop appears fabricated/misleading hype."
+    },
+    {
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "reason": "Decontextualized quote about Claude lethal authority is likely misrepresented social media rumor."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51080871",
+      "reason": "Meta-discussion about HN moderation is low-substance noise rather than substantive AI content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-agents-steering-each-other/",
+      "reason": "MindStudio vendor blog with sensationalized headline lacks credible sourcing or evidence."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
+      "reason": "Speculative MindStudio blog post about an obscure language lacks substantive technical merit."
+    },
+    {
+      "url": "https://de-claude.net/",
+      "reason": "Unclear activist/protest site with no concrete technical or policy substance."
+    },
+    {
+      "url": "https://www.techmeme.com/261228/p14#a261228p14",
+      "reason": "OpenAI IPO/revenue speculation is financial earnings content, not substantive AI/ML development."
+    }
+  ]
+}
