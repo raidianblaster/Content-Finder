@@ -5,57 +5,94 @@
     {
       "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
       "stage": "dropped_source_cap",
-      "reason": "FastAPI MCP integration is substantive ML/agents infrastructure content that merited retention despite source cap."
+      "reason": "High-signal AI/agents content (FastAPI + MCP integration) from official trusted source, substantive technical announcement."
     },
     {
       "url": "https://echo.ls/smb1-ace/",
       "stage": "dropped_source_cap",
-      "reason": "Novel ML application (neural nets via code execution) deserves coverage despite source cap constraints."
+      "reason": "Novel AI/ML application (neural nets via code execution) demonstrating creative agent capability, substantive technical content."
     },
     {
-      "url": "https://www.techmeme.com/261228/p9#a261228p9",
+      "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
       "stage": "dropped_source_cap",
-      "reason": "China's tiered AI governance framework is substantive regulatory AI policy content warranting retention."
+      "reason": "High-relevance story about Claude Desktop system behavior with significant trust/governance implications, should not have been source-capped."
+    },
+    {
+      "url": "https://kevin.burke.dev/kevin/anthropic-should-build-the-tower/",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive opinion piece on Anthropic strategy from recognized technical voice, relevant AI governance/product direction discussion."
     },
     {
       "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
       "stage": "dropped_ttl",
-      "reason": "Simon Willison's trusted voice on AI/tech should override cross-day TTL filter at score 7.58."
+      "reason": "Simon Willison trusted source reflecting on AI/tech year—substantive commentary from recognized authority, should not have cross-day dropped."
     },
     {
       "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "stage": "dropped_ttl",
-      "reason": "Official DeepMind security research on LLM cryptanalysis is high-signal AI safety content."
+      "reason": "Official Google DeepMind post on AI safety/governance (cryptanalysis safeguards), high-signal trusted source content unexpectedly cross-day dropped."
+    },
+    {
+      "url": "https://www.techmeme.com/261228/p15#a261228p15",
+      "stage": "dropped_ttl",
+      "reason": "High-relevance story on Claude Opus 5.6 alignment issues and data integrity concerns, substantive governance content incorrectly cross-day dropped."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/ai-agents-steering-each-other/",
+      "stage": "dropped_ttl",
+      "reason": "Substantive agents/autonomy content on agent-to-agent coordination, relevant AI safety and control discussion."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison trusted source on developer tools and static site generation, substantive technical content from recognized authority."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "stage": "dropped_keyword",
+      "reason": "Simon Willison curation/interview from trusted source on systems thinking and infrastructure, should not have been keyword-dropped."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "reason": "Unverified sensational claim about trojan in Claude Desktop appears fabricated/misleading hype."
+      "url": "https://edison-land.github.io/fraude/?lang=en",
+      "reason": "Likely misinformation or FUD campaign post ('Wall of Shame') without substantive evidence, unverified allegations should be treated cautiously."
     },
     {
-      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
-      "reason": "Decontextualized quote about Claude lethal authority is likely misrepresented social media rumor."
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "reason": "Speculative repo referencing unverified 'trojan' claims; potentially spreading FUD without clear technical legitimacy or Anthropic confirmation."
     },
     {
-      "url": "https://news.ycombinator.com/item?id=51080871",
-      "reason": "Meta-discussion about HN moderation is low-substance noise rather than substantive AI content."
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "reason": "Vague allegation ('stealing researchers' work') without substantive detail or verification; low-signal social media rumor."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ai-agents-steering-each-other/",
-      "reason": "MindStudio vendor blog with sensationalized headline lacks credible sourcing or evidence."
+      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "reason": "Sensationalized headline likely misrepresenting an engineer's nuanced technical discussion; tabloid framing of AI ethics debate."
+    },
+    {
+      "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
+      "reason": "ZeroHedge is known for conspiratorial framing; likely distorted interpretation of technical/policy discussion presented as scandal."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-covert-reasoning/",
+      "reason": "Speculative vendor content about unreleased/unconfirmed Anthropic model; appears to be clickbait rather than verified reporting."
     },
     {
       "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
-      "reason": "Speculative MindStudio blog post about an obscure language lacks substantive technical merit."
+      "reason": "MindStudio vendor content with sensationalized framing ('Blood Language'); low-substance hype over technical substance."
     },
     {
-      "url": "https://de-claude.net/",
-      "reason": "Unclear activist/protest site with no concrete technical or policy substance."
+      "url": "https://www.mindstudio.ai/blog/claude-skills-roundup/",
+      "reason": "Vendor marketing roundup of Claude features; lacks substantive new information and primarily promotes MindStudio services."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/dflash2-local-llm-speedup/",
+      "reason": "Speculative vendor content evaluating third-party optimization technique; low signal and promotional framing."
     },
     {
       "url": "https://www.techmeme.com/261228/p14#a261228p14",
-      "reason": "OpenAI IPO/revenue speculation is financial earnings content, not substantive AI/ML development."
+      "reason": "Earnings/valuation speculation (IPO, revenue targets) is financial reporting rather than AI/ML substance; belongs in business news."
     }
   ]
 }
