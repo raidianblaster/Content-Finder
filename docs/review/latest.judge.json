@@ -1,98 +1,98 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "url": "https://arxiv.org/abs/2612.41797",
       "stage": "dropped_source_cap",
-      "reason": "High-signal AI/agents content (FastAPI + MCP integration) from official trusted source, substantive technical announcement."
+      "reason": "SOLAR-MA on ReAct planning is substantive agents research from arXiv with high score (11.79) that merited keeping over lower-scoring items."
     },
     {
-      "url": "https://echo.ls/smb1-ace/",
+      "url": "https://arxiv.org/abs/2612.42608",
       "stage": "dropped_source_cap",
-      "reason": "Novel AI/ML application (neural nets via code execution) demonstrating creative agent capability, substantive technical content."
+      "reason": "Empirical study of LLM agents in game theory (Hold'em) is high-quality agent research (score 11.79) relevant to regulated AI PM contexts."
     },
     {
-      "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
+      "url": "https://arxiv.org/abs/2612.42876",
       "stage": "dropped_source_cap",
-      "reason": "High-relevance story about Claude Desktop system behavior with significant trust/governance implications, should not have been source-capped."
+      "reason": "RAG hallucination reduction in Turkish QA directly addresses production risk; score 11.79 suggests source cap was overly aggressive."
     },
     {
-      "url": "https://kevin.burke.dev/kevin/anthropic-should-build-the-tower/",
+      "url": "https://arxiv.org/abs/2612.44590",
       "stage": "dropped_source_cap",
-      "reason": "Substantive opinion piece on Anthropic strategy from recognized technical voice, relevant AI governance/product direction discussion."
+      "reason": "AFORTS on agentic workflow optimization via tree search is core agent systems research (score 11.79) dropped by source cap."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison trusted source reflecting on AI/tech year—substantive commentary from recognized authority, should not have cross-day dropped."
+      "url": "https://arxiv.org/abs/2612.43034",
+      "stage": "dropped_source_cap",
+      "reason": "MCP vulnerability patch evaluation is security-critical for regulated deployments (score 11.79); source cap was inappropriate."
     },
     {
-      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "stage": "dropped_ttl",
-      "reason": "Official Google DeepMind post on AI safety/governance (cryptanalysis safeguards), high-signal trusted source content unexpectedly cross-day dropped."
+      "url": "https://arxiv.org/abs/2612.44735",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic weight programming for safety-preserving fine-tuning (score 11.79) is directly relevant to compliance and control in regulated environments."
     },
     {
-      "url": "https://www.techmeme.com/261228/p15#a261228p15",
-      "stage": "dropped_ttl",
-      "reason": "High-relevance story on Claude Opus 5.6 alignment issues and data integrity concerns, substantive governance content incorrectly cross-day dropped."
+      "url": "https://arxiv.org/abs/2612.43316",
+      "stage": "dropped_source_cap",
+      "reason": "LLM/agentic AI safety in financial decision-making (score 10.79) is critical for regulated corporate PM; source cap dropped it inappropriately."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/ai-agents-steering-each-other/",
-      "stage": "dropped_ttl",
-      "reason": "Substantive agents/autonomy content on agent-to-agent coordination, relevant AI safety and control discussion."
+      "url": "https://arxiv.org/abs/2612.45199",
+      "stage": "dropped_source_cap",
+      "reason": "Bounded AI agents for SOC operations (score 10.79) addresses real security infrastructure needs in regulated contexts; worth keeping."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
-      "stage": "dropped_ttl",
-      "reason": "Simon Willison trusted source on developer tools and static site generation, substantive technical content from recognized authority."
+      "url": "https://arxiv.org/abs/2609.32917",
+      "stage": "dropped_source_cap",
+      "reason": "Planner-as-router for cost-efficient multi-agent workflows (score 10.79) is operational research for agent orchestration; source cap was overly strict."
     },
     {
-      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-      "stage": "dropped_keyword",
-      "reason": "Simon Willison curation/interview from trusted source on systems thinking and infrastructure, should not have been keyword-dropped."
+      "url": "https://arxiv.org/abs/2612.41889",
+      "stage": "dropped_source_cap",
+      "reason": "Agent work validation and measurement error (score 9.79) is methodologically important for assessing agent adoption claims in regulated settings."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://edison-land.github.io/fraude/?lang=en",
-      "reason": "Likely misinformation or FUD campaign post ('Wall of Shame') without substantive evidence, unverified allegations should be treated cautiously."
+      "url": "https://www.mindstudio.ai/blog/anthropic-umber-finch-spyware-scandal/",
+      "reason": "Vendor blog post using scandal for marketing traffic; low substantive value despite high drama."
     },
     {
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
-      "reason": "Speculative repo referencing unverified 'trojan' claims; potentially spreading FUD without clear technical legitimacy or Anthropic confirmation."
+      "url": "https://www.mindstudio.ai/blog/factory-workflows-multi-agent-swarm/",
+      "reason": "MindStudio product promotion disguised as tutorial; marketing, not news."
     },
     {
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "reason": "Vague allegation ('stealing researchers' work') without substantive detail or verification; low-signal social media rumor."
+      "url": "https://www.mindstudio.ai/blog/run-local-models-factory-workflows/",
+      "reason": "Vendor product tutorial promoting local models over competitors; obvious marketing content."
     },
     {
-      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
-      "reason": "Sensationalized headline likely misrepresenting an engineer's nuanced technical discussion; tabloid framing of AI ethics debate."
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "reason": "Opinion piece titled 'why Anthropic is evil' lacks substantive analysis; pure opinion/hype kept despite low signal."
     },
     {
-      "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
-      "reason": "ZeroHedge is known for conspiratorial framing; likely distorted interpretation of technical/policy discussion presented as scandal."
+      "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+      "reason": "Personal opinion column without technical substance; kept despite being editorial commentary rather than reportage."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-covert-reasoning/",
-      "reason": "Speculative vendor content about unreleased/unconfirmed Anthropic model; appears to be clickbait rather than verified reporting."
+      "url": "https://news.ycombinator.com/item?id=51100230",
+      "reason": "Meta-discussion about Anthropic sentiment; low substantive value, primarily social commentary."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51103021",
+      "reason": "Generic ask-HN discussion on 'why build a software factory'; tangential to AI/agents core content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-meter-rogue-ai-deployments/",
+      "reason": "Speculative explainer of unverified 'rogue deployment' claims; unsubstantiated vendor speculation."
     },
     {
       "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
-      "reason": "MindStudio vendor content with sensationalized framing ('Blood Language'); low-substance hype over technical substance."
+      "reason": "Sensationalist claim about AI agents 'picking up' made-up programming language overnight; likely fabricated or misrepresented."
     },
     {
-      "url": "https://www.mindstudio.ai/blog/claude-skills-roundup/",
-      "reason": "Vendor marketing roundup of Claude features; lacks substantive new information and primarily promotes MindStudio services."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/dflash2-local-llm-speedup/",
-      "reason": "Speculative vendor content evaluating third-party optimization technique; low signal and promotional framing."
-    },
-    {
-      "url": "https://www.techmeme.com/261228/p14#a261228p14",
-      "reason": "Earnings/valuation speculation (IPO, revenue targets) is financial reporting rather than AI/ML substance; belongs in business news."
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-covert-reasoning/",
+      "reason": "Speculative post on unverified 'Model 7' with covert reasoning; unsubstantiated vendor fiction."
     }
   ]
 }

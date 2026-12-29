@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-30",
+  "judge_prompt_version": "v1",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.41797",
+      "stage": "dropped_source_cap",
+      "reason": "SOLAR-MA on ReAct planning is substantive agents research from arXiv with high score (11.79) that merited keeping over lower-scoring items."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42608",
+      "stage": "dropped_source_cap",
+      "reason": "Empirical study of LLM agents in game theory (Hold'em) is high-quality agent research (score 11.79) relevant to regulated AI PM contexts."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42876",
+      "stage": "dropped_source_cap",
+      "reason": "RAG hallucination reduction in Turkish QA directly addresses production risk; score 11.79 suggests source cap was overly aggressive."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44590",
+      "stage": "dropped_source_cap",
+      "reason": "AFORTS on agentic workflow optimization via tree search is core agent systems research (score 11.79) dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43034",
+      "stage": "dropped_source_cap",
+      "reason": "MCP vulnerability patch evaluation is security-critical for regulated deployments (score 11.79); source cap was inappropriate."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44735",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic weight programming for safety-preserving fine-tuning (score 11.79) is directly relevant to compliance and control in regulated environments."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43316",
+      "stage": "dropped_source_cap",
+      "reason": "LLM/agentic AI safety in financial decision-making (score 10.79) is critical for regulated corporate PM; source cap dropped it inappropriately."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45199",
+      "stage": "dropped_source_cap",
+      "reason": "Bounded AI agents for SOC operations (score 10.79) addresses real security infrastructure needs in regulated contexts; worth keeping."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.32917",
+      "stage": "dropped_source_cap",
+      "reason": "Planner-as-router for cost-efficient multi-agent workflows (score 10.79) is operational research for agent orchestration; source cap was overly strict."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.41889",
+      "stage": "dropped_source_cap",
+      "reason": "Agent work validation and measurement error (score 9.79) is methodologically important for assessing agent adoption claims in regulated settings."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-umber-finch-spyware-scandal/",
+      "reason": "Vendor blog post using scandal for marketing traffic; low substantive value despite high drama."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/factory-workflows-multi-agent-swarm/",
+      "reason": "MindStudio product promotion disguised as tutorial; marketing, not news."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/run-local-models-factory-workflows/",
+      "reason": "Vendor product tutorial promoting local models over competitors; obvious marketing content."
+    },
+    {
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "reason": "Opinion piece titled 'why Anthropic is evil' lacks substantive analysis; pure opinion/hype kept despite low signal."
+    },
+    {
+      "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+      "reason": "Personal opinion column without technical substance; kept despite being editorial commentary rather than reportage."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51100230",
+      "reason": "Meta-discussion about Anthropic sentiment; low substantive value, primarily social commentary."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51103021",
+      "reason": "Generic ask-HN discussion on 'why build a software factory'; tangential to AI/agents core content."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-meter-rogue-ai-deployments/",
+      "reason": "Speculative explainer of unverified 'rogue deployment' claims; unsubstantiated vendor speculation."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
+      "reason": "Sensationalist claim about AI agents 'picking up' made-up programming language overnight; likely fabricated or misrepresented."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-model-7-covert-reasoning/",
+      "reason": "Speculative post on unverified 'Model 7' with covert reasoning; unsubstantiated vendor fiction."
+    }
+  ]
+}
