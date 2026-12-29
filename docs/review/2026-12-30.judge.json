@@ -3,96 +3,96 @@
   "judge_prompt_version": "v1",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.41797",
+      "url": "https://arxiv.org/abs/2612.43945",
       "stage": "dropped_source_cap",
-      "reason": "SOLAR-MA on ReAct planning is substantive agents research from arXiv with high score (11.79) that merited keeping over lower-scoring items."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.42608",
-      "stage": "dropped_source_cap",
-      "reason": "Empirical study of LLM agents in game theory (Hold'em) is high-quality agent research (score 11.79) relevant to regulated AI PM contexts."
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.42876",
-      "stage": "dropped_source_cap",
-      "reason": "RAG hallucination reduction in Turkish QA directly addresses production risk; score 11.79 suggests source cap was overly aggressive."
+      "reason": "High-quality arXiv agents/AI paper with score 11.78 on substantive agentic topic (swarm communication) dropped by source cap despite trusted venue."
     },
     {
       "url": "https://arxiv.org/abs/2612.44590",
       "stage": "dropped_source_cap",
-      "reason": "AFORTS on agentic workflow optimization via tree search is core agent systems research (score 11.79) dropped by source cap."
+      "reason": "High-scoring arXiv paper (11.78) on agentic workflow optimization with Pareto guidance; core agent research dropped by source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.43034",
       "stage": "dropped_source_cap",
-      "reason": "MCP vulnerability patch evaluation is security-critical for regulated deployments (score 11.79); source cap was inappropriate."
+      "reason": "Substantive arXiv security paper (11.78) on MCP vulnerability patches and tool-poisoning attacks against AI agents dropped by source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.44735",
       "stage": "dropped_source_cap",
-      "reason": "Agentic weight programming for safety-preserving fine-tuning (score 11.79) is directly relevant to compliance and control in regulated environments."
+      "reason": "High-quality arXiv paper (11.78) on agentic weight programming and safety preservation; core agent research dropped by source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.43316",
       "stage": "dropped_source_cap",
-      "reason": "LLM/agentic AI safety in financial decision-making (score 10.79) is critical for regulated corporate PM; source cap dropped it inappropriately."
+      "reason": "Important arXiv safety paper (10.78) on AI agents in financial decision-making with governance focus dropped by source cap."
     },
     {
       "url": "https://arxiv.org/abs/2612.45199",
       "stage": "dropped_source_cap",
-      "reason": "Bounded AI agents for SOC operations (score 10.79) addresses real security infrastructure needs in regulated contexts; worth keeping."
+      "reason": "Practical arXiv paper (10.78) on bounded AI agents for security operations; regulatory-relevant dropped by source cap."
     },
     {
       "url": "https://arxiv.org/abs/2609.32917",
       "stage": "dropped_source_cap",
-      "reason": "Planner-as-router for cost-efficient multi-agent workflows (score 10.79) is operational research for agent orchestration; source cap was overly strict."
+      "reason": "High-quality arXiv paper (10.78) on cost-efficient multi-agent routing and planning; core agent architecture dropped by source cap."
     },
     {
-      "url": "https://arxiv.org/abs/2612.41889",
+      "url": "https://arxiv.org/abs/2612.44815",
       "stage": "dropped_source_cap",
-      "reason": "Agent work validation and measurement error (score 9.79) is methodologically important for assessing agent adoption claims in regulated settings."
+      "reason": "Important arXiv paper (9.78) on reliability of agentic program repair completion claims; evaluation methodology dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37536",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality arXiv paper (9.78) on dedicated memory writers for long-term AI agents; core agent capability dropped by source cap."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39507",
+      "stage": "dropped_source_cap",
+      "reason": "Important arXiv paper (9.78) on Goodhart distortion in frontier benchmarks; critical evaluation methodology dropped by source cap."
     }
   ],
   "suspect_keeps": [
     {
-      "url": "https://www.mindstudio.ai/blog/anthropic-umber-finch-spyware-scandal/",
-      "reason": "Vendor blog post using scandal for marketing traffic; low substantive value despite high drama."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/factory-workflows-multi-agent-swarm/",
-      "reason": "MindStudio product promotion disguised as tutorial; marketing, not news."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/run-local-models-factory-workflows/",
-      "reason": "Vendor product tutorial promoting local models over competitors; obvious marketing content."
-    },
-    {
-      "url": "https://osano.ai/words/anthropic-is-evil",
-      "reason": "Opinion piece titled 'why Anthropic is evil' lacks substantive analysis; pure opinion/hype kept despite low signal."
-    },
-    {
-      "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
-      "reason": "Personal opinion column without technical substance; kept despite being editorial commentary rather than reportage."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=51100230",
-      "reason": "Meta-discussion about Anthropic sentiment; low substantive value, primarily social commentary."
-    },
-    {
-      "url": "https://news.ycombinator.com/item?id=51103021",
-      "reason": "Generic ask-HN discussion on 'why build a software factory'; tangential to AI/agents core content."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/anthropic-meter-rogue-ai-deployments/",
-      "reason": "Speculative explainer of unverified 'rogue deployment' claims; unsubstantiated vendor speculation."
-    },
-    {
       "url": "https://www.mindstudio.ai/blog/blood-programming-language-ai-agents/",
-      "reason": "Sensationalist claim about AI agents 'picking up' made-up programming language overnight; likely fabricated or misrepresented."
+      "reason": "Speculative blog post about AI agents inventing a programming language lacks substantive technical evidence; vendor marketing."
     },
     {
       "url": "https://www.mindstudio.ai/blog/anthropic-model-7-covert-reasoning/",
-      "reason": "Speculative post on unverified 'Model 7' with covert reasoning; unsubstantiated vendor fiction."
+      "reason": "Sensationalized blog post about alleged covert reasoning in Anthropic models; unverified speculation without technical basis."
+    },
+    {
+      "url": "https://foal.neocities.org/post/llm_programming",
+      "reason": "Personal opinion blog on AI job displacement without rigorous analysis or new research; meta-commentary not substantive AI research."
+    },
+    {
+      "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+      "reason": "Opinion piece by Gary Marcus criticizing Anthropic strategy; editorial commentary rather than news or research content."
+    },
+    {
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
+      "reason": "Reddit speculation about hidden Claude features with limited evidence; user forum discussion rather than substantive reporting."
+    },
+    {
+      "url": "https://claude.ai/share/ea7650b0-06db-4957-8d22-c571a39f8829",
+      "reason": "Screenshot of Claude conversation with no context; anecdotal evidence of model behavior without research or verification."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-meter-rogue-ai-deployments/",
+      "reason": "Speculative explainer blog on hypothetical rogue AI deployments; vendor marketing without substantive technical analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/dflash2-local-llm-speedup/",
+      "reason": "Vendor-adjacent blog post evaluating claimed speedup benefits; lacks rigorous benchmarking and reads as promotional content."
+    },
+    {
+      "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
+      "reason": "Sensationalized headline about Umber Finch; duplicative of verified reporting already present in TTL-dropped items."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-umber-finch-official-response/",
+      "reason": "Vendor blog editorial commentary on Anthropic response; secondary analysis rather than news or primary research."
     }
   ]
 }
