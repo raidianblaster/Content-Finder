@@ -2,7 +2,7 @@
 """Eval harness, part 1: build the gold set (roadmap M1.1).
 
 The gold set is a fixed answer key: real items the pipeline saw, each with a
-human keep/drop verdict. Scoring changes are measured against it.
+human clip/digest/skip verdict. Scoring changes are measured against it.
 
 Usage:
     python evals.py sample            # pick ~60 items -> evals/candidates.jsonl
@@ -11,6 +11,9 @@ Usage:
 `sample` draws from the daily filter logs across pipeline stages and sources.
 `label` hides the score and the pipeline's own decision, so the verdicts are
 independent of the thing being measured. Quit any time; it resumes.
+
+Reasons are saved apart, in a git-ignored `*.local.jsonl` file, because this
+repo is public. Only verdicts belong in the committed file.
 
 Each row freezes every input the scorer uses (title, summary, source, age,
 Hacker News bonus), so results don't drift as items get older. No API key and
@@ -48,7 +51,8 @@ STAGE_SHARES: dict[str, float] = {
     "dropped_ttl": 2 / 15,
 }
 
-VERDICTS = {"k": "keep", "d": "drop", "u": "unsure"}
+# clip: worth saving to a personal knowledge base. digest: worth seeing once.
+VERDICTS = {"c": "clip", "d": "digest", "s": "skip", "u": "unsure"}
 
 
 def read_jsonl(path: "Path | str") -> list[dict]:
@@ -176,6 +180,17 @@ def _describe(item: dict, position: int, total: int) -> str:
     return "\n".join(lines)
 
 
+def reasons_path(gold_path: "Path | str") -> Path:
+    """Where the private reasons for `gold_path` live (git-ignored)."""
+    return Path(gold_path).with_suffix(".local.jsonl")
+
+
+def _append_jsonl(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 def label_candidates(
     candidates: list[dict],
     gold_path: "Path | str",
@@ -187,8 +202,9 @@ def label_candidates(
     gold_path = Path(gold_path)
     done = {row["url"] for row in read_jsonl(gold_path)}
     total = len(candidates)
-    show("Would you want this in your digest? Judge it on merit, even if you "
-         "have seen it before.")
+    show("Clip = you'd save it to your knowledge base. Digest only = worth "
+         "seeing, not saving.\nJudge it on merit, even if you have seen it "
+         "before.")
     try:
         for position, item in enumerate(candidates, 1):
             if item["url"] in done:
@@ -196,21 +212,22 @@ def label_candidates(
             show(_describe(item, position, total))
             verdict = None
             while verdict is None:
-                key = ask("[k]eep / [d]rop / [u]nsure / [q]uit: ").strip().lower()
+                key = ask("[c]lip / [d]igest only / [s]kip / [u]nsure / "
+                          "[q]uit: ").strip().lower()
                 if key == "q":
                     return
                 verdict = VERDICTS.get(key)
-            why = ask("Why, in a few words (Enter to skip): ").strip()
+            why = ask("Why? Stays on this Mac (Enter to skip): ").strip()
             row = {
                 **item,
                 "expected_verdict": verdict,
-                "why": why,
                 "labelled_at": datetime.now(timezone.utc).isoformat(
                     timespec="seconds"),
             }
-            gold_path.parent.mkdir(parents=True, exist_ok=True)
-            with gold_path.open("a") as fh:
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            if why:
+                _append_jsonl(reasons_path(gold_path),
+                              {"url": item["url"], "why": why})
+            _append_jsonl(gold_path, row)
             done.add(item["url"])
     except (EOFError, KeyboardInterrupt):
         pass

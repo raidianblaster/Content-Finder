@@ -174,8 +174,9 @@ def test_fetch_refuses_to_overwrite(workdir):
 def test_candidates_work_in_the_blind_labeller(workdir):
     _fetch(workdir)
     printed, labels = [], workdir / "labels.jsonl"
-    evals.label_candidates(evals.read_jsonl(workdir / "candidates.jsonl"),
-                           labels, ask=lambda p: "k", show=printed.append)
+    answers = iter(["c", ""] * 7)  # finite, so a rejected key can't loop forever
+    evals.label_candidates(evals.read_jsonl(workdir / "candidates.jsonl"), labels,
+                           ask=lambda p: next(answers), show=printed.append)
     assert len(evals.read_jsonl(labels)) == 7
     text = "\n".join(printed).lower()
     assert "perplexity" not in text and "hackernews" not in text
@@ -198,12 +199,38 @@ def test_tally_counts_keeps_and_unique_keeps():
         ("https://s.com/x", "keep"), ("https://p.com/1", "keep"),
         ("https://e.com/1", "drop"), ("https://h.com/1", "unsure")]]
     t = bakeoff.tally(results, labels)
-    assert t["perplexity"] == {"returned": 2, "labelled": 2, "keep": 2,
-                               "drop": 0, "unsure": 0, "unique_keeps": 1}
-    assert t["exa"] == {"returned": 2, "labelled": 2, "keep": 1,
-                        "drop": 1, "unsure": 0, "unique_keeps": 0}
-    assert t["hackernews"] == {"returned": 2, "labelled": 1, "keep": 0,
-                               "drop": 0, "unsure": 1, "unique_keeps": 0}
+    assert t["perplexity"] == {
+        "returned": 2, "labelled": 2, "clip": 0, "keep": 2, "drop": 0,
+        "unsure": 0, "unique_keeps": 1, "unique_clips": 0}
+    assert t["exa"] == {
+        "returned": 2, "labelled": 2, "clip": 0, "keep": 1, "drop": 1,
+        "unsure": 0, "unique_keeps": 0, "unique_clips": 0}
+    assert t["hackernews"] == {
+        "returned": 2, "labelled": 1, "clip": 0, "keep": 0, "drop": 0,
+        "unsure": 1, "unique_keeps": 0, "unique_clips": 0}
+
+
+def test_tally_understands_the_clip_scale():
+    urls = [f"https://a.com/{i}" for i in range(4)]
+    labels = [{"url": u, "expected_verdict": v}
+              for u, v in zip(urls, ["clip", "digest", "skip", "unsure"])]
+    t = bakeoff.tally([_row("exa", u) for u in urls], labels)["exa"]
+    # A clip is also a keep; digest-only is a keep but not a clip.
+    assert (t["clip"], t["keep"], t["drop"], t["unsure"]) == (1, 2, 1, 1)
+    assert (t["unique_clips"], t["unique_keeps"]) == (1, 2)
+
+
+def test_second_pass_covers_keeps_only_and_overrides(tmp_path):
+    urls = [f"https://a.com/{i}" for i in range(3)]
+    labels = [{"url": u, "expected_verdict": v}
+              for u, v in zip(urls, ["keep", "drop", "keep"])]
+    candidates = [{"url": u, "title": u} for u in urls]
+    todo = bakeoff.keeps_to_review(candidates, labels)
+    assert [c["url"] for c in todo] == [urls[0], urls[2]]
+    second = [{"url": urls[0], "expected_verdict": "clip"},
+              {"url": urls[2], "expected_verdict": "skip"}]
+    t = bakeoff.tally([_row("exa", u) for u in urls], labels + second)["exa"]
+    assert (t["clip"], t["keep"], t["drop"]) == (1, 1, 2)
 
 
 def test_same_article_for_two_questions_counts_once_per_engine():

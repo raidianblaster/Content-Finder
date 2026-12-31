@@ -172,10 +172,9 @@ def candidates(logs):
 
 def test_label_writes_verdict_reason_and_frozen_item(candidates, tmp_path):
     gold = tmp_path / "gold.jsonl"
-    _label(candidates[:2], gold, ["k", "useful for PMs", "d", ""])
+    _label(candidates[:2], gold, ["c", "useful for PMs", "s", ""])
     rows = evals.read_jsonl(gold)
-    assert [r["expected_verdict"] for r in rows] == ["keep", "drop"]
-    assert [r["why"] for r in rows] == ["useful for PMs", ""]
+    assert [r["expected_verdict"] for r in rows] == ["clip", "skip"]
     assert rows[0]["labelled_at"]
     assert {k: rows[0][k] for k in candidates[0]} == candidates[0]
 
@@ -190,16 +189,16 @@ def test_label_is_blind(candidates, tmp_path):
 
 def test_label_reprompts_on_invalid_verdict(candidates, tmp_path):
     gold = tmp_path / "g.jsonl"
-    _label(candidates[:1], gold, ["zzz", "", "K", "ok"])
-    assert [r["expected_verdict"] for r in evals.read_jsonl(gold)] == ["keep"]
+    _label(candidates[:1], gold, ["zzz", "", "D", "ok"])
+    assert [r["expected_verdict"] for r in evals.read_jsonl(gold)] == ["digest"]
 
 
 @pytest.mark.parametrize("stop", ["q", EOFError, KeyboardInterrupt])
 def test_label_resumes_after_quitting(candidates, tmp_path, stop):
     gold = tmp_path / "g.jsonl"
-    _label(candidates, gold, ["k", "first", stop])
+    _label(candidates, gold, ["c", "first", stop])
     first = gold.read_text()
-    _label(candidates, gold, ["d", ""] * 4)
+    _label(candidates, gold, ["s", ""] * 4)
     assert gold.read_text().startswith(first)
     assert [r["url"] for r in evals.read_jsonl(gold)] == [
         c["url"] for c in candidates]
@@ -207,7 +206,7 @@ def test_label_resumes_after_quitting(candidates, tmp_path, stop):
 
 def test_interrupt_at_reason_does_not_save_half_a_label(candidates, tmp_path):
     gold = tmp_path / "g.jsonl"
-    _label(candidates[:1], gold, ["k", KeyboardInterrupt])
+    _label(candidates[:1], gold, ["c", KeyboardInterrupt])
     assert evals.read_jsonl(gold) == []
 
 
@@ -230,3 +229,28 @@ def test_label_decodes_html_entities(tmp_path):
     out = _label(evals.load_pool(tmp_path), tmp_path / "g.jsonl", ["q"])
     assert "“vibes” — ok" in out
     assert "\x1b" not in out  # an encoded escape must not slip through
+
+
+def test_reasons_go_to_a_private_file_only(candidates, tmp_path):
+    gold = tmp_path / "gold.jsonl"
+    _label(candidates[:2], gold, ["c", "private thought", "s", ""])
+    assert "private thought" not in gold.read_text()
+    assert all("why" not in r for r in evals.read_jsonl(gold))
+    assert evals.read_jsonl(tmp_path / "gold.local.jsonl") == [
+        {"url": candidates[0]["url"], "why": "private thought"}]
+
+
+def test_private_reason_files_are_git_ignored():
+    assert "*.local.jsonl" in (evals.ROOT / ".gitignore").read_text().splitlines()
+
+
+def test_committed_label_files_contain_no_reasons():
+    for path in (evals.ROOT / "evals").rglob("*.jsonl"):
+        if not path.name.endswith(".local.jsonl"):
+            assert all("why" not in r for r in evals.read_jsonl(path)), path
+
+
+def test_label_offers_the_clip_scale(candidates, tmp_path):
+    out = _label(candidates[:1], tmp_path / "g.jsonl", ["q"])
+    for option in ("[c]lip", "[d]igest only", "[s]kip", "[u]nsure", "[q]uit"):
+        assert option in out

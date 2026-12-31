@@ -5,7 +5,8 @@ Which search service finds the most articles worth having in the digest?
 
 Usage:
     python bakeoff.py fetch     # ask all three -> evals/bakeoff/results.jsonl
-    python bakeoff.py label     # keep/drop, service hidden -> labels.jsonl
+    python bakeoff.py label     # verdicts, service hidden -> labels.jsonl
+    python bakeoff.py clips     # second pass: which keeps would you clip?
     python bakeoff.py report    # keeps per service
 
 Needs PERPLEXITY_API_KEY and EXA_API_KEY, from the environment or a
@@ -36,7 +37,13 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DIR = ROOT / "evals" / "bakeoff"
 REQUIRED_KEYS = ("PERPLEXITY_API_KEY", "EXA_API_KEY")
 HN_MIN_POINTS = 50  # same threshold as the daily pipeline
-VERDICTS = ("keep", "drop", "unsure")
+# The first run used keep/drop; the labeller now uses clip/digest/skip.
+# A clip counts as a keep too.
+OUTCOMES = {
+    "clip": {"clip", "keep"}, "digest": {"keep"}, "keep": {"keep"},
+    "skip": {"drop"}, "drop": {"drop"}, "unsure": {"unsure"},
+}
+COUNTS = ("clip", "keep", "drop", "unsure")
 
 
 def load_queries(path: "Path | str") -> list[dict]:
@@ -203,22 +210,34 @@ def fetch(directory: "Path | str", *, client: httpx.Client, keys: dict,
 # --------------------------------------------------------------------------- #
 # Report
 # --------------------------------------------------------------------------- #
+def keeps_to_review(candidates: list[dict], labels: list[dict]) -> list[dict]:
+    """The articles kept on the first pass, for the clip/digest second pass."""
+    keeps = {r["url"] for r in labels if r["expected_verdict"] == "keep"}
+    return [c for c in candidates if c["url"] in keeps]
+
+
 def tally(results: list[dict], labels: list[dict]) -> dict[str, dict]:
-    """Per service: distinct articles returned, verdicts, and keeps that no
-    other service found."""
-    verdicts = {canonical_url(r["url"]): r["expected_verdict"] for r in labels}
+    """Per service: distinct articles returned, verdicts, and keeps and clips
+    that no other service found. A later label for an article replaces an
+    earlier one."""
+    verdicts = {canonical_url(r["url"]): OUTCOMES[r["expected_verdict"]]
+                for r in labels}
     found: dict[str, set[str]] = {}
     for row in results:
         found.setdefault(row["engine"], set()).add(canonical_url(row["url"]))
     out = {}
     for engine, urls in found.items():
         others = set().union(*(u for e, u in found.items() if e != engine))
-        counts = {v: sum(verdicts.get(u) == v for u in urls) for v in VERDICTS}
+
+        def count(outcome: str, among: set[str]) -> int:
+            return sum(outcome in verdicts.get(u, ()) for u in among)
+
         out[engine] = {
             "returned": len(urls),
             "labelled": sum(u in verdicts for u in urls),
-            **counts,
-            "unique_keeps": sum(verdicts.get(u) == "keep" for u in urls - others),
+            **{outcome: count(outcome, urls) for outcome in COUNTS},
+            "unique_keeps": count("keep", urls - others),
+            "unique_clips": count("clip", urls - others),
         }
     return out
 
@@ -229,23 +248,23 @@ def format_report(results: list[dict], labels: list[dict]) -> str:
     lines = []
     if done < len(urls):
         lines.append(f"PARTIAL: {done} of {len(urls)} articles labelled.")
-    lines.append(f"{'service':<12}{'returned':>9}{'keep':>6}{'drop':>6}"
-                 f"{'unsure':>8}{'only here':>11}")
+    lines.append(f"{'service':<12}{'returned':>9}{'clip':>6}{'keep':>6}"
+                 f"{'drop':>6}{'unsure':>8}{'only here':>11}")
     # A service that returned nothing at all still belongs in the table.
     stats = tally(results, labels)
-    blank = dict.fromkeys(("returned", *VERDICTS, "unique_keeps"), 0)
+    blank = dict.fromkeys(("returned", *COUNTS, "unique_keeps"), 0)
     for engine in ENGINES:
         s = stats.get(engine, blank)
-        lines.append(f"{engine:<12}{s['returned']:>9}{s['keep']:>6}{s['drop']:>6}"
-                     f"{s['unsure']:>8}{s['unique_keeps']:>11}")
-    lines.append("'only here' = keeps no other service found. Small sample: "
+        lines.append(f"{engine:<12}{s['returned']:>9}{s['clip']:>6}{s['keep']:>6}"
+                     f"{s['drop']:>6}{s['unsure']:>8}{s['unique_keeps']:>11}")
+    lines.append("'keep' includes clips. 'only here' = keeps no other service found. Small sample: "
                  "trust big gaps only.")
     return "\n".join(lines)
 
 
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description="Compare search services.")
-    ap.add_argument("command", choices=["fetch", "label", "report"])
+    ap.add_argument("command", choices=["fetch", "label", "clips", "report"])
     ap.add_argument("--dir", type=Path, default=DEFAULT_DIR)
     args = ap.parse_args(argv)
 
@@ -254,16 +273,21 @@ def main(argv: "list[str] | None" = None) -> int:
             return fetch(args.dir, client=client, today=today_hkt(),
                          keys=load_keys(ROOT / ".env", os.environ))
 
-    source = "candidates.jsonl" if args.command == "label" else "results.jsonl"
+    source = "results.jsonl" if args.command == "report" else "candidates.jsonl"
     rows = evals.read_jsonl(args.dir / source)
     if not rows:
         print("Nothing fetched yet. Run: python bakeoff.py fetch")
         return 1
     labels = args.dir / "labels.jsonl"
+    clips = args.dir / "clips.jsonl"
     if args.command == "label":
         evals.label_candidates(rows, labels)
+    elif args.command == "clips":
+        evals.label_candidates(
+            keeps_to_review(rows, evals.read_jsonl(labels)), clips)
     else:
-        print(format_report(rows, evals.read_jsonl(labels)))
+        print(format_report(
+            rows, evals.read_jsonl(labels) + evals.read_jsonl(clips)))
     return 0
 
 
