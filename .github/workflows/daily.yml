@@ -11,7 +11,14 @@ on:
   # congestion) - see tests/test_workflow_schedule.py.
   schedule:
     - cron: "7 18 * * *"
-  workflow_dispatch:  # also run manually from the Actions tab
+  # Also started by the Claude cloud task and from the Actions tab. Whichever
+  # run comes first publishes the day's digest and the rest stop at `check`.
+  workflow_dispatch:
+    inputs:
+      rerun:
+        description: "Refresh today's digest even if it is already published"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # needed to commit the generated digest back
@@ -27,13 +34,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Is today's digest already published?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RERUN: ${{ inputs.rerun }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          # If the lookup fails for any reason, run: a repeat beats a gap.
+          today="$(TZ=Asia/Hong_Kong date +%Y-%m-%d)"
+          run=true
+          if [ "$RERUN" != "true" ] && page="$(gh api \
+              -H 'Accept: application/vnd.github.raw' \
+              "repos/$REPO/contents/docs/archive/$today.html?ref=$BRANCH")"; then
+            # A page with the notice is the stand-in for a day when Claude was
+            # unavailable, so try again for the full digest.
+            if [[ "$page" != *'<p class="notice">'* ]]; then
+              run=false
+              echo "The digest for $today is already published."
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # The latest commit, not the one at trigger time: a run that waited
+          # behind another would otherwise fail to push.
+          ref: ${{ github.ref_name }}
 
       - name: Setup Python
         uses: actions/setup-python@v6

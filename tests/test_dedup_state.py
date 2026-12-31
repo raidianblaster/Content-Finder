@@ -609,10 +609,9 @@ def test_F4_filter_runs_before_source_cap(monkeypatch):
 # --------------------------------------------------------------------------- #
 
 def test_G6_render_failure_does_not_update_state(monkeypatch, tmp_path):
-    """If synthesize_with_claude raises, the dedup-state file must remain
-    untouched — an item must be visible to the user before it can be banned.
-    Without this guarantee, a transient API failure would silently ban every
-    fetched URL for the next 5 days.
+    """If the page can't be built, the dedup-state file must remain untouched:
+    an item must be visible to the user before it can be banned. (A Claude
+    failure alone still publishes a page; see test_daily_reruns.py.)
     """
     state_path = tmp_path / "dedup-state.json"
     initial_state = {
@@ -626,9 +625,10 @@ def test_G6_render_failure_does_not_update_state(monkeypatch, tmp_path):
     _bypass_fetchers(monkeypatch, items)
 
     def boom(*_args, **_kwargs):
-        raise RuntimeError("simulated synthesis failure")
+        raise RuntimeError("simulated render failure")
 
-    monkeypatch.setattr(cf, "synthesize_with_claude", boom)
+    monkeypatch.setattr(cf, "synthesize_with_claude", lambda *a, **k: "")
+    monkeypatch.setattr(cf, "render_digest_html", boom)
     monkeypatch.setattr(sys, "argv", [
         "content_finder.py",
         "--days", "2",
@@ -639,7 +639,7 @@ def test_G6_render_failure_does_not_update_state(monkeypatch, tmp_path):
         "--max-per-source", "10",
     ])
 
-    with pytest.raises(RuntimeError, match="simulated synthesis failure"):
+    with pytest.raises(RuntimeError, match="simulated render failure"):
         cf.main()
 
     assert state_path.read_bytes() == initial_bytes, (
