@@ -1,6 +1,98 @@
 {
   "date": "2026-12-31",
   "judge_prompt_version": "v1",
-  "suspect_drops": [],
-  "suspect_keeps": []
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.48936",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality agent safety paper (ProtoGuard) from arXiv with strong score (10.98) addressing formal protocols for LLM agents."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47318",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive multi-agent compression research with score 10.98 from trusted arXiv source deserves inclusion."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48039",
+      "stage": "dropped_source_cap",
+      "reason": "Agent strategy generation paper (Vibe Trading) with score 9.98 addresses deterministic execution guardrails, relevant safety content."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48111",
+      "stage": "dropped_source_cap",
+      "reason": "Agent auditing paper on tool-use and credit assignment with score 9.98 covers critical agent safety concerns."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.31885",
+      "stage": "dropped_source_cap",
+      "reason": "DFAR agent RL paper (9.98) on document QA represents substantive agentic ML research from arXiv."
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.24830",
+      "stage": "dropped_source_cap",
+      "reason": "Medical QA with LLM fact-checking (9.98) addresses reliability in safety-critical domain with relevance to agent behavior."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47551",
+      "stage": "dropped_source_cap",
+      "reason": "DECAF agent planning under budget constraints (7.98) is substantive agentic work from arXiv deserving retention."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47482",
+      "stage": "dropped_source_cap",
+      "reason": "DefCode defensive security against binary exploitation agents (6.98) addresses emerging agent security threat."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48215",
+      "stage": "dropped_source_cap",
+      "reason": "vCRIS runtime safety control in LLMs (6.98) covers critical agent safety and alignment research."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47713",
+      "stage": "dropped_source_cap",
+      "reason": "Agent guardrail evasion paper (5.98) addresses important safety concern and deserves coverage despite source cap."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "reason": "Reddit speculation about spyware without verification; belongs in noise, not final news pipeline."
+    },
+    {
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "reason": "Legal complaint landing page lacks substantive content; too thin for curated news coverage."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/google-gemini-weights-hack/",
+      "reason": "MindStudio blog post on unverified Gemini breach claim; vendor marketing masquerading as analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/m3-ultra-vs-m5-ultra-ai-inference/",
+      "reason": "Generic hardware comparison post; low substance, appears to be SEO-driven content from MindStudio."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/multi-model-ai-orchestration-review/",
+      "reason": "Generic best-practices guide with no novel findings; vendor-adjacent content lacking rigor."
+    },
+    {
+      "url": "https://www.techmeme.com/261230/p37#a261230p37",
+      "reason": "Brief CFTC chairman profile unrelated to AI/ML/agents; off-topic regulatory personnel news."
+    },
+    {
+      "url": "https://github.com/colombo-77/trapman",
+      "reason": "Honeypot GitHub project is niche tool coverage; Show HN novelty rather than substantive AI news."
+    },
+    {
+      "url": "https://www.techmeme.com/261230/p35#a261230p35",
+      "reason": "Generic cryptography vulnerability alert; not specific to AI agents or LLM-driven research."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-safety-ideology-controversy/",
+      "reason": "MindStudio opinion piece on Anthropic culture; gossip-style commentary lacking investigative rigor."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/openai-eim1-agents-emergent-behavior/",
+      "reason": "Speculative blog post on paused model; sensationalized coverage of unverified internal incident."
+    }
+  ]
 }
