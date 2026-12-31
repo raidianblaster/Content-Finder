@@ -705,6 +705,7 @@ h1.long { font-size: clamp(27px, 3.2vw, 40px); line-height: 1.12; max-width: 32c
 .lead-summary { font-size: 18px; max-width: 60ch; }
 .sowhat { max-width: 60ch; }
 .sowhat b { font-weight: 600; color: var(--accent); }
+.notice { margin-top: 24px; padding: 12px 16px; background: var(--panel); font-size: 15px; }
 .meta { margin-top: 16px; color: var(--soft); font-size: 15px; }
 .read {
   display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px;
@@ -1467,6 +1468,7 @@ def _page_shell(
     body_html: str = "",
     takeaways_html: str = "",
     archive_href: str = "archive.html",
+    notice: str = "",
 ) -> str:
     listed = body_html.count('<article class="story"')
     return "\n".join([
@@ -1476,6 +1478,7 @@ def _page_shell(
         '<body>',
         render_topbar("today", archive_href),
         '<main id="content"><div class="wrap">',
+        f'<p class="notice">{html.escape(notice)}</p>' if notice else "",
         lead_html,
         render_chip_bar(_count_tags_in_body(body_html), total=listed),
         body_html,
@@ -1501,6 +1504,7 @@ def render_html(
     *,
     page_date: date | None = None,
     issue_number: int | None = None,
+    notice: str = "",
 ) -> str:
     """Key-free ranked list: the top item leads and the rest follow in order."""
     page_date = page_date or today_hkt()
@@ -1521,6 +1525,7 @@ def render_html(
             dateline=_dateline(page_date, len(shown), *extra), **_ranked_story(shown[0]),
         ),
         body_html=body,
+        notice=notice,
     )
 
 
@@ -1602,6 +1607,13 @@ def wrap_synthesis_html(md_text: str, *, page_date: date | None = None) -> str:
     return html_out
 
 
+# daily.yml looks for the class="notice" paragraph to tell a stand-in page from
+# a full digest, so that the day's next run tries again.
+MISSING_BRIEF_NOTICE = (
+    "Summaries are missing today, so this is the ranked list straight from the feeds."
+)
+
+
 def render_digest_html(
     md_output: str,
     items: list[Item],
@@ -1623,6 +1635,7 @@ def render_digest_html(
     if item_count == 0 and items:
         return render_html(
             items, top_n=top_n, page_date=page_date, issue_number=issue_number,
+            notice=MISSING_BRIEF_NOTICE,
         )
     return html_out
 
@@ -1700,8 +1713,13 @@ def gather(
 
     # Cross-day dedup: annotate with first_seen, filter by TTL, top up if needed.
     if dedup_state is not None:
-        annotate_first_seen(items, dedup_state)
         today = today or today_hkt()
+        # A second run on the same day must keep the day's stories. Counting
+        # them as seen would replace the published digest with leftovers.
+        earlier_days = {
+            url: day for url, day in dedup_state.items() if day != today.isoformat()
+        }
+        annotate_first_seen(items, earlier_days)
         fresh = filter_unseen(items, today=today, ttl_days=ttl_days)
 
         pre_ttl_urls = {it.url for it in items}
@@ -1824,14 +1842,21 @@ def main() -> int:
         else:
             output = render_plain(items, top_n=args.top)
     else:
-        md_output = synthesize_with_claude(items, model=args.model)
+        try:
+            md_output = synthesize_with_claude(items, model=args.model)
+        except Exception as exc:
+            # An outage must not leave yesterday's page up. An empty brief
+            # makes render_digest_html publish the ranked list with a note.
+            print(f"[warn] synthesis failed ({exc}); publishing the ranked list",
+                  file=sys.stderr)
+            md_output = ""
         if args.format == "html":
             output = render_digest_html(
                 md_output, items, page_date=page_date,
                 top_n=args.top, issue_number=issue_no,
             )
         else:
-            output = md_output
+            output = md_output or render_plain(items, top_n=args.top)
 
     if args.out == "-":
         print(output)
