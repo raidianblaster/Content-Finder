@@ -7,8 +7,9 @@ Live page: https://raidianblaster.github.io/Content-Finder/
 ## Layout
 
 - `content_finder.py` — single-file pipeline (~2300 lines). Sections, in order: sources/keywords → `Item` dataclass → fetchers (`fetch_rss`, `fetch_hn`) → scoring/dedupe (`score_item`, `dedupe`, `apply_source_cap`) → renderers (`render_plain`, `render_html`, category tabs, lead and story builders, shared `render_head`/`render_topbar`/`render_footer`) → `synthesize_with_claude` → `gather` → `main`. Also writes a per-run **filter log** to `docs/logs/<date>.json` (every item the pipeline saw + the stage that decided its fate) — this is the substrate the review/judge tooling reads.
+- `how_made.py` — the "show the thinking" parts of the page: dot field, credits, score bars, "How this briefing was made". Every number comes from the day's filter log; no log, no field. The judge runs after the page is built, so `python how_made.py <date>` adds the audit credit afterwards, and a day without an audit claims none. `SEARCH_TRIAL` holds the bake-off result shown under "In trial": update it by hand when the trial moves on.
 - `render_index.py` — rebuilds `docs/archive.html` from files in `docs/archive/`.
-- `mockups/briefing.html` — design reference for the executive briefing look (one lead, compact list, cobalt accent, light/dark by device). The dot field, credits panel and score bars in it are not built yet.
+- `mockups/briefing.html` — design reference for the executive briefing look (one lead, compact list, cobalt accent, light/dark by device). Its clip buttons and grouped stories are not built yet.
 - **M0 harness (landed — not future):** the tracing/review/judge loop is real code, not roadmap:
   - `review.py` — `build <date>` emits the labelable `docs/review/<date>.html` from the filter log; `build-index` rebuilds `docs/review/index.html`. Verdicts persist to `feedback/<date>.jsonl`.
   - `judge.py` — `run <date>` sends a curated subset of filter decisions to Claude Haiku and writes `docs/review/<date>.judge.json`, inlined into the review HTML to flag suspect keeps/drops. Opt-in (needs a key); failures are swallowed so the digest still ships.

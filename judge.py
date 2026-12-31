@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 JUDGE_PROMPT_VERSION = "v1"
+JUDGE_MODEL = "claude-haiku-4-5-20251001"
 
 # Keyword drops below this score are too noisy to send to Haiku.
 _KEYWORD_SCORE_THRESHOLD = 3.0
@@ -140,7 +141,7 @@ def run_judge(
         call_site="judge",
         prompt_version=JUDGE_PROMPT_VERSION,
         trace_path=root / "docs" / "logs" / "traces.jsonl",
-        model="claude-haiku-4-5-20251001",
+        model=JUDGE_MODEL,
         max_tokens=4096,
         system=JUDGE_SYSTEM,
         messages=[{"role": "user", "content": user_content}],
@@ -159,6 +160,7 @@ def run_judge(
         {
             "date": date,
             "judge_prompt_version": JUDGE_PROMPT_VERSION,
+            "model": JUDGE_MODEL,
             "suspect_drops": result["suspect_drops"],
             "suspect_keeps": result["suspect_keeps"],
         },
