@@ -1,98 +1,99 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "judge_prompt_version": "v1",
+  "model": "claude-haiku-4-5-20251001",
   "suspect_drops": [
     {
-      "url": "https://arxiv.org/abs/2612.45484",
+      "url": "https://arxiv.org/abs/2612.48936",
       "stage": "dropped_source_cap",
-      "reason": "Substantive agents research on production multi-agent routing systems with direct relevance to current market needs."
+      "reason": "High-quality agent safety paper (ProtoGuard) from arXiv with strong score (10.79) addressing critical LLM agent interaction protocols."
     },
     {
-      "url": "https://arxiv.org/abs/2601.10527",
+      "url": "https://arxiv.org/abs/2612.47318",
       "stage": "dropped_source_cap",
-      "reason": "Safety evaluation paper covering multiple frontier models including GPT-5.2 and Gemini 3 Pro—critical for regulated environment."
+      "reason": "Substantive multi-agent compression research (10.79 score) directly relevant to agentic AI efficiency and scalability."
     },
     {
-      "url": "https://arxiv.org/abs/2612.46397",
+      "url": "https://arxiv.org/abs/2612.48039",
       "stage": "dropped_source_cap",
-      "reason": "Direct research on continual self-improvement in personal agents, highly relevant to agent capability trajectory."
+      "reason": "Agent strategy generation paper (Vibe Trading, 9.79 score) with clear AI/agents relevance from trusted arXiv source."
     },
     {
-      "url": "https://arxiv.org/abs/2612.46899",
+      "url": "https://arxiv.org/abs/2612.48111",
       "stage": "dropped_source_cap",
-      "reason": "Safety-critical paper measuring stated-vs-enacted safety gap in agentic systems—essential compliance insight."
+      "reason": "Agent auditing and tool-use evaluation paper (9.79 score) addressing critical safety concerns for agentic systems."
     },
     {
-      "url": "https://arxiv.org/abs/2612.46586",
+      "url": "https://arxiv.org/abs/2612.31885",
       "stage": "dropped_source_cap",
-      "reason": "MCP ecosystem analysis directly addresses model context protocol adoption and interoperability concerns."
+      "reason": "Agentic reinforcement learning for document QA (9.79 score) demonstrates substantive agents application from arXiv."
     },
     {
-      "url": "https://arxiv.org/abs/2612.45533",
-      "stage": "dropped_source_cap",
-      "reason": "LLM refusal behavior analysis distinguishing model imitation from genuine safety constraints—key for deployment."
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison (trusted source) AI/agents commentary dropped by TTL despite 8.46 score and high signal value."
     },
     {
-      "url": "https://arxiv.org/abs/2612.45801",
+      "url": "https://arxiv.org/abs/2612.47202",
       "stage": "dropped_source_cap",
-      "reason": "Safety judgments and plan-change dynamics in LLM agents—substantive research on agent behavior reliability."
+      "reason": "Materials simulation agents benchmark (7.79 score) with substantive multi-domain application relevance from arXiv."
     },
     {
-      "url": "https://arxiv.org/abs/2612.46970",
+      "url": "https://arxiv.org/abs/2612.47277",
       "stage": "dropped_source_cap",
-      "reason": "Self-improving AI performing medical interventions represents major milestone in autonomous agent capability."
+      "reason": "LLM-based agent framework for ontology engineering (7.79 score) showing concrete agentic system application."
     },
     {
-      "url": "https://arxiv.org/abs/2612.18082",
+      "url": "https://arxiv.org/abs/2612.47838",
       "stage": "dropped_source_cap",
-      "reason": "CAMEL Framework for scaling agent systems addresses core infrastructure need for multi-agent deployments."
+      "reason": "Agent scaling and system design paper (7.79 score) with clear ML/systems relevance from arXiv cs.AI."
     },
     {
-      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "url": "https://arxiv.org/abs/2612.48363",
       "stage": "dropped_source_cap",
-      "reason": "High-signal reporting on model training practices and corporate partnerships from trusted mainstream source."
+      "reason": "LLM agent reasoning benchmark for autonomous systems (7.79 score) addresses substantive agentic intelligence measurement."
     }
   ],
   "suspect_keeps": [
     {
       "url": "https://www.mindstudio.ai/blog/anthropic-safety-ideology-controversy/",
-      "reason": "Speculative vendor blog about internal Anthropic culture lacks credible sourcing and reads as marketing critique."
+      "reason": "Speculative opinion piece on Anthropic internals masquerading as analysis; lacks substantive reporting or evidence."
     },
     {
       "url": "https://www.mindstudio.ai/blog/openai-eim1-agents-emergent-behavior/",
-      "reason": "Sensationalized 'AI wrote poetry for daughter' narrative repackages unverified anecdote without substantiation."
+      "reason": "Sensationalized headline about paused model with minimal factual basis; vendor marketing framed as news."
     },
     {
-      "url": "https://github.com/xraymemory/shrooms.md",
-      "reason": "Low-substance novelty project title ('recreational drugs for agents') lacks serious technical contribution or analysis."
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "reason": "Unfounded conspiracy theory about Anthropic spyware with no credible evidence; kept despite dropped status of similar items."
     },
     {
-      "url": "https://imgur.com/a/3YQon9a",
-      "reason": "Screenshot-based claim about Claude genealogy restrictions lacks context and appears designed to inflame rather than inform."
+      "url": "https://www.mindstudio.ai/blog/anthropic-declaude-backlash/",
+      "reason": "Low-substance coverage of social media backlash; MindStudio marketing content misrepresented as news analysis."
     },
     {
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "reason": "Generic educational explainer on LLM fundamentals lacks news value or novel insight for product team."
+      "url": "https://www.mindstudio.ai/blog/qwen4-35b-cybersecurity-lora-adapter/",
+      "reason": "Product launch announcement for LoRA adapter; pure vendor marketing content with minimal substance."
     },
     {
-      "url": "https://www.techmeme.com/261230/p24#a261230p24",
-      "reason": "Snap child safety settlement unrelated to AI/agents; inclusion suggests noise in relevance filtering."
+      "url": "https://www.mindstudio.ai/blog/anthropic-claude-sabotage-pattern/",
+      "reason": "Speculative framing of research paper as 'silent override' sabotage; sensationalized interpretation without evidence."
+    },
+    {
+      "url": "https://www.techmeme.com/261231/p22#a261231p22",
+      "reason": "Benchmark comparison ranking (Grok 5 vs Claude vs Gemini) is vendor-driven metric without independent validation."
+    },
+    {
+      "url": "https://www.techmeme.com/261231/p20#a261231p20",
+      "reason": "SpaceX Grok 5 launch announcement citing only internal engineering benchmarks; unverified vendor claims."
+    },
+    {
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "reason": "Legal complaint document kept as news item; lacks technical AI substance, primarily litigation disclosure."
     },
     {
       "url": "https://www.mindstudio.ai/blog/recursive-self-improvement-ai-labs/",
-      "reason": "Vendor blog speculation on AI agent research pace lacks substantive data or independent verification."
-    },
-    {
-      "url": "https://www.techmeme.com/261230/p26#a261230p26",
-      "reason": "Techmeme aggregation of NewYork Times story already captured; redundant secondary republication."
-    },
-    {
-      "url": "https://newsletter.pragmaticengineer.com/p/creating-your-own-luck-in-the-tech",
-      "reason": "Career advice piece on luck in tech lacks AI/ML/agent relevance despite passing keyword filters."
-    },
-    {
-      "url": "https://www.mindstudio.ai/blog/2026-ai-progress-recap/",
-      "reason": "Year-end vendor commentary lacks original research or critical analysis; broad hype summary."
+      "reason": "Speculative opinion on AI agent research trends; MindStudio commentary without substantive technical analysis."
     }
   ]
 }

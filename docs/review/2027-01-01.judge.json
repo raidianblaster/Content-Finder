@@ -1,0 +1,99 @@
+{
+  "date": "2027-01-01",
+  "judge_prompt_version": "v1",
+  "model": "claude-haiku-4-5-20251001",
+  "suspect_drops": [
+    {
+      "url": "https://arxiv.org/abs/2612.48936",
+      "stage": "dropped_source_cap",
+      "reason": "High-quality agent safety paper (ProtoGuard) from arXiv with strong score (10.79) addressing critical LLM agent interaction protocols."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47318",
+      "stage": "dropped_source_cap",
+      "reason": "Substantive multi-agent compression research (10.79 score) directly relevant to agentic AI efficiency and scalability."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48039",
+      "stage": "dropped_source_cap",
+      "reason": "Agent strategy generation paper (Vibe Trading, 9.79 score) with clear AI/agents relevance from trusted arXiv source."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48111",
+      "stage": "dropped_source_cap",
+      "reason": "Agent auditing and tool-use evaluation paper (9.79 score) addressing critical safety concerns for agentic systems."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.31885",
+      "stage": "dropped_source_cap",
+      "reason": "Agentic reinforcement learning for document QA (9.79 score) demonstrates substantive agents application from arXiv."
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "stage": "dropped_ttl",
+      "reason": "Simon Willison (trusted source) AI/agents commentary dropped by TTL despite 8.46 score and high signal value."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47202",
+      "stage": "dropped_source_cap",
+      "reason": "Materials simulation agents benchmark (7.79 score) with substantive multi-domain application relevance from arXiv."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47277",
+      "stage": "dropped_source_cap",
+      "reason": "LLM-based agent framework for ontology engineering (7.79 score) showing concrete agentic system application."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47838",
+      "stage": "dropped_source_cap",
+      "reason": "Agent scaling and system design paper (7.79 score) with clear ML/systems relevance from arXiv cs.AI."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48363",
+      "stage": "dropped_source_cap",
+      "reason": "LLM agent reasoning benchmark for autonomous systems (7.79 score) addresses substantive agentic intelligence measurement."
+    }
+  ],
+  "suspect_keeps": [
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-safety-ideology-controversy/",
+      "reason": "Speculative opinion piece on Anthropic internals masquerading as analysis; lacks substantive reporting or evidence."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/openai-eim1-agents-emergent-behavior/",
+      "reason": "Sensationalized headline about paused model with minimal factual basis; vendor marketing framed as news."
+    },
+    {
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "reason": "Unfounded conspiracy theory about Anthropic spyware with no credible evidence; kept despite dropped status of similar items."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-declaude-backlash/",
+      "reason": "Low-substance coverage of social media backlash; MindStudio marketing content misrepresented as news analysis."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/qwen4-35b-cybersecurity-lora-adapter/",
+      "reason": "Product launch announcement for LoRA adapter; pure vendor marketing content with minimal substance."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/anthropic-claude-sabotage-pattern/",
+      "reason": "Speculative framing of research paper as 'silent override' sabotage; sensationalized interpretation without evidence."
+    },
+    {
+      "url": "https://www.techmeme.com/261231/p22#a261231p22",
+      "reason": "Benchmark comparison ranking (Grok 5 vs Claude vs Gemini) is vendor-driven metric without independent validation."
+    },
+    {
+      "url": "https://www.techmeme.com/261231/p20#a261231p20",
+      "reason": "SpaceX Grok 5 launch announcement citing only internal engineering benchmarks; unverified vendor claims."
+    },
+    {
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "reason": "Legal complaint document kept as news item; lacks technical AI substance, primarily litigation disclosure."
+    },
+    {
+      "url": "https://www.mindstudio.ai/blog/recursive-self-improvement-ai-labs/",
+      "reason": "Speculative opinion on AI agent research trends; MindStudio commentary without substantive technical analysis."
+    }
+  ]
+}
