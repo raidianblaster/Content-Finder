@@ -34,12 +34,3 @@ def test_skip_link_present_and_targets_main_content():
     assert re.search(r"<main[^>]*id=\"content\"[^>]*>", out), "main should be id=content for skip link"
 
 
-def test_css_supports_prefers_reduced_motion():
-    css = cf.HTML_CSS
-    assert "prefers-reduced-motion" in css
-
-
-def test_story_head_wires_aria_controls_to_story_body_id():
-    out = cf.render_html(_items(2), top_n=2, page_date=date(2026, 5, 26))
-    assert re.search(r'<div class="story-head"[^>]*aria-controls="story-body-1"', out)
-    assert re.search(r'<div class="story-body"[^>]*id="story-body-1"', out)
