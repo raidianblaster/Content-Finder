@@ -1,0 +1,22 @@
+# Search bake-off questions. Edit freely BEFORE running `bakeoff.py fetch`.
+# This repo is public, and these go to Perplexity, Exa and Hacker News: keep
+# them generic (no employer, project or client names).
+#
+# question: plain English, sent to Perplexity and Exa.
+# keywords: short form for Hacker News, which matches words, not meaning.
+- question: "Banks and insurers putting AI agents into production"
+  keywords: "AI bank"
+- question: "How companies measure whether AI agents actually work, with real evaluation results"
+  keywords: "agent evals"
+- question: "New guidance or enforcement from regulators on generative AI in financial services"
+  keywords: "AI regulation"
+- question: "Security failures and prompt injection attacks involving AI agents"
+  keywords: "prompt injection"
+- question: "Real-world return on investment from enterprise generative AI deployments"
+  keywords: "AI productivity"
+- question: "Significant new model releases and independent analysis of what changed"
+  keywords: "new model"
+- question: "Model Context Protocol adoption and governance in large organisations"
+  keywords: "MCP"
+- question: "Lessons from teams running multi-agent systems or coding agents at scale"
+  keywords: "coding agents"

@@ -164,15 +164,16 @@ def _clean(text: str) -> str:
 
 
 def _describe(item: dict, position: int, total: int) -> str:
-    summary = _clean(item["summary"]) or "(no summary)"
-    return "\n".join([
-        "",
-        f"[{position}/{total}] {_clean(item['title'])}",
-        f"{_clean(item['source'])} · {item['age_days']:.1f} days old"
-        f" when seen on {item['date']}",
-        textwrap.fill(summary, width=88),
-        _clean(item["url"]),
-    ])
+    age = item["age_days"]
+    seen = (f"{age:.1f} days old when seen on {item['date']}"
+            if age is not None else "date unknown")
+    lines = ["", f"[{position}/{total}] {_clean(item['title'])}",
+             f"{_clean(item['source'])} · {seen}"]
+    if "summary" in item:  # the search bake-off leaves it out to stay blind
+        lines.append(textwrap.fill(
+            _clean(item["summary"]) or "(no summary)", width=88))
+    lines.append(_clean(item["url"]))
+    return "\n".join(lines)
 
 
 def label_candidates(

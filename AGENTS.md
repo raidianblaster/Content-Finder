@@ -14,6 +14,7 @@ Live page: https://raidianblaster.github.io/Content-Finder/
   - `tracing.py` / `traces.py` — every Claude call appends one row to `docs/logs/traces.jsonl` (tokens, cost, latency, model, prompt_version). `python traces.py` rolls it up. Tracing must never break the pipeline.
   - `judge_stats.py` — read-only rollup of the *judge* ledger (`docs/review/*.judge.json`): totals plus disputes bucketed by pipeline stage and by source host. Companion to `traces.py` (which covers cost, not verdicts). Skips `latest.judge.json` deliberately — it duplicates the newest day. Use it to turn accumulated judge output into evidence before retuning anything in `score_item` / `apply_source_cap`.
 - `evals.py` — eval harness (M1.1), key-free. `sample` draws a stage- and source-balanced set from the filter logs into `evals/candidates.jsonl`; `label` is a blind terminal labeller that appends to `evals/gold.jsonl` (resumable). Rows freeze every scorer input, so scores replay exactly. **Never fill in gold verdicts with a model** — they are the human answer key. *Next step once ~60 are labelled:* `evals.py run` (ranking agreement, keyword-gate misses, per-source breakdown, dedup pairs) plus `evals/baseline.json` and a report-only CI delta.
+- `bakeoff.py` — search bake-off experiment (Perplexity vs Exa vs HN keyword), separate from the daily pipeline. `fetch` → `label` (service hidden; reuses the `evals.py` labeller) → `report`. Questions in `evals/bakeoff/queries.yml`: they go to third parties and this repo is public, so keep them generic. Keys: `PERPLEXITY_API_KEY`, `EXA_API_KEY` from the environment or git-ignored `.env`. Don't wire a winner into the digest until `evals.py run` exists to check it.
 - `prompts/synthesis_system.md` — the synthesis system prompt lives **here**, not inline. `content_finder.py` reads it at import (`SYSTEM_PROMPT`) and stamps `PROMPT_VERSION` ("v1") into traces. Bump the version when the prompt changes.
 - `.github/workflows/daily.yml` — cron `7 18 * * *` UTC = 02:07 HKT (early, to absorb GitHub's multi-hour queue delay; lands ~05:00–08:00 HKT). Steps run in order: digest → `render_index.py` → `review.py build` → `judge.py run` → rebuild review → refresh `latest.html` alias → `review.py build-index`. Uses `actions/checkout@v6` and `actions/setup-python@v6` (both bundle Node 24). Do **not** downgrade these to v4/v5 — that's what triggered the prior "Node.js 20 deprecated" warning. Node 20 is fully removed from runners September 2026.
 - `docs/` — GitHub Pages root. `index.html` is overwritten daily; `archive/YYYY-MM-DD.html` is preserved. `docs/logs/` (filter logs + trace ledger) and `docs/review/` (review pages + judge JSON) are generated, not hand-edited.
@@ -117,6 +118,11 @@ open docs/index.html
 # Eval gold set
 .venv/bin/python evals.py sample                  # → evals/candidates.jsonl (refuses to overwrite)
 .venv/bin/python evals.py label                   # → evals/gold.jsonl (quit any time; resumes)
+
+# Search bake-off (needs both API keys; a few cents per run)
+.venv/bin/python bakeoff.py fetch                 # → evals/bakeoff/results.jsonl + candidates.jsonl
+.venv/bin/python bakeoff.py label                 # → evals/bakeoff/labels.jsonl
+.venv/bin/python bakeoff.py report
 
 # Manually trigger the daily workflow
 # https://github.com/raidianblaster/Content-Finder/actions → Daily AI digest → Run workflow
