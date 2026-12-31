@@ -42,7 +42,7 @@ def today_hkt(now: datetime | None = None) -> date:
     return now.astimezone(HK_TZ).date()
 
 
-# Fixed taxonomy used both in the LLM prompt and the chip filter bar.
+# Fixed taxonomy used both in the LLM prompt and the category tabs.
 TAG_TAXONOMY: list[str] = [
     "Models", "Agents", "Tooling", "Regulation", "Enterprise", "Research",
 ]
@@ -188,7 +188,7 @@ class Item:
 
 
 # --------------------------------------------------------------------------- #
-# Derived fields for the V2 masthead
+# Derived fields for the dateline
 # --------------------------------------------------------------------------- #
 
 _ARCHIVE_FILE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.html$")
@@ -649,610 +649,128 @@ def render_plain(items: list[Item], top_n: int) -> str:
 
 
 HTML_CSS = """
+/* Executive briefing look. Design reference: mockups/briefing.html */
 :root {
-  /* Next Level — saturated, unified palette on deep neutral.
-     Spec: Content Finder - Next Level. */
-  --bg:          #0a0a0e;
-  --bg-soft:     #0f0f15;
-  --surface:     #14141c;
-  --surface-2:   #1a1a24;
-  --line:        rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-
-  --fg:    #f3f1ec;
-  --fg-2:  #c8c3b6;
-  --fg-3:  #7a766c;
-  --fg-4:  #54514a;
-
-  --accent:      #e8b14f;
-  --accent-soft: rgba(232, 177, 79, 0.12);
-  --accent-line: rgba(232, 177, 79, 0.32);
-  --accent-ink:  #0a0a0e;
-  --accent-bg:   var(--accent-soft);
-  --accent-border: var(--accent-line);
-
-  /* Category tints — Next-Level saturated hues. One hue per category, shared
-     by the filter chips (.chip[data-tag]) and the story tags (.tag[data-cat]). */
-  --cat-models:     #8ab4ff;
-  --cat-agents:     #e3ab5f;
-  --cat-tooling:    #79c89a;
-  --cat-regulation: #e58fa6;
-  --cat-enterprise: #b69ce8;
-  --cat-research:   #6fc2cf;
-
-  --col:       920px;
-  --pad:       28px;
-  --radius:    14px;
-  --radius-sm: 10px;
-
-  /* Editorial serif display face for headlines (Newsreader); body stays
-     Hanken Grotesk, labels stay JetBrains Mono. */
+  color-scheme: light dark;
+  --bg:     light-dark(#ffffff, #0d0e14);
+  --ink:    light-dark(#14130f, #f2f1ed);
+  --soft:   light-dark(#5c5a55, #a9a8a3);
+  --line:   light-dark(#dddbd5, #2b2d38);
+  --accent: light-dark(#1d2bd8, #99a3ff);
+  --panel:  light-dark(#f1f2fb, #151722);
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-
-  color-scheme: dark;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); color: var(--fg); }
+* { box-sizing: border-box; min-width: 0; }
 body {
-  font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 18px;
-  line-height: 1.55;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 "Hanken Grotesk", system-ui, sans-serif;
+  overflow-x: clip; overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 20% -10%, rgba(232,177,79,0.04), transparent 60%),
-    var(--bg);
 }
-.page {
-  max-width: var(--col);
-  margin: 0 auto;
-  min-height: 100vh;
-}
-.wrap {
-  max-width: var(--col);
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--soft); }
+a:hover { text-decoration-color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1180px; margin: auto; }
+.topbar, main, footer.site-footer { padding-inline: max(5vw, 20px); }
 
-/* Skip link (keyboard users) */
 .skip-link {
-  position: absolute;
-  left: 12px;
-  top: 10px;
-  z-index: 100;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--fg);
-  color: var(--bg);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transform: translateY(-140%);
-  transition: transform 160ms ease;
+  position: absolute; left: 12px; top: 8px; z-index: 1;
+  padding: 10px 14px; background: var(--ink); color: var(--bg);
+  transform: translateY(-200%);
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus { transform: none; }
 
-/* Top bar — sticky, blurred, brand + nav */
-.topbar {
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  background: color-mix(in oklab, var(--bg) 78%, transparent);
-  border-bottom: 1px solid var(--line);
+/* Header and footer */
+.topbar .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; border-bottom: 1px solid var(--line);
 }
-.topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 60px; gap: 16px;
-}
-.brand {
-  display: flex; align-items: center; gap: 12px;
-  font-weight: 600; font-size: 16px; letter-spacing: -0.005em;
-  color: var(--fg); text-decoration: none;
-}
-.brand-mark {
-  width: 24px; height: 24px; border-radius: 7px;
-  background: var(--accent);
-  display: grid; place-items: center;
-  color: var(--accent-ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-weight: 600; font-size: 12px;
-}
-.topnav { display: flex; gap: 6px; align-items: center; }
-.topnav a {
-  color: var(--fg-2); text-decoration: none;
-  font-size: 14.5px; font-weight: 500;
-  padding: 8px 12px; border-radius: 8px;
-  transition: background 120ms ease, color 120ms ease;
-}
-.topnav a:hover { color: var(--fg); background: rgba(255,255,255,0.04); }
-.topnav a.active { color: var(--fg); background: rgba(255,255,255,0.06); }
+.brand { font-weight: 600; text-decoration: none; padding: 16px 0; }
+.topnav { display: flex; gap: 22px; }
+.topnav a { color: var(--soft); font-size: 15px; text-decoration: none; padding: 16px 0; }
+.topnav a:hover, .topnav .active { color: var(--ink); }
+footer.site-footer { padding-block: 22px; color: var(--soft); font-size: 14px; }
+footer.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
 
-/* Masthead */
-.masthead { position: relative; padding: 72px 0 40px; }
-/* Radial accent glow behind the hero (under the grain + content). */
-.masthead::after {
-  content: '';
-  position: absolute;
-  inset: -40px -200px auto;
-  height: 320px;
-  z-index: 0;
-  background: radial-gradient(55% 80% at 50% 0%,
-              rgba(232,177,79,0.13), rgba(232,177,79,0) 70%);
-  pointer-events: none;
-}
-/* Film grain — SVG fractal noise, overlaid at low opacity. Decorative only. */
-.masthead::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-/* Masthead content sits above the decorative glow + grain layers. */
-.masthead > * { position: relative; z-index: 2; }
-.kicker {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--fg-3);
-  display: inline-flex; align-items: center; gap: 10px;
-}
-.kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.mast-title {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(40px, 5.5vw, 60px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 16px 0 18px;
-  color: var(--fg);
-  text-wrap: balance;
-}
-.mast-title .accent { color: var(--accent); }
-.mast-sub {
-  color: var(--fg-2);
-  font-size: 19px;
-  max-width: 58ch;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.mast-meta {
-  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
-  margin-top: 32px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12.5px;
-  color: var(--fg-3); letter-spacing: 0.04em;
-}
-.mast-meta b { color: var(--fg-2); font-weight: 500; }
-.mast-meta .pill {
-  border: 1px solid var(--line);
-  padding: 5px 11px; border-radius: 999px;
-  color: var(--fg-2);
-}
-
-/* Dateline (prominent date row above kicker) */
-.mast-dateline {
-  display: flex; align-items: baseline; gap: 14px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 16px; letter-spacing: 0.02em;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 14px; margin-bottom: 28px;
-}
-.mast-dateline-day {
-  text-transform: uppercase;
-  letter-spacing: 0.16em; font-size: 0.7em; font-weight: 500;
-  color: var(--accent);
-  padding: 4px 8px;
-  border: 1px solid var(--accent-line);
-  background: var(--accent-soft);
-  border-radius: 6px;
-}
-.mast-dateline-date {
-  font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums;
-}
-
-/* Compact density + prominent date (today page) */
-[data-mast="compact"] .masthead { padding: 36px 0 24px; }
-[data-mast="compact"] .mast-title {
-  font-size: clamp(26px, 3.2vw, 34px);
-  margin: 10px 0 10px;
-}
-[data-mast="compact"] .mast-meta { margin-top: 18px; }
-
-/* Footer */
-footer.site-footer {
-  padding: 48px 0 56px;
-  border-top: 1px solid var(--line);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12.5px;
-  color: var(--fg-3); letter-spacing: 0.04em;
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
-}
-footer.site-footer a { color: var(--fg-2); text-decoration: none; }
-footer.site-footer a:hover { color: var(--accent); }
-
-/* ===== V2 story card ===== */
-.article-list, .stories { display: flex; flex-direction: column; gap: 12px; }
-.story {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: border-color 160ms ease, background 160ms ease;
-}
-.story:hover { border-color: var(--line-strong); }
-.story.open { border-color: var(--accent-line); background: var(--surface-2); }
-.story-head {
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 20px; padding: 24px 26px;
-  cursor: pointer; align-items: start;
-}
-.story-head:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-.story-meta-row {
-  display: flex; flex-wrap: wrap; align-items: center;
-  gap: 8px; margin-bottom: 12px;
-}
-.tag {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 4px 9px; border-radius: 5px;
-  color: var(--fg-2);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--line);
-}
-.tag[data-cat="Models"]     { color: var(--cat-models);     border-color: color-mix(in oklab, var(--cat-models) 28%, transparent); }
-.tag[data-cat="Agents"]     { color: var(--cat-agents);     border-color: color-mix(in oklab, var(--cat-agents) 28%, transparent); }
-.tag[data-cat="Tooling"]    { color: var(--cat-tooling);    border-color: color-mix(in oklab, var(--cat-tooling) 28%, transparent); }
-.tag[data-cat="Regulation"] { color: var(--cat-regulation); border-color: color-mix(in oklab, var(--cat-regulation) 28%, transparent); }
-.tag[data-cat="Enterprise"] { color: var(--cat-enterprise); border-color: color-mix(in oklab, var(--cat-enterprise) 28%, transparent); }
-.tag[data-cat="Research"]   { color: var(--cat-research);   border-color: color-mix(in oklab, var(--cat-research) 28%, transparent); }
-.src {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11.5px; letter-spacing: 0.04em;
-  color: var(--fg-3);
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-left: auto;
-}
-.src::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--fg-4);
-}
-.story-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 23px;
-  line-height: 1.2;
-  color: var(--fg);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  margin: 0;
-}
-.story-summary {
-  color: var(--fg-2);
-  font-size: 17px;
-  line-height: 1.55;
-  margin-top: 10px;
-  max-width: 64ch;
-  text-wrap: pretty;
-}
-.chev {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--fg-3);
-  display: grid; place-items: center;
-  transition: transform 240ms cubic-bezier(.2,.7,.2,1),
-              color 160ms ease, background 160ms ease, border-color 160ms ease;
-  user-select: none;
-  flex-shrink: 0;
-}
-.story.open .chev {
-  transform: rotate(180deg);
-  color: var(--accent-ink);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.story-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 320ms cubic-bezier(.2,.7,.2,1);
-}
-.story.open .story-body { grid-template-rows: 1fr; }
-.story-body > .inner { overflow: hidden; min-height: 0; }
-.story-inner-pad {
-  padding: 0 26px 24px;
-  display: flex; flex-direction: column; gap: 18px;
-}
-.sowhat {
-  padding: 16px 20px;
-  background: var(--accent-soft);
-  border-left: 2px solid var(--accent);
-  border-radius: 6px;
-  color: var(--fg);
-  font-size: 17px;
-  line-height: 1.55;
-}
-.sowhat-label {
-  display: block;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-.sowhat-body {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--fg);
-  text-wrap: pretty;
-}
-.story-actions {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; flex-wrap: wrap;
-}
+/* Lead story */
+.lead, .masthead { padding-block: clamp(28px, 4.5vw, 64px); }
+.dateline { color: var(--soft); font-size: 15px; margin-bottom: 14px; }
+h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -.018em; max-width: 22ch; }
+h1.long { font-size: clamp(27px, 3.2vw, 40px); line-height: 1.12; max-width: 32ch; }
+.lead-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(32px, 5vw, 76px); margin-top: 24px; }
+.lead-summary { font-size: 18px; max-width: 60ch; }
+.sowhat { max-width: 60ch; }
+.sowhat b { font-weight: 600; color: var(--accent); }
+.meta { margin-top: 16px; color: var(--soft); font-size: 15px; }
 .read {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: 14.5px; font-weight: 600;
-  color: var(--fg);
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  padding: 9px 16px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px;
+  padding: 8px 18px; border: 1px solid var(--line); border-radius: 22px;
+  font-size: 15px; font-weight: 500; line-height: 1.25; text-decoration: none;
 }
-.read:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.read .arrow { font-family: "JetBrains Mono", ui-monospace, monospace; transition: transform 160ms ease; }
-.read:hover .arrow { transform: translateX(3px); }
-.src-full {
-  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px;
-  color: var(--fg-3); letter-spacing: 0.04em;
-}
-.meta-age {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11.5px; letter-spacing: 0.04em;
-  color: var(--fg-3);
-}
-@media (max-width: 640px) {
-  .story-head { padding: 20px; gap: 14px; }
-  .story-inner-pad { padding: 0 20px 20px; }
-  .story-title { font-size: 19.5px; }
-  .story-summary { font-size: 16px; }
-}
+.read:hover { border-color: var(--ink); }
+.lead .read { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-/* ===== V2 filter rail (sticky chip bar) ===== */
-.rail {
-  position: sticky; top: 60px; z-index: 40;
-  background: color-mix(in oklab, var(--bg) 80%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--line);
+/* Category tabs */
+.cats { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 18px; }
+.cats button {
+  min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent;
+  background: none; color: var(--soft); font-weight: 500;
 }
-.rail-inner {
-  display: flex; align-items: center; gap: 8px;
-  padding: 14px 0;
-  overflow-x: auto; scrollbar-width: none;
-}
-.rail-inner::-webkit-scrollbar { display: none; }
-.chip {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--fg-2);
-  font-size: 14px;
-  font-weight: 500;
-  font-family: inherit;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
-}
-.chip:hover { color: var(--fg); border-color: var(--line-strong); }
-.chip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.chip[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
-}
-.chip .n {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px;
-  color: var(--fg-3);
-  padding: 1px 7px; border-radius: 999px;
-  background: rgba(255,255,255,0.05);
-  min-width: 20px; text-align: center;
-}
-.chip[aria-pressed="true"] .n {
-  color: var(--bg); background: rgba(0,0,0,0.1);
-}
-/* Category tints — mirror the per-item .tag colours onto the filter chips so
-   the nav rail reads in the same colour language. Resting state tints the
-   text + border; the combined [aria-pressed="true"] selector fills with the
-   pastel (needs both attrs to outrank the generic active rule above). The
-   "All" chip is data-tag="all" and matches none of these, so it stays neutral. */
-.chip[data-tag="Models"]     { color: var(--cat-models);     border-color: color-mix(in oklab, var(--cat-models) 28%, transparent); }
-.chip[data-tag="Agents"]     { color: var(--cat-agents);     border-color: color-mix(in oklab, var(--cat-agents) 28%, transparent); }
-.chip[data-tag="Tooling"]    { color: var(--cat-tooling);    border-color: color-mix(in oklab, var(--cat-tooling) 28%, transparent); }
-.chip[data-tag="Regulation"] { color: var(--cat-regulation); border-color: color-mix(in oklab, var(--cat-regulation) 28%, transparent); }
-.chip[data-tag="Enterprise"] { color: var(--cat-enterprise); border-color: color-mix(in oklab, var(--cat-enterprise) 28%, transparent); }
-.chip[data-tag="Research"]   { color: var(--cat-research);   border-color: color-mix(in oklab, var(--cat-research) 28%, transparent); }
-/* Active category chip fills with its hue and glows in the same colour. */
-.chip[data-tag="Models"][aria-pressed="true"]     { background: var(--cat-models);     border-color: var(--cat-models);     color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-models) 55%, transparent),     0 6px 22px color-mix(in oklab, var(--cat-models) 32%, transparent); }
-.chip[data-tag="Agents"][aria-pressed="true"]     { background: var(--cat-agents);     border-color: var(--cat-agents);     color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-agents) 55%, transparent),     0 6px 22px color-mix(in oklab, var(--cat-agents) 32%, transparent); }
-.chip[data-tag="Tooling"][aria-pressed="true"]    { background: var(--cat-tooling);    border-color: var(--cat-tooling);    color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-tooling) 55%, transparent),    0 6px 22px color-mix(in oklab, var(--cat-tooling) 32%, transparent); }
-.chip[data-tag="Regulation"][aria-pressed="true"] { background: var(--cat-regulation); border-color: var(--cat-regulation); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-regulation) 55%, transparent), 0 6px 22px color-mix(in oklab, var(--cat-regulation) 32%, transparent); }
-.chip[data-tag="Enterprise"][aria-pressed="true"] { background: var(--cat-enterprise); border-color: var(--cat-enterprise); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-enterprise) 55%, transparent), 0 6px 22px color-mix(in oklab, var(--cat-enterprise) 32%, transparent); }
-.chip[data-tag="Research"][aria-pressed="true"]   { background: var(--cat-research);   border-color: var(--cat-research);   color: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat-research) 55%, transparent),   0 6px 22px color-mix(in oklab, var(--cat-research) 32%, transparent); }
+.cats button:hover { color: var(--ink); }
+.cats [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.cats .n { margin-left: 5px; font-size: 14px; font-weight: 400; color: var(--soft); }
 
-/* ===== Today's pulse strip (category-volume bar under the masthead) ===== */
-.pulse { padding: 10px 0 2px; animation: pulse-in 400ms ease both; }
-.pulse-head {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 9px;
+/* Sections and stories */
+.article-list { padding-bottom: clamp(40px, 6vw, 80px); }
+.block {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 40px;
+  border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 36px;
 }
-.pulse-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--fg-3);
+.block.plain { grid-template-columns: minmax(0, 1fr); }
+.sec-title { font-size: 22px; line-height: 1.2; }
+.story { border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.story:last-child { border-bottom: 0; }
+.story-head {
+  list-style: none; cursor: pointer; padding: 14px 0 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 20px;
 }
-.pulse-sub {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px; color: var(--fg-4);
-}
-.pulse-bar {
-  display: flex; gap: 3px; height: 10px;
-  border-radius: 6px; overflow: hidden;
-}
-.pulse-seg { flex-basis: 0; min-width: 4px; opacity: 0.85; }
-.pulse-legend {
-  display: flex; gap: 18px; flex-wrap: wrap; margin-top: 11px;
-}
-.pulse-legend-item {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px; color: var(--fg-2);
-}
-.pulse-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.pulse-seg[data-cat="Models"],     .pulse-dot[data-cat="Models"]     { background: var(--cat-models); }
-.pulse-seg[data-cat="Agents"],     .pulse-dot[data-cat="Agents"]     { background: var(--cat-agents); }
-.pulse-seg[data-cat="Tooling"],    .pulse-dot[data-cat="Tooling"]    { background: var(--cat-tooling); }
-.pulse-seg[data-cat="Regulation"], .pulse-dot[data-cat="Regulation"] { background: var(--cat-regulation); }
-.pulse-seg[data-cat="Enterprise"], .pulse-dot[data-cat="Enterprise"] { background: var(--cat-enterprise); }
-.pulse-seg[data-cat="Research"],   .pulse-dot[data-cat="Research"]   { background: var(--cat-research); }
-@keyframes pulse-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.story-head::-webkit-details-marker { display: none; }
+.story:first-child .story-head { padding-top: 0; }
+.story-title { font-size: 23px; line-height: 1.2; }
+.story-head:hover .story-title { color: var(--accent); }
+.story-title::after { content: "+"; margin-left: 10px; font: 400 20px "Hanken Grotesk", sans-serif; color: var(--accent); }
+[open] > .story-head .story-title::after { content: "\\2013"; }
+.story-summary { grid-column: 1; color: var(--soft); font-size: 16px; max-width: 66ch; }
+.src { grid-area: 1 / 2; max-width: 200px; padding-top: 6px; color: var(--soft); font-size: 14px; text-align: right; }
+.story-body { padding-bottom: 24px; }
+.story-body .meta { margin-top: 0; }
 
-/* ===== V2 sections (used by takeaways + future named sections) ===== */
-section.block { position: relative; padding: 56px 0; border-bottom: 1px solid var(--line); }
-section.block:last-of-type { border-bottom: 0; }
-/* Ghost section number — giant faint numeral behind the section heading. */
-.sec-ghost {
-  position: absolute; top: 16px; left: -12px; z-index: 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-weight: 700; font-size: 128px; line-height: 1;
-  color: var(--fg); opacity: 0.05;
-  pointer-events: none; user-select: none;
-}
-.sec-head, .stories, .takes { position: relative; z-index: 1; }
-.sec-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  margin-bottom: 32px; gap: 16px;
-}
-.sec-title {
-  font-family: var(--font-display);
-  font-weight: 600; font-size: 32px; letter-spacing: -0.015em;
-  color: var(--fg);
-  margin: 0;
-}
-.sec-meta {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--fg-3); letter-spacing: 0.1em; text-transform: uppercase;
-}
+/* Key takeaways */
+#takeaways { background: var(--panel); padding: clamp(32px, 4.5vw, 60px) max(5vw, 20px); margin-inline: calc(-1 * max(5vw, 20px)); }
+#takeaways .sec-title { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; }
+.takes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; margin-top: 28px; }
+.take { border-top: 2px solid var(--accent); padding-top: 12px; font-size: 16px; }
+.take-head { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
+.take-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 15px; }
 
-/* ===== V2 takeaways grid (3-col card row) ===== */
-.takes { display: grid; grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 760px) { .takes { grid-template-columns: 1fr 1fr; } }
-.take {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px 22px 22px;
-  display: flex; flex-direction: column;
-  min-height: 220px;
-  transition: border-color 160ms ease;
+@media (max-width: 820px) {
+  .lead-body, .block { grid-template-columns: minmax(0, 1fr); }
+  .block { row-gap: 14px; }
 }
-.take:hover { border-color: var(--accent-line); }
-.take-num {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-weight: 500; font-size: 13px; letter-spacing: 0.1em;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.take-head {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-  margin-bottom: 10px;
-  text-wrap: pretty;
-}
-.take-body {
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: -0.005em;
-  color: var(--fg-2);
-  flex: 1;
-  text-wrap: pretty;
-}
-.take-foot {
-  margin-top: 18px; display: flex; gap: 16px; flex-wrap: wrap;
-}
-.take-link {
-  font-size: 13.5px; font-weight: 500;
-  color: var(--fg-3); text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 2px;
-  transition: color 120ms ease, border-color 120ms ease;
-}
-.take-link:hover { color: var(--accent); border-color: var(--accent-line); }
-@media (max-width: 640px) {
-  .take { padding: 22px 20px 20px; min-height: 0; }
-  .take-head { font-size: 17px; }
-  .take-body { font-size: 15px; }
-  .sec-title { font-size: 25px; }
-  section.block { padding: 40px 0; }
-  .sec-ghost { font-size: 76px; top: 22px; }
-}
-
-/* Article list — wraps the per-section <section class="block"> groups */
-.article-list { padding-bottom: 24px; }
-
-/* Score pill + resurfacing badge — used by the no-summarize --no-summarize path */
-.score-pill {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 8px;
-  color: var(--fg-3);
-  background: rgba(255,255,255,0.04);
-}
-.score-pill.score-high { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
-.score-pill.score-mid  { color: var(--fg-2); }
-.score-pill.score-low  { color: var(--fg-4); }
-.resurfacing {
-  font-size: 12px; color: var(--fg-3);
-  cursor: help; user-select: none;
-}
-
-.is-hidden { display: none !important; }
-
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .story-head { grid-template-columns: minmax(0, 1fr); }
+  .src { grid-area: auto; max-width: none; padding: 0; text-align: left; }
 }
 """
 
 
 # --------------------------------------------------------------------------- #
-# Tag post-processing + chip filter
+# Tag post-processing + category tabs
 # --------------------------------------------------------------------------- #
 
 _TAG_ELEMENT_RE = re.compile(
@@ -1313,64 +831,34 @@ def _process_tags_in_body(body_html: str) -> tuple[str, set[str]]:
     return _BODY_LI_RE.sub(repl, body_html), seen
 
 
-def render_chip_bar(
-    counts: dict[str, int] | None = None,
-    *,
-    total: int | None = None,
-) -> str:
-    """V2 filter rail: sticky `.rail` row of `.chip` buttons with mono `.n` count badges.
+def render_chip_bar(counts: dict[str, int] | None, *, total: int) -> str:
+    """Category tabs above the story list, each with its count.
 
-    - When `counts` is None (no-summarize path), the .n badges are omitted entirely.
-    - When `counts` is provided, each chip gets a `<span class="n">N</span>` badge.
-    - The All chip's badge uses `total` if given (caller-computed item count),
-      otherwise falls back to the sum of `counts` values (correct only when items
-      carry exactly one tag).
+    ``counts`` covers the list below the lead. Empty categories are left out,
+    and with no tags at all (the key-free ranked list) there is no bar.
     """
-    has_counts = counts is not None
-    parts = ['<div class="rail">', '<div class="wrap rail-inner" role="tablist">']
-
-    def _badge(n: int) -> str:
-        return f'<span class="n">{n}</span>'
-
-    if has_counts:
-        total_n = total if total is not None else sum(counts.values())
-        parts.append(
-            '<button type="button" class="chip" role="tab" '
-            'data-tag="all" aria-pressed="true">'
-            f'<span>All</span>{_badge(total_n)}</button>'
-        )
-    else:
-        parts.append(
-            '<button type="button" class="chip" role="tab" '
-            'data-tag="all" aria-pressed="true"><span>All</span></button>'
-        )
-
-    for tag in TAG_TAXONOMY:
-        if has_counts:
-            badge = _badge(counts.get(tag, 0))
-            parts.append(
-                f'<button type="button" class="chip" role="tab" '
-                f'data-tag="{tag}" aria-pressed="false">'
-                f'<span>{tag}</span>{badge}</button>'
-            )
-        else:
-            parts.append(
-                f'<button type="button" class="chip" role="tab" '
-                f'data-tag="{tag}" aria-pressed="false">'
-                f'<span>{tag}</span></button>'
-            )
-
-    parts.append('</div></div>')
-    return "".join(parts)
+    active = [(tag, counts[tag]) for tag in TAG_TAXONOMY if (counts or {}).get(tag)]
+    if not active:
+        return ""
+    buttons = [
+        f'<button type="button" data-tag="{key}" '
+        f'aria-pressed="{"true" if key == "all" else "false"}">'
+        f'{label}<span class="n">{n}</span></button>'
+        for key, label, n in [("all", "All", total), *((t, t, n) for t, n in active)]
+    ]
+    return (
+        '<div class="cats" role="group" aria-label="Filter stories by category">'
+        f'{"".join(buttons)}</div>'
+    )
 
 
 _ARTICLE_DATA_TAGS_RE = re.compile(
-    r'<article\b[^>]*\bdata-tags="([^"]*)"', re.IGNORECASE
+    r'<article class="story"[^>]*\bdata-tags="([^"]*)"', re.IGNORECASE
 )
 
 
 def _count_tags_in_body(body_html: str) -> dict[str, int]:
-    """Count taxonomy tags across rendered ``<article data-tags="…">`` cards.
+    """Count taxonomy tags across the story list. The lead is not in the list.
 
     Items with multiple tags increment each tag — the chip count is "items
     matching this filter," not a partition.
@@ -1383,151 +871,47 @@ def _count_tags_in_body(body_html: str) -> dict[str, int]:
     return counts
 
 
-def _chip_counts_for_body(body_html: str) -> dict[str, int] | None:
-    """Return tag counts to render on chips, or ``None`` to render plain.
-
-    The ``--no-summarize`` ranked-list path doesn't assign tags, so every
-    count would be ``0`` — a chip bar full of ``(0)`` is worse than no
-    counts at all. Suppress in that case.
-    """
-    counts = _count_tags_in_body(body_html)
-    return counts if any(counts.values()) else None
-
-
-def render_pulse_strip(counts: dict[str, int] | None) -> str:
-    """Today's pulse: a stacked category-volume bar + legend under the masthead.
-
-    Each category becomes a `.pulse-seg` whose width is proportional to its
-    count (``flex-grow:N`` over ``flex-basis:0``); zero-count categories are
-    omitted. Returns ``""`` when there are no counts (e.g. the ``--no-summarize``
-    ranked path), mirroring the chip-count suppression so we never render an
-    all-zero bar.
-
-    The strip is decorative and redundant with the chip count badges, so the
-    whole section is ``aria-hidden`` — screen-reader users get the numbers once,
-    from the chips.
-    """
-    if not counts:
-        return ""
-    active = [(tag, counts.get(tag, 0)) for tag in TAG_TAXONOMY
-              if counts.get(tag, 0) > 0]
-    if not active:
-        return ""
-
-    seg_parts: list[str] = []
-    legend_parts: list[str] = []
-    for tag, n in active:
-        seg_parts.append(
-            f'<div class="pulse-seg" data-cat="{tag}" '
-            f'style="flex-grow:{n}" title="{tag} {n}"></div>'
-        )
-        legend_parts.append(
-            '<span class="pulse-legend-item">'
-            f'<span class="pulse-dot" data-cat="{tag}"></span>{tag} {n}</span>'
-        )
-    return (
-        '<section class="pulse" aria-hidden="true">'
-        '<div class="pulse-head">'
-        '<span class="pulse-label">Today\'s pulse</span>'
-        '<span class="pulse-sub">by category volume</span>'
-        '</div>'
-        f'<div class="pulse-bar">{"".join(seg_parts)}</div>'
-        f'<div class="pulse-legend">{"".join(legend_parts)}</div>'
-        '</section>'
-    )
-
-
 INTERACTIONS_JS = """
 <script>
 (function () {
-  // Topic filter chips — V2 uses aria-pressed for active state.
-  var chips = document.querySelectorAll('.chip');
+  var tabs = document.querySelectorAll('.cats button');
   function applyFilter(tag) {
-    chips.forEach(function (c) {
-      c.setAttribute('aria-pressed', c.dataset.tag === tag ? 'true' : 'false');
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.dataset.tag === tag ? 'true' : 'false');
     });
-    document.querySelectorAll('[data-tags]').forEach(function (el) {
-      var tags = (el.dataset.tags || '').split(' ').filter(Boolean);
-      // Untagged items (e.g. Key takeaways bullets) stay visible under
-      // every filter — they're synthesis, not topic-scoped.
-      var show = tag === 'all' || tags.length === 0 || tags.indexOf(tag) !== -1;
-      el.classList.toggle('is-hidden', !show);
+    document.querySelectorAll('.story[data-tags]').forEach(function (el) {
+      var tags = el.dataset.tags.split(' ').filter(Boolean);
+      // A story Claude left untagged stays visible under every filter.
+      el.hidden = !(tag === 'all' || tags.length === 0 || tags.indexOf(tag) !== -1);
+    });
+    document.querySelectorAll('.article-list .block').forEach(function (sec) {
+      sec.hidden = !sec.querySelector('.story:not([hidden])');
     });
   }
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      applyFilter(chip.dataset.tag);
-    });
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { applyFilter(t.dataset.tag); });
   });
 
-  // V2 story expand/collapse: clicking the head (or pressing Enter/Space
-  // when focused) toggles a `.open` class on the .story article, which the
-  // CSS animates via grid-template-rows 0fr → 1fr.
-  function toggleStory(head) {
-    var story = head.closest('.story');
-    if (!story) return;
-    var open = story.classList.toggle('open');
-    head.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  document.querySelectorAll('.story-head').forEach(function (head) {
-    head.addEventListener('click', function () { toggleStory(head); });
-    head.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') {
-        ev.preventDefault();
-        toggleStory(head);
-      }
-    });
-  });
-
-  // Takeaways collapsible
-  // Takeaway → story navigation (V2). Each .take-link is a normal <a>
-  // with both href="<article-url>" and data-item-url. Default click would
-  // open the article in a new tab; we intercept when there's a matching
-  // in-page .story card and expand it instead. JS-off / unmatched falls
-  // back to following the href.
-  function navigateToItem(itemUrl) {
-    if (!itemUrl) return;
-    var safe = itemUrl.replace(/"/g, '\\\\"');
-    var matchLink = document.querySelector('.story .read[href="' + safe + '"]');
-    var story = matchLink ? matchLink.closest('.story') : null;
-    if (!story) {
-      window.open(itemUrl, '_blank', 'noopener');
-      return;
-    }
-    applyFilter('all');
-    document.querySelectorAll('.story.open').forEach(function (el) {
-      if (el !== story) {
-        el.classList.remove('open');
-        var h = el.querySelector('.story-head');
-        if (h) h.setAttribute('aria-expanded', 'false');
-      }
-    });
-    story.classList.add('open');
-    var head = story.querySelector('.story-head');
-    if (head) head.setAttribute('aria-expanded', 'true');
-    setTimeout(function () {
-      story.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  }
-  window.navigateToItem = navigateToItem;
+  // A takeaway link jumps to its story on this page. With no match, or no
+  // JavaScript, the browser follows the link to the article itself.
   document.querySelectorAll('.take-link').forEach(function (a) {
     a.addEventListener('click', function (ev) {
-      // If the matching story exists on this page, intercept. Otherwise
-      // let the browser follow the href (article URL in new tab via the
-      // anchor's default behaviour — handled by markup attrs in HTML).
-      var safe = (a.dataset.itemUrl || '').replace(/"/g, '\\\\"');
-      if (safe && document.querySelector('.story .read[href="' + safe + '"]')) {
-        ev.preventDefault();
-        navigateToItem(a.dataset.itemUrl);
-      }
+      var read = Array.prototype.find.call(
+        document.querySelectorAll('.lead .read, .story .read'),
+        function (r) { return r.href === a.href; });
+      if (!read) return;
+      ev.preventDefault();
+      applyFilter('all');
+      var target = read.closest('article');
+      var details = target.querySelector('details');
+      if (details) details.open = true;
+      target.scrollIntoView({ block: 'start' });
+      (target.querySelector('summary') || read).focus({ preventScroll: true });
     });
   });
 })();
 </script>
 """
-
-# Backwards-compat alias for any external imports.
-CHIP_FILTER_JS = INTERACTIONS_JS
 
 
 # --------------------------------------------------------------------------- #
@@ -1553,41 +937,11 @@ def _section_display_label(raw: str) -> str:
     return _SECTION_LABELS.get(decoded.lower(), decoded)
 
 
-def _score_tier(score: float) -> str:
-    if score >= 8.5:
-        return "high"
-    if score >= 7.0:
-        return "mid"
-    return "low"
-
-
 def _format_age(age_hours: float) -> str:
     return (
         f"{int(age_hours)}h ago" if age_hours < 48
         else f"{int(age_hours / 24)}d ago"
     )
-
-
-def _render_tag_chips(data_tags: str) -> str:
-    """V2 tag chips: <span class="tag" data-cat="Models">Models</span>.
-
-    Returns inline spans for use inside .story-meta-row. The legacy
-    .tags wrapper div is no longer emitted; the wrapper is now
-    .story-meta-row which also contains the source label.
-    """
-    if not data_tags:
-        return ""
-    return "".join(
-        f'<span class="tag" data-cat="{html.escape(t)}">{html.escape(t)}</span>'
-        for t in data_tags.split() if t
-    )
-
-
-CHEVRON_SVG = (
-    '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">'
-    '<path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" '
-    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-)
 
 
 _LI_OUTER_RE = re.compile(r'<li([^>]*)>(.*)</li>', re.DOTALL)
@@ -1624,11 +978,6 @@ def _convert_raw_md_links(content: str) -> str:
     return _RAW_MD_LINK_RE.sub(repl, content)
 
 
-def _html_text(value: str) -> str:
-    """Render untrusted Markdown-derived fragments as inert text."""
-    return html.escape(html.unescape(value), quote=False)
-
-
 def _fragment_text(fragment: str) -> str:
     """Plain text of a rendered-HTML fragment: tags stripped, entities decoded.
 
@@ -1637,6 +986,14 @@ def _fragment_text(fragment: str) -> str:
     sees a literal "M&amp;A".
     """
     return html.unescape(re.sub(r'<[^>]+>', '', fragment)).strip()
+
+
+def _sentence(text: str) -> str:
+    """Tidy the stray " ." a removed source link leaves, and end the sentence."""
+    text = text.strip().rstrip(" .").rstrip()
+    if not text or re.search(r"""[!?…:]["'”’)]*$|\.["'”’)]+$""", text):
+        return text
+    return text + "."
 
 
 def _safe_http_url(url: str) -> str:
@@ -1650,8 +1007,8 @@ def _safe_http_url(url: str) -> str:
     return url
 
 
-def _parse_synthesis_li(li_html: str, item_id: int) -> str:
-    """Convert a `<li>` carrying a structured synthesis bullet into a card.
+def _parse_synthesis_li(li_html: str) -> dict[str, str]:
+    """Read a structured synthesis bullet into the fields a story needs.
 
     Handles both tight-list (`<li><strong>...`) and loose-list
     (`<li><p><strong>...`) shapes, and tolerates Claude moving the source
@@ -1659,7 +1016,7 @@ def _parse_synthesis_li(li_html: str, item_id: int) -> str:
     """
     outer = _LI_OUTER_RE.match(li_html)
     if not outer:
-        return li_html
+        return {}
     attrs, content = outer.group(1), outer.group(2)
     data_tags_match = re.search(r'data-tags="([^"]*)"', attrs)
     data_tags = data_tags_match.group(1) if data_tags_match else ""
@@ -1688,8 +1045,7 @@ def _parse_synthesis_li(li_html: str, item_id: int) -> str:
         if link_m:
             url = html.unescape(link_m.group(1))
             source_name = _fragment_text(link_m.group(2))
-        return _build_card_html(
-            item_id=item_id,
+        return dict(
             data_tags=data_tags,
             title=headline.strip(),
             snippet=body_text.strip() if body_text.strip() else "",
@@ -1732,11 +1088,10 @@ def _parse_synthesis_li(li_html: str, item_id: int) -> str:
     else:
         url, source_name = "", ""
 
-    snippet = snippet_html.strip().rstrip(" .").rstrip()
-    so_what = after_sw.strip().rstrip(" .").rstrip()
+    snippet = _sentence(snippet_html)
+    so_what = _sentence(after_sw)
 
-    return _build_card_html(
-        item_id=item_id,
+    return dict(
         data_tags=data_tags,
         title=title,
         snippet=snippet,
@@ -1744,6 +1099,41 @@ def _parse_synthesis_li(li_html: str, item_id: int) -> str:
         url=url,
         source_name=_resolve_source_name(source_name, url),
     )
+
+
+_MD_INLINE_TAG_RE = re.compile(r"</?(?:code|em|strong|a)\b[^>]*>")
+
+
+def _story_text(fragment: str) -> str:
+    """Escaped plain text from a rendered-HTML fragment.
+
+    Drops the inline tags Markdown itself makes (``<code>`` from a backticked
+    name) and stray ``**`` from truncated content. Any other markup came from
+    outside, so it stays visible as inert text.
+    """
+    text = _MD_INLINE_TAG_RE.sub("", fragment.replace("**", ""))
+    return html.escape(html.unescape(text), quote=False).strip()
+
+
+def _why_html(so_what: str) -> str:
+    text = _story_text(so_what)
+    return f'<p class="sowhat"><b>Why it matters.</b> {text}</p>' if text else ""
+
+
+def _read_link(url: str, source_name: str) -> str:
+    safe_url = _safe_http_url(url)
+    if not safe_url:
+        return ""
+    label = f"Read at {html.escape(source_name)}" if source_name else "Read the article"
+    return (
+        f'<a class="read" href="{html.escape(safe_url, quote=True)}" '
+        f'target="_blank" rel="noopener noreferrer">{label}</a>'
+    )
+
+
+def _is_readable(story: dict[str, str]) -> bool:
+    """A bare headline gives the reader nothing to do, so it is not a story."""
+    return any(story.get(k) for k in ("snippet", "so_what", "url", "source_name"))
 
 
 def _build_card_html(
@@ -1755,82 +1145,54 @@ def _build_card_html(
     so_what: str,
     url: str,
     source_name: str,
+    meta: str = "",
+    badge: str = "",
 ) -> str:
-    """Assemble a synthesis-card ``<article>``. Both structured and fallback
-    code paths render through here so the markup stays consistent."""
-    # Skip rule: a card with no body, no so-what, no link, and no source is
-    # render-noise (e.g. a bullet that lost its source link upstream). The
-    # title alone gives the reader nothing to do.
+    """One row of the story list. It opens in place through native <details>.
+
+    Every path (brief, fallback, ranked list) renders through here. ``meta``
+    (shown when the row is open) and ``badge`` (always shown) are ready-made HTML.
+    """
     if not (snippet or so_what or url or source_name):
         return ""
-    # Title scrub: strip stray `**` markdown markers (unclosed bold from
-    # truncated upstream content). Real headlines never contain literal `**`.
-    title = _html_text(title.replace("**", ""))
-    snippet = _html_text(snippet)
-    so_what = _html_text(so_what)
-    safe_url = _safe_http_url(url)
-    escaped_source = html.escape(source_name) if source_name else ""
+    summary = _story_text(snippet)
+    head = f'<h3 class="story-title">{_story_text(title)}</h3>'
+    if summary:
+        head += f'<p class="story-summary">{summary}</p>'
+    if source_name or badge:
+        head += f'<span class="src">{html.escape(source_name)}{badge}</span>'
+    return (
+        f'<article class="story" data-tags="{html.escape(data_tags)}" id="story-{item_id}">'
+        f'<details><summary class="story-head">{head}</summary>'
+        f'<div class="story-body">{_why_html(so_what)}{meta}'
+        f'{_read_link(url, source_name)}</div></details></article>'
+    )
 
-    # --- Head (always visible) -------------------------------------------- #
-    meta_row_parts = []
-    tag_chips = _render_tag_chips(data_tags)
-    if tag_chips:
-        meta_row_parts.append(tag_chips)
-    if escaped_source:
-        meta_row_parts.append(f'<span class="src">{escaped_source}</span>')
-    head_inner = ['<div>']
-    if meta_row_parts:
-        head_inner.append(
-            f'<div class="story-meta-row">{"".join(meta_row_parts)}</div>'
-        )
-    head_inner.append(f'<h3 class="story-title">{title}</h3>')
-    if snippet:
-        head_inner.append(f'<p class="story-summary">{snippet}</p>')
-    head_inner.append('</div>')
-    head_inner.append(f'<span class="chev">{CHEVRON_SVG}</span>')
 
-    # --- Body (collapsible) ----------------------------------------------- #
-    body_blocks = []
-    if so_what:
-        body_blocks.append(
-            '<div class="sowhat">'
-            '<div class="sowhat-label">So what</div>'
-            f'<p class="sowhat-body">{so_what}</p>'
-            '</div>'
-        )
-    action_parts = []
-    if safe_url:
-        action_parts.append(
-            f'<a class="read" href="{html.escape(safe_url, quote=True)}" '
-            f'target="_blank" rel="noopener noreferrer">'
-            'Read the article&nbsp;&nbsp;<span class="arrow">→</span></a>'
-        )
-    if escaped_source:
-        action_parts.append(f'<span class="src-full">{escaped_source}</span>')
-    if action_parts:
-        body_blocks.append(
-            f'<div class="story-actions">{"".join(action_parts)}</div>'
-        )
-
-    body_html_inner = ""
-    if body_blocks:
-        body_html_inner = (
-            '<div class="inner"><div class="story-inner-pad">'
-            f'{"".join(body_blocks)}'
-            '</div></div>'
-        )
-
-    parts = [
-        f'<article class="story" data-tags="{html.escape(data_tags)}" '
-        f'id="story-{item_id}">',
-        f'<div class="story-head" role="button" tabindex="0" aria-expanded="false" '
-        f'aria-controls="story-body-{item_id}">',
-        "".join(head_inner),
-        '</div>',
-        f'<div class="story-body" id="story-body-{item_id}">{body_html_inner}</div>',
-        '</article>',
-    ]
-    return "".join(parts)
+def _build_lead_html(
+    *,
+    dateline: str,
+    title: str,
+    snippet: str,
+    so_what: str,
+    url: str,
+    source_name: str,
+    data_tags: str = "",
+    meta: str = "",
+    badge: str = "",
+) -> str:
+    """The day's lead story: always open, and never filtered out."""
+    summary = _story_text(snippet)
+    # Raw feed titles (key-free days) can run to 100+ characters.
+    long_cls = ' class="long"' if len(title) > 70 else ""
+    summary_html = f'<p class="lead-summary">{summary}</p>' if summary else ""
+    return (
+        '<article class="lead" id="lead">'
+        f'<p class="dateline">{html.escape(dateline)}{badge}</p>'
+        f'<h1{long_cls}>{_story_text(title)}</h1>'
+        f'<div class="lead-body">{summary_html}{_why_html(so_what)}</div>'
+        f'{meta}{_read_link(url, source_name)}</article>'
+    )
 
 
 _H2_RE = re.compile(r'<h2[^>]*>(.*?)</h2>', re.DOTALL)
@@ -1891,41 +1253,11 @@ def _extract_takeaways(
                         continue
                     links.append({"href": html.unescape(link_m.group(1)), "label": label})
                 text_html = _LI_LINK_ITER_RE.sub('', inner)
-                text = _fragment_text(text_html).rstrip(" .")
+                text = _sentence(_fragment_text(text_html))
                 takeaways.append({"headline": headline, "text": text, "links": links})
         else:
             rest.append((title, content))
     return takeaways, rest
-
-
-def _build_url_to_source_map(
-    rest_sections: list[tuple[str, str]],
-) -> dict[str, str]:
-    """Pre-scan rendered sections to map source-URLs back to display source names.
-
-    Used so each takeaway link row can show the publication name
-    ("Anthropic Blog", "Latent Space") next to the underlined label, per
-    Route A spec §4.
-    """
-    url_to_source: dict[str, str] = {}
-    for _title, content in rest_sections:
-        for li_m in _BODY_LI_OUTER_RE.finditer(content):
-            link_m = _LI_LINK_RE.search(li_m.group(0))
-            if not link_m:
-                continue
-            url = html.unescape(link_m.group(1))
-            source = _fragment_text(link_m.group(2))
-            if url and source and url not in url_to_source:
-                url_to_source[url] = source
-    return url_to_source
-
-
-def _domain_label(url: str) -> str:
-    try:
-        host = urlparse(url).netloc.replace("www.", "")
-        return host or url
-    except Exception:
-        return url
 
 
 # Built once: domain → display source name, derived from RSS_SOURCES so the
@@ -1975,275 +1307,192 @@ def _resolve_source_name(source_name: str, url: str) -> str:
     return fallback or source_name
 
 
-def render_takeaways_section(
-    takeaways: list[dict],
-    url_to_source: dict[str, str] | None = None,
-) -> str:
-    """V2 Key Takeaways grid.
+def render_takeaways_section(takeaways: list[dict]) -> str:
+    """The Key takeaways band below the story list.
 
-    Renders as <section class="block" id="takeaways"> with:
-    - .sec-head containing the title + mono count badge ("03 · The shortlist")
-    - .takes 3-column grid of .take cards
-    - Each .take: .take-num (mono "01"), an optional .take-head (bold hook
-      headline, omitted when the takeaway has no bold lead), .take-body (the
-      supporting line), .take-foot with .take-link anchors (real <a href="...">
-      + data-item-url so navigateToItem can intercept and expand the matching
-      story in-page)
+    Each link points at its article and jumps to the matching story when that
+    story is on the page (see INTERACTIONS_JS).
     """
     if not takeaways:
         return ""
-    url_to_source = url_to_source or {}
-    count = len(takeaways)
-
     parts = [
-        '<section class="block" id="takeaways">',
-        '<div class="sec-head">',
+        '<section id="takeaways"><div class="wrap">',
         '<h2 class="sec-title">Key takeaways</h2>',
-        f'<span class="sec-meta">{count:02d} · The shortlist</span>',
-        '</div>',
         '<div class="takes">',
     ]
-
-    for i, t in enumerate(takeaways, 1):
-        # Link normalisation: accept new `links: [...]` or legacy single-link shape
-        link_items = list(t.get("links") or [])
-        if not link_items and t.get("href"):
-            link_items = [{"href": t["href"], "label": t.get("label") or "Source"}]
-
-        parts.append('<article class="take">')
-        parts.append(f'<div class="take-num">{i:02d}</div>')
+    for t in takeaways:
+        parts.append('<div class="take">')
         headline = (t.get("headline") or "").strip()
         if headline:
-            parts.append(f'<div class="take-head">{html.escape(headline)}</div>')
-        parts.append(f'<div class="take-body">{html.escape(t["text"])}</div>')
-
-        if link_items:
-            parts.append('<div class="take-foot">')
-            for lnk in link_items:
-                href = lnk.get("href") or ""
-                label = lnk.get("label") or "Source"
-                safe_href = html.escape(href, quote=True)
-                # data-item-url preserved so navigateToItem can expand the
-                # matching story in-page. href falls back to the article URL
-                # so JS-off / unmatched cases still work.
-                parts.append(
-                    f'<a class="take-link" href="{safe_href}" '
-                    f'data-item-url="{safe_href}">'
-                    f'{html.escape(label)} →</a>'
-                )
-            parts.append('</div>')
-
-        parts.append('</article>')
-
-    parts.append('</div></section>')
+            parts.append(f'<h3 class="take-head">{html.escape(headline)}</h3>')
+        parts.append(f'<p class="take-body">{html.escape(t["text"])}</p>')
+        links = [
+            f'<a class="take-link" href="{html.escape(url, quote=True)}">'
+            f'{html.escape(lnk.get("label") or "Source")}</a>'
+            for lnk in t.get("links") or []
+            if (url := _safe_http_url(lnk.get("href") or ""))
+        ]
+        if links:
+            parts.append(f'<div class="take-foot">{"".join(links)}</div>')
+        parts.append('</div>')
+    parts.append('</div></div></section>')
     return "".join(parts)
 
 
-def _render_synthesis_sections(rest_sections: list[tuple[str, str]]) -> tuple[str, int]:
-    """V2: each topical section is its own <section class="block"> with the
-    same .sec-head + .sec-title + .sec-meta pattern Key takeaways uses.
-
-    sec-meta shows a zero-padded section number + count of stories
-    ("01 · 1 story", "02 · 3 stories") for visual rhythm.
-    """
-    parts: list[str] = ['<div class="article-list">']
-    item_id = 0
-    sec_no = 0
+def _parse_sections(
+    rest_sections: list[tuple[str, str]],
+) -> list[tuple[str, list[dict[str, str]]]]:
+    """[(section label, readable stories)], leaving out empty sections."""
+    out = []
     for title, content in rest_sections:
-        label = _section_display_label(title)
-        # Parse cards for this section first so we know the count.
-        section_cards: list[str] = []
-        for li_m in _BODY_LI_OUTER_RE.finditer(content):
+        stories = [_parse_synthesis_li(m.group(0)) for m in _BODY_LI_OUTER_RE.finditer(content)]
+        stories = [s for s in stories if _is_readable(s)]
+        if stories:
+            out.append((_section_display_label(title), stories))
+    return out
+
+
+def _take_lead(
+    sections: list[tuple[str, list[dict[str, str]]]],
+) -> tuple[dict[str, str] | None, list[tuple[str, list[dict[str, str]]]]]:
+    """Split off the lead: the top story, or the first story if there is none."""
+    if not sections:
+        return None, []
+    at = next((i for i, (label, _) in enumerate(sections) if label == "Top Story"), 0)
+    label, stories = sections[at]
+    rest = [*sections[:at], (label, stories[1:]), *sections[at + 1:]]
+    return stories[0], [(lb, st) for lb, st in rest if st]
+
+
+def _render_synthesis_sections(sections: list[tuple[str, list[dict[str, str]]]]) -> str:
+    """The story list: one block per section, its name beside its stories."""
+    parts = ['<div class="article-list">']
+    item_id = 0
+    for label, stories in sections:
+        parts.append(
+            f'<section class="block"><h2 class="sec-title">{html.escape(label)}</h2>'
+            '<div class="stories">'
+        )
+        for story in stories:
             item_id += 1
-            section_cards.append(_parse_synthesis_li(li_m.group(0), item_id))
-        if not section_cards:
-            continue
-        sec_no += 1
-        n = len(section_cards)
-        sec_meta = f"{sec_no:02d} · {n} stor{'y' if n == 1 else 'ies'}"
-        parts.append('<section class="block">')
-        # Giant low-opacity watermark numeral in the left margin (decorative).
-        parts.append(f'<div class="sec-ghost" aria-hidden="true">{sec_no:02d}</div>')
-        parts.append('<div class="sec-head">')
-        parts.append(f'<h2 class="sec-title">{html.escape(label)}</h2>')
-        parts.append(f'<span class="sec-meta">{sec_meta}</span>')
-        parts.append('</div>')
-        parts.append('<div class="stories">')
-        parts.extend(section_cards)
-        parts.append('</div>')
-        parts.append('</section>')
+            parts.append(_build_card_html(item_id=item_id, **story))
+        parts.append('</div></section>')
     parts.append('</div>')
-    return "".join(parts), item_id
+    return "".join(parts)
+
+
+def _ranked_story(item: Item) -> dict[str, str]:
+    """Story fields for the key-free ranked list, which has no tags or so-what."""
+    badge = ""
+    if item.first_seen is not None:
+        badge = (
+            ' <span class="resurfacing" '
+            f'title="First seen {item.first_seen.isoformat()}">↻</span>'
+        )
+    return dict(
+        data_tags="",
+        # Feed text is plain text, not markup: escape it so "<T>" survives.
+        title=html.escape(item.title),
+        snippet=html.escape(item.summary or ""),
+        so_what="",
+        url=item.url,
+        source_name=item.source or "",
+        meta=(
+            f'<p class="meta">{_format_age(item.age_hours)} · '
+            f'<span class="score-pill">score {item.score:.1f}</span></p>'
+        ),
+        badge=badge,
+    )
 
 
 def _render_ranked_card(item: Item, item_id: int) -> str:
-    """V2 card for the no-summarize ranked path.
+    return _build_card_html(item_id=item_id, **_ranked_story(item))
 
-    The no-API path has no LLM-derived tags or so-what, so this card is
-    leaner: title + summary + source in head, score pill + recurrence badge
-    in the meta row, "Read the article" pill in the body, no So-what callout.
-    """
-    age = _format_age(item.age_hours)
-    tier = _score_tier(item.score)
-    title = html.escape(item.title)
-    snippet = html.escape(item.summary) if item.summary else ""
-    source = html.escape(item.source) if item.source else ""
 
-    meta_row_parts = []
-    if source:
-        meta_row_parts.append(f'<span class="src">{source}</span>')
-    meta_row_parts.append(f'<span class="meta-age">{age}</span>')
-    meta_row_parts.append(
-        f'<span class="score-pill score-{tier}">{item.score:.1f}</span>'
+def render_head(title: str, css: str = "") -> str:
+    """``<head>`` shared by the homepage and the archive list."""
+    return "\n".join([
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
+        '<meta name="theme-color" content="#0d0e14" media="(prefers-color-scheme: dark)">',
+        '<link rel="icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📡</text></svg>">',
+        '<link rel="preconnect" href="https://fonts.googleapis.com">',
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+        'family=Hanken+Grotesk:wght@400;500;600&'
+        'family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">',
+        f"<title>{html.escape(title)}</title>",
+        f"<style>{HTML_CSS}{css}</style>",
+        "</head>",
+    ])
+
+
+def render_topbar(active: str, archive_href: str = "archive.html") -> str:
+    """Site header shared by the homepage and the archive list."""
+    links = "".join(
+        f'<a href="{html.escape(href)}"'
+        f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
+        for key, href, label in [
+            ("today", "index.html", "Today"), ("archive", archive_href, "Archive"),
+        ]
     )
-    if item.first_seen is not None:
-        meta_row_parts.append(
-            '<span class="resurfacing" '
-            f'title="First seen {item.first_seen.isoformat()}">↻</span>'
-        )
-
-    head_inner = [
-        '<div>',
-        f'<div class="story-meta-row">{"".join(meta_row_parts)}</div>',
-        f'<h3 class="story-title">{title}</h3>',
-    ]
-    if snippet:
-        head_inner.append(f'<p class="story-summary">{snippet}</p>')
-    head_inner.append('</div>')
-    head_inner.append(f'<span class="chev">{CHEVRON_SVG}</span>')
-
-    body_inner = (
-        '<div class="inner"><div class="story-inner-pad">'
-        '<div class="story-actions">'
-        f'<a class="read" href="{html.escape(item.url, quote=True)}" '
-        'target="_blank" rel="noopener noreferrer">'
-        'Read the article&nbsp;&nbsp;<span class="arrow">→</span></a>'
-        f'{f"<span class=\"src-full\">{source}</span>" if source else ""}'
-        '</div></div></div>'
-    )
-
     return (
-        f'<article class="story" id="story-{item_id}">'
-        f'<div class="story-head" role="button" tabindex="0" aria-expanded="false" '
-        f'aria-controls="story-body-{item_id}">'
-        f'{"".join(head_inner)}'
-        '</div>'
-        f'<div class="story-body" id="story-body-{item_id}">{body_inner}</div>'
-        '</article>'
+        '<a class="skip-link" href="#content">Skip to content</a>'
+        '<header class="topbar"><div class="wrap">'
+        '<a class="brand" href="index.html">Content Finder</a>'
+        f'<nav class="topnav">{links}</nav></div></header>'
     )
 
 
-def _render_masthead(
-    page_date: date,
-    *,
-    item_count: int,
-    source_count: int | None,
-    read_minutes: int | None,
-    issue_number: int | None,
-) -> str:
-    day_chip = page_date.strftime("%a")        # e.g. "Tue"
-    full_date = page_date.strftime("%d %b %Y") # e.g. "26 May 2026"
-    kicker_label = "AI Digest"
-    if issue_number is not None:
-        kicker_label = f"AI Digest · Issue {issue_number}"
-    counts_bits = [f"{item_count} items"]
-    if source_count is not None:
-        counts_bits.append(f"{source_count} sources")
-    meta_parts = [f"<span>{html.escape(' · '.join(counts_bits))}</span>"]
-    if read_minutes is not None:
-        meta_parts.append(f'<span class="pill">~{read_minutes} min read</span>')
+def render_footer(note: str) -> str:
     return (
-        '<section class="masthead">'
-        f'<div class="mast-dateline">'
-        f'<span class="mast-dateline-day">{html.escape(day_chip)}</span>'
-        f'<span class="mast-dateline-date">{html.escape(full_date)}</span>'
-        f'</div>'
-        f'<div class="kicker"><span class="dot"></span>{html.escape(kicker_label)}</div>'
-        '<h1 class="mast-title">What moved in AI '
-        '<span class="accent">today.</span></h1>'
-        f'<div class="mast-meta">{"".join(meta_parts)}</div>'
-        '</section>'
+        '<footer class="site-footer"><div class="wrap"><span>Generated by '
+        '<a href="https://github.com/raidianblaster/Content-Finder">Content Finder</a>'
+        f'</span><span>{html.escape(note)}</span></div></footer>'
     )
+
+
+def _dateline(page_date: date, story_count: int, *extra: str) -> str:
+    noun = "story" if story_count == 1 else "stories"
+    day = f"{page_date:%A} {page_date.day} {page_date:%B %Y}"
+    return " · ".join([day, f"{story_count} {noun}", *extra])
 
 
 def _page_shell(
     page_date: date,
-    item_count: int,
     *,
-    takeaways_html: str = "",
+    lead_html: str,
     body_html: str = "",
-    sub_label: str | None = None,
+    takeaways_html: str = "",
     archive_href: str = "archive.html",
-    source_count: int | None = None,
-    read_minutes: int | None = None,
-    issue_number: int | None = None,
-    nav_active: str = "today",
 ) -> str:
-    title = f"AI Digest — {page_date.strftime('%a %d %b %Y')}"
-    short_date = page_date.strftime("%a %d %b %Y")
-    nav_today_cls = ' class="active"' if nav_active == "today" else ""
-    nav_archive_cls = ' class="active"' if nav_active == "archive" else ""
-    masthead_html = _render_masthead(
-        page_date,
-        item_count=item_count,
-        source_count=source_count,
-        read_minutes=read_minutes,
-        issue_number=issue_number,
-    )
+    listed = body_html.count('<article class="story"')
     return "\n".join([
-        "<!doctype html>",
-        '<html lang="en" data-theme="dark" data-mast="compact" data-date="prominent"><head>',
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<meta name="theme-color" content="#0a0a0e">',
-        '<link rel="icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📡</text></svg>">',
-        '<link rel="preconnect" href="https://fonts.googleapis.com">',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link href="https://fonts.googleapis.com/css2?'
-        'family=Hanken+Grotesk:wght@400;500;600;700&'
-        'family=JetBrains+Mono:wght@400;500&'
-        'family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;'
-        '1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">',
-        f"<title>{html.escape(title)}</title>",
-        f"<style>{HTML_CSS}</style>",
-        "</head><body>",
-        '<a class="skip-link" href="#content">Skip to content</a>',
-        '<header class="topbar">',
-        '<div class="wrap topbar-inner">',
-        '<a class="brand" href="index.html">'
-        '<div class="brand-mark">CF</div>'
-        '<span>Content Finder</span>'
-        '</a>',
-        '<nav class="topnav">',
-        f'<a href="index.html"{nav_today_cls}>Today</a>',
-        f'<a href="{html.escape(archive_href)}"{nav_archive_cls}>Archive</a>',
-        '<a href="#takeaways">Takeaways</a>',
-        '</nav>',
-        '</div>',
-        '</header>',
-        '<main class="wrap" id="content">',
-        masthead_html,
-        # V2 rail goes BETWEEN the masthead and the takeaways section so it
-        # stays sticky right under the topbar as the user scrolls.
-        render_chip_bar(
-            counts=_chip_counts_for_body(body_html),
-            total=item_count,
-        ),
-        # Today's pulse: stacked category-volume bar. Suppressed (like the chip
-        # counts) when the body carries no tags, e.g. the --no-summarize path.
-        render_pulse_strip(_chip_counts_for_body(body_html)),
-        takeaways_html or "",
+        '<!doctype html>',
+        '<html lang="en">',
+        render_head(f"AI Digest — {page_date.strftime('%a %d %b %Y')}"),
+        '<body>',
+        render_topbar("today", archive_href),
+        '<main id="content"><div class="wrap">',
+        lead_html,
+        render_chip_bar(_count_tags_in_body(body_html), total=listed),
         body_html,
-        '<footer class="site-footer">',
-        '<span>Generated by '
-        '<a href="https://github.com/raidianblaster/Content-Finder">'
-        'Content Finder</a></span>',
-        f'<span>{html.escape(short_date)}</span>',
-        '</footer>',
+        '</div>',
+        takeaways_html,
         '</main>',
+        render_footer(page_date.strftime("%a %d %b %Y")),
         INTERACTIONS_JS,
-        "</body></html>",
+        '</body></html>',
     ])
+
+
+def _empty_lead(page_date: date) -> str:
+    return _build_lead_html(
+        dateline=_dateline(page_date, 0), title="No stories today",
+        snippet="Nothing passed the filters.", so_what="", url="", source_name="",
+    )
 
 
 def render_html(
@@ -2253,21 +1502,25 @@ def render_html(
     page_date: date | None = None,
     issue_number: int | None = None,
 ) -> str:
-    """No-summarize ranked list, rendered with the V2 layout."""
+    """Key-free ranked list: the top item leads and the rest follow in order."""
     page_date = page_date or today_hkt()
     shown = items[:top_n]
-    body_parts = ['<div class="article-list">']
-    for i, it in enumerate(shown, 1):
-        body_parts.append(_render_ranked_card(it, i))
-    body_parts.append('</div>')
+    if not shown:
+        return _page_shell(page_date, lead_html=_empty_lead(page_date))
+    extra = [f"{distinct_sources(shown)} sources", f"{estimated_read_minutes(shown)} min read"]
+    if issue_number is not None:
+        extra.append(f"Issue {issue_number}")
+    cards = "".join(_render_ranked_card(it, i) for i, it in enumerate(shown[1:], 1))
+    body = (
+        '<div class="article-list"><section class="block plain">'
+        f'<div class="stories">{cards}</div></section></div>'
+    ) if cards else ""
     return _page_shell(
         page_date,
-        item_count=len(shown),
-        takeaways_html="",
-        body_html="".join(body_parts),
-        source_count=distinct_sources(shown),
-        read_minutes=estimated_read_minutes(shown),
-        issue_number=issue_number,
+        lead_html=_build_lead_html(
+            dateline=_dateline(page_date, len(shown), *extra), **_ranked_story(shown[0]),
+        ),
+        body_html=body,
     )
 
 
@@ -2328,21 +1581,23 @@ def _wrap_synthesis_counted(
     body_html, _seen_tags = _process_tags_in_body(body_html)
 
     takeaways, rest = _extract_takeaways(body_html)
-    url_to_source = _build_url_to_source_map(rest)
-    takeaways_html = render_takeaways_section(takeaways, url_to_source)
-    items_html, item_count = _render_synthesis_sections(rest)
-
+    sections = _parse_sections(rest)
+    item_count = sum(len(stories) for _, stories in sections)
+    lead, listed = _take_lead(sections)
     html_out = _page_shell(
         page_date,
-        item_count=item_count,
-        takeaways_html=takeaways_html,
-        body_html=items_html,
+        lead_html=(
+            _build_lead_html(dateline=_dateline(page_date, item_count), **lead)
+            if lead else _empty_lead(page_date)
+        ),
+        body_html=_render_synthesis_sections(listed) if listed else "",
+        takeaways_html=render_takeaways_section(takeaways),
     )
     return html_out, item_count
 
 
 def wrap_synthesis_html(md_text: str, *, page_date: date | None = None) -> str:
-    """Render a Claude-synthesised brief in the Variant A card layout."""
+    """Render a Claude-synthesised brief as the executive briefing page."""
     html_out, _ = _wrap_synthesis_counted(md_text, page_date=page_date)
     return html_out
 

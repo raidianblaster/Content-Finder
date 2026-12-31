@@ -33,10 +33,10 @@ def test_no_double_escaped_entities_anywhere():
 
 def test_takeaway_headline_and_body_escape_ampersand_once():
     out = _render()
-    head = re.search(r'<div class="take-head">(.*?)</div>', out, re.DOTALL)
-    body = re.search(r'<div class="take-body">(.*?)</div>', out, re.DOTALL)
+    head = re.search(r'<h3 class="take-head">(.*?)</h3>', out, re.DOTALL)
+    body = re.search(r'<p class="take-body">(.*?)</p>', out, re.DOTALL)
     assert head and head.group(1) == "Agentic M&amp;A signals urgency"
-    assert body and body.group(1) == "AT&amp;T is doubling R&amp;D spend"
+    assert body and body.group(1) == "AT&amp;T is doubling R&amp;D spend."
 
 
 def test_takeaway_link_label_and_href_escape_ampersand_once():
@@ -44,17 +44,15 @@ def test_takeaway_link_label_and_href_escape_ampersand_once():
     link = re.search(r'<a class="take-link"[^>]*>.*?</a>', out, re.DOTALL)
     assert link
     assert 'href="https://example.com/deal?x=1&amp;y=2"' in link.group(0)
-    assert 'data-item-url="https://example.com/deal?x=1&amp;y=2"' in link.group(0)
     assert "Deal &amp; terms" in link.group(0)
 
 
 def test_story_card_href_and_source_escape_ampersand_once():
     out = _render()
-    card = re.search(r'<article class="story".*?</article>', out, re.DOTALL)
+    card = re.search(r'<article class="lead".*?</article>', out, re.DOTALL)
     assert card
     assert 'href="https://example.com/deal?x=1&amp;y=2"' in card.group(0)
-    assert '<span class="src">Johnson &amp; Johnson</span>' in card.group(0)
-    assert '<span class="src-full">Johnson &amp; Johnson</span>' in card.group(0)
+    assert 'Read at Johnson &amp; Johnson</a>' in card.group(0)
 
 
 def test_takeaway_text_stays_inert_after_entity_decoding():
@@ -65,7 +63,7 @@ def test_takeaway_text_stays_inert_after_entity_decoding():
         "[Label &lt;b&gt;](https://example.com/a)\n"
     )
     out = cf.wrap_synthesis_html(md, page_date=date(2026, 10, 10))
-    takes = re.search(r'<section class="block" id="takeaways">.*?</section>', out, re.DOTALL)
+    takes = re.search(r'<section id="takeaways">.*?</section>', out, re.DOTALL)
     assert takes
     assert "<script>" not in takes.group(0)
     assert "<img" not in takes.group(0)

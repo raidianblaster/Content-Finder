@@ -1,9 +1,4 @@
-"""Archive index page must share the homepage's dark visual identity.
-
-Before this, render_index.py defined its own light/dark CSS via
-prefers-color-scheme, so on a light-mode browser the archive looked nothing
-like the (always-dark) homepage. These tests pin the parity.
-"""
+"""Archive list page must share the homepage's look: same styles, fonts and header."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -25,34 +20,17 @@ def _sample_entries():
 
 def test_archive_reuses_homepage_css_tokens():
     """The archive must embed the same HTML_CSS as the homepage so tokens
-    cannot drift between the two pages (V2: --bg, --surface, --accent, etc.)."""
+    cannot drift between the two pages."""
     out = ri.render_archive_html(_sample_entries())
-    # Sentinel substrings unique to the V2 homepage CSS spec.
-    assert "#0a0a0e" in out
-    assert "#14141c" in out
-    assert "--accent" in out
-    assert "--fg-3" in out
     # The cheapest guarantee: the homepage CSS string itself is present.
     assert cf.HTML_CSS in out
-
-
-def test_archive_does_not_use_prefers_color_scheme():
-    """The homepage is dark always; the archive must not flip to light on a
-    light-mode browser. No media-query-driven palette swap is allowed."""
-    out = ri.render_archive_html(_sample_entries())
-    assert "prefers-color-scheme" not in out
 
 
 def test_archive_loads_v2_fonts():
     out = ri.render_archive_html(_sample_entries())
     assert "fonts.googleapis.com" in out
     assert "Hanken+Grotesk" in out
-    assert "JetBrains+Mono" in out
-
-
-def test_archive_has_v2_theme_color_meta():
-    out = ri.render_archive_html(_sample_entries())
-    assert '<meta name="theme-color" content="#0a0a0e">' in out
+    assert "Newsreader" in out
 
 
 # ---------------------------------------------------------------------------
@@ -62,8 +40,6 @@ def test_archive_has_v2_theme_color_meta():
 def test_archive_uses_v2_topbar():
     out = ri.render_archive_html(_sample_entries())
     assert 'class="topbar"' in out
-    # V2 brand mark replaces the old topbar-title span
-    assert '<div class="brand-mark">CF</div>' in out
     assert "Content Finder" in out
 
 

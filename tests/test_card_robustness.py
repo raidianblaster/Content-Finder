@@ -15,7 +15,11 @@ import content_finder as cf
 
 # Loose lists (blank lines between bullets) — markdown wraps each <li> in <p>.
 # This is the shape that broke production today.
-LOOSE_FIXTURE = """## Models & capability releases
+LOOSE_FIXTURE = """## Top story
+
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
+
+## Models & capability releases
 
 - **xAI launches Grok 4.3 with 1M context** — Body sentence about pricing and reasoning. **So what:** Strategic implication for PMs in regulated environments. [VentureBeat](https://venturebeat.example/grok-43) {tags: Models, Enterprise}
 
@@ -85,7 +89,7 @@ def test_synthesis_card_source_visible_without_expanding():
     for art, expected in zip(articles, expected_sources):
         # The story-head precedes story-body and carries the .src label
         head_m = re.search(
-            r'<div class="story-head"[^>]*>(.*?)</div>\s*<div class="story-body"',
+            r'<summary class="story-head">(.*?)</summary><div class="story-body"',
             art, re.DOTALL,
         )
         assert head_m, "no .story-head before .story-body"
@@ -148,6 +152,8 @@ def test_synthesis_card_strips_unmatched_bold_marker_from_title():
     """
     md = """## Top story
 
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
+
 - **Real bullet** — Body sentence. **So what:** Implication. [Source](https://x.example) {tags: Models}
 
 - **Truncated headline that lost its closer — Body sentence. {tags: Tooling}
@@ -184,6 +190,8 @@ def test_empty_synthesis_card_is_skipped_entirely():
     """A bullet that produces no snippet, so-what, url, or source is render-noise."""
     md = """## Top story
 
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
+
 - **Good bullet** — Real body. **So what:** Real implication. [Source](https://x.example) {tags: Models}
 """
     # Build a deliberately-empty card directly to confirm the skip rule.
@@ -218,6 +226,8 @@ def test_card_with_only_source_or_url_still_renders():
 def test_synthesis_html_escapes_untrusted_card_text():
     """Feed/LLM text is untrusted; rendered cards must not preserve raw HTML."""
     md = """## Top story
+
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
 
 - **<img src=x onerror=alert(1)>** — body <script>alert(2)</script>. **So what:** <img src=x onerror=alert(3)> [Source](https://x.example) {tags: Models}
 """
@@ -254,6 +264,8 @@ def test_synthesis_card_drops_non_http_source_links():
 # break again. Pair with the prompt fix in SYSTEM_PROMPT.
 
 GENERIC_LABEL_FIXTURE = """## Top story
+
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
 
 - **Stratechery on AI earnings** — Body sentence about earnings divergence. **So what:** Strategic implication. [Source](https://stratechery.com/2026/google-earnings-meta-earnings/) {tags: Enterprise}
 
@@ -301,6 +313,8 @@ def test_real_source_names_are_preserved_unchanged():
     already provided. Regression guard for over-eager replacement."""
     md = """## Top story
 
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
+
 - **Headline** — Body. **So what:** Implication. [Stratechery](https://stratechery.com/2026/x/) {tags: Enterprise}
 """
     out = cf.wrap_synthesis_html(md, page_date=date(2026, 5, 6))
@@ -314,7 +328,11 @@ def test_synthesis_card_without_url_omits_read_article_link():
     """When the LLM omits the source link for a bullet, the card renders without
     a 'Read article →' link — deliberately, not accidentally.  This pins the
     intentional behaviour so the prompt fix (not a code fix) is the right lever."""
-    md = """## Worth a deeper read
+    md = """## Top story
+
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
+
+## Worth a deeper read
 
 - **Anna's Archive on llms.txt** — Detailed post on structuring web content for AI retrieval. **So what:** PMs should note emerging norms around llms.txt as a potential standards vector. {tags: Research}
 """
@@ -329,6 +347,8 @@ def test_synthesis_card_without_url_omits_read_article_link():
 def test_fallback_card_does_not_dump_raw_markdown():
     """If a bullet doesn't match the structured shape, fallback must still be clean."""
     md = """## Top story
+
+- **Lead** — Lead body. [Lead](https://example.com/the-lead)
 
 - This bullet has no bold headline and no So what clause but has a [Source](https://example.com/x) {tags: Models}
 """

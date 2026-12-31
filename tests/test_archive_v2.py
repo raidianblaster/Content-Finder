@@ -1,26 +1,4 @@
-"""V2 archive page markup tests.
-
-The V2 redesign turns the archive into a focused flat list:
-
-  <section class="masthead">
-    <div class="kicker">● AI Digest Archive</div>
-    <h1 class="mast-title">All past <span class="accent">digests.</span></h1>
-    <p class="mast-sub">…</p>
-    <div class="topline">
-      <a class="latest-link">← Latest digest</a>
-      <span class="count"><b>N</b> archived digests</span>
-    </div>
-  </section>
-
-  <div class="arch-list">
-    <a class="arch-row is-today" href="archive/YYYY-MM-DD.html">
-      <span class="arch-date">26 May 2026 <span class="today-pill">Today</span></span>
-      <span class="arch-day">Tuesday</span>
-      <span class="arch-arrow">→</span>
-    </a>
-    …
-  </div>
-"""
+"""Archive list page: a heading, then one dated row per issue, newest first."""
 from __future__ import annotations
 
 import re
@@ -56,40 +34,11 @@ def test_archive_topbar_marks_archive_link_active():
 # Masthead — kicker + accented title + subtitle
 # ---------------------------------------------------------------------------
 
-def test_archive_masthead_kicker_says_ai_digest_archive():
+def test_archive_heading_and_issue_count():
     out = ri.render_archive_html(_entries(3))
-    assert '<div class="kicker">' in out
-    assert "AI Digest Archive" in out
-    assert '<span class="dot"></span>' in out
-
-
-def test_archive_masthead_title_has_accent_span_on_digests():
-    out = ri.render_archive_html(_entries(3))
-    assert '<h1 class="mast-title">All past <span class="accent">digests.</span></h1>' in out
-
-
-def test_archive_masthead_subtitle_present():
-    out = ri.render_archive_html(_entries(3))
-    assert '<p class="mast-sub">' in out
-    assert "newest first" in out.lower()
-
-
-# ---------------------------------------------------------------------------
-# Topline row — latest link + count
-# ---------------------------------------------------------------------------
-
-def test_archive_topline_has_latest_link_and_count():
-    entries = _entries(7)
-    out = ri.render_archive_html(entries)
-    topline = re.search(r'<div class="topline">(.*?)</div>', out, re.DOTALL)
-    assert topline, "missing .topline row"
-    body = topline.group(1)
-    # Back-arrow link to today's digest
-    assert re.search(r'<a class="latest-link"[^>]*href="index\.html"', body)
-    assert "←" in body
-    assert "Latest digest" in body
-    # Count line: "<b>7</b> archived digests"
-    assert re.search(r'<span class="count">\s*<b[^>]*>7</b>\s*archived digests', body)
+    assert "<h1>All past digests</h1>" in out
+    assert "<p>3 issues, newest first.</p>" in out
+    assert "<p>1 issue, newest first.</p>" in ri.render_archive_html(_entries(1))
 
 
 # ---------------------------------------------------------------------------
@@ -102,13 +51,11 @@ def test_archive_list_renders_one_row_per_entry():
     assert len(rows) == 5
 
 
-def test_archive_row_shows_date_weekday_and_arrow():
+def test_archive_row_shows_date_and_weekday():
     out = ri.render_archive_html(_entries(3))
     # First row = today (26 May 2026, Tuesday)
     assert "26 May 2026" in out
     assert "Tuesday" in out
-    # Arrow glyph (hidden on mobile via CSS, still in markup)
-    assert re.search(r'<span class="arch-arrow">[→]+</span>', out)
 
 
 def test_archive_row_links_to_dated_html_files():
@@ -123,7 +70,7 @@ def test_archive_row_links_to_dated_html_files():
 # ---------------------------------------------------------------------------
 
 def test_archive_first_row_has_today_modifier_and_pill():
-    """First entry is the newest = today, gets .is-today + a Today pill."""
+    """First entry is the newest = today, gets .is-today + a Latest label."""
     out = ri.render_archive_html(_entries(3))
     # First row carries .is-today
     first_row = re.search(
@@ -133,7 +80,7 @@ def test_archive_first_row_has_today_modifier_and_pill():
     assert first_row, "first row not found"
     first = first_row.group(1)
     assert "is-today" in first
-    assert '<span class="today-pill">Today</span>' in first
+    assert '<span class="today-pill">Latest</span>' in first
 
 
 def test_archive_non_today_rows_omit_today_pill():
@@ -181,7 +128,7 @@ def test_archive_today_highlight_ignores_wall_clock():
     assert "is-today" in _row_for(out, "2019-03-14.html")
     assert "is-today" not in _row_for(out, "2019-03-13.html")
     # Exactly one pill on the page.
-    assert out.count('<span class="today-pill">Today</span>') == 1
+    assert out.count('<span class="today-pill">Latest</span>') == 1
 
 
 def test_archive_explicit_today_matches_by_calendar_date():
@@ -189,7 +136,7 @@ def test_archive_explicit_today_matches_by_calendar_date():
     out = ri.render_archive_html(_entries(3), today=date(2026, 5, 25))
     assert "is-today" in _row_for(out, "2026-05-25.html")
     assert "is-today" not in _row_for(out, "2026-05-26.html")
-    assert out.count('<span class="today-pill">Today</span>') == 1
+    assert out.count('<span class="today-pill">Latest</span>') == 1
 
 
 def test_archive_explicit_today_absent_from_entries_highlights_nothing():
@@ -202,33 +149,6 @@ def test_archive_explicit_today_absent_from_entries_highlights_nothing():
     rows = arch_list.group(1)
     assert "today-pill" not in rows
     assert "is-today" not in rows
-
-
-# ---------------------------------------------------------------------------
-# Masthead density + font parity with the homepage
-# ---------------------------------------------------------------------------
-
-def test_archive_html_tag_uses_compact_masthead():
-    """Archive must opt into the same compact masthead density as the homepage.
-
-    Without data-mast="compact" the shared CSS renders .mast-title up to 60px
-    (vs the homepage's ~34px), so the archive headline reads visibly larger
-    than every digest page. Pinning the attribute keeps the two consistent.
-    """
-    out = ri.render_archive_html(_entries(3))
-    assert re.search(r'<html\b[^>]*data-mast="compact"[^>]*>', out)
-
-
-def test_archive_loads_newsreader_display_font():
-    """.mast-title uses var(--font-display) = Newsreader; the archive page must
-    actually request that webfont or the headline silently falls back to a
-    different serif than the homepage's."""
-    out = ri.render_archive_html(_entries(3))
-    # Must be in the Google Fonts request, not merely the --font-display CSS
-    # fallback list (which names Newsreader whether or not it's loaded).
-    font_link = re.search(r'<link href="https://fonts\.googleapis\.com[^"]*"', out)
-    assert font_link, "no Google Fonts <link> found"
-    assert "Newsreader" in font_link.group(0)
 
 
 # ---------------------------------------------------------------------------

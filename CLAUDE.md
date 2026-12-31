@@ -6,8 +6,9 @@ Live page: https://raidianblaster.github.io/Content-Finder/
 
 ## Layout
 
-- `content_finder.py` — single-file pipeline (~2300 lines). Sections, in order: sources/keywords → `Item` dataclass → fetchers (`fetch_rss`, `fetch_hn`) → scoring/dedupe (`score_item`, `dedupe`, `apply_source_cap`) → renderers (`render_plain`, `render_html`, chip bar, card builders) → `synthesize_with_claude` → `gather` → `main`. Also writes a per-run **filter log** to `docs/logs/<date>.json` (every item the pipeline saw + the stage that decided its fate) — this is the substrate the review/judge tooling reads.
+- `content_finder.py` — single-file pipeline (~2300 lines). Sections, in order: sources/keywords → `Item` dataclass → fetchers (`fetch_rss`, `fetch_hn`) → scoring/dedupe (`score_item`, `dedupe`, `apply_source_cap`) → renderers (`render_plain`, `render_html`, category tabs, lead and story builders, shared `render_head`/`render_topbar`/`render_footer`) → `synthesize_with_claude` → `gather` → `main`. Also writes a per-run **filter log** to `docs/logs/<date>.json` (every item the pipeline saw + the stage that decided its fate) — this is the substrate the review/judge tooling reads.
 - `render_index.py` — rebuilds `docs/archive.html` from files in `docs/archive/`.
+- `mockups/briefing.html` — design reference for the executive briefing look (one lead, compact list, cobalt accent, light/dark by device). The dot field, credits panel and score bars in it are not built yet.
 - **M0 harness (landed — not future):** the tracing/review/judge loop is real code, not roadmap:
   - `review.py` — `build <date>` emits the labelable `docs/review/<date>.html` from the filter log; `build-index` rebuilds `docs/review/index.html`. Verdicts persist to `feedback/<date>.jsonl`.
   - `judge.py` — `run <date>` sends a curated subset of filter decisions to Claude Haiku and writes `docs/review/<date>.judge.json`, inlined into the review HTML to flag suspect keeps/drops. Opt-in (needs a key); failures are swallowed so the digest still ships.
@@ -16,7 +17,7 @@ Live page: https://raidianblaster.github.io/Content-Finder/
 - `prompts/synthesis_system.md` — the synthesis system prompt lives **here**, not inline. `content_finder.py` reads it at import (`SYSTEM_PROMPT`) and stamps `PROMPT_VERSION` ("v1") into traces. Bump the version when the prompt changes.
 - `.github/workflows/daily.yml` — cron `7 18 * * *` UTC = 02:07 HKT (early, to absorb GitHub's multi-hour queue delay; lands ~05:00–08:00 HKT). Steps run in order: digest → `render_index.py` → `review.py build` → `judge.py run` → rebuild review → refresh `latest.html` alias → `review.py build-index`. Uses `actions/checkout@v6` and `actions/setup-python@v6` (both bundle Node 24). Do **not** downgrade these to v4/v5 — that's what triggered the prior "Node.js 20 deprecated" warning. Node 20 is fully removed from runners September 2026.
 - `docs/` — GitHub Pages root. `index.html` is overwritten daily; `archive/YYYY-MM-DD.html` is preserved. `docs/logs/` (filter logs + trace ledger) and `docs/review/` (review pages + judge JSON) are generated, not hand-edited.
-- `tests/` — pytest. Tests are tightly coupled to the rendered HTML (chip bar, cards, tags, source cap). Run before any rendering change.
+- `tests/` — pytest. Tests are tightly coupled to the rendered HTML (lead story, story rows, category tabs, source cap). Run before any rendering change.
 - `AGENTS.md` is a parallel copy of this file for Codex/other agents — **keep the two in sync** when you change shared facts here.
 
 ## Constraints (load-bearing)

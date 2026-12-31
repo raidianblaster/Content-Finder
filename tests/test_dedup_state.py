@@ -428,7 +428,7 @@ def test_L6_badge_lives_in_meta_row_not_body():
     it.first_seen = date(2026, 5, 1)
     html_str = cf._render_ranked_card(it, item_id=1)
     head_match = re.search(
-        r'<div class="story-head"[^>]*>(.*?)</div>\s*<div class="story-body"',
+        r'<summary class="story-head">(.*?)</summary><div class="story-body"',
         html_str, re.DOTALL,
     )
     assert head_match, "no story-head in card"
