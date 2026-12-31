@@ -27,6 +27,8 @@ import feedparser
 import httpx
 import yaml
 
+import how_made
+
 
 HK_TZ = ZoneInfo("Asia/Hong_Kong")
 
@@ -904,10 +906,10 @@ INTERACTIONS_JS = """
       ev.preventDefault();
       applyFilter('all');
       var target = read.closest('article');
-      var details = target.querySelector('details');
-      if (details) details.open = true;
+      var head = target.querySelector('.story-head');
+      if (head) head.parentNode.open = true;
       target.scrollIntoView({ block: 'start' });
-      (target.querySelector('summary') || read).focus({ preventScroll: true });
+      (head || read).focus({ preventScroll: true });
     });
   });
 })();
@@ -1148,11 +1150,13 @@ def _build_card_html(
     source_name: str,
     meta: str = "",
     badge: str = "",
+    score: str = "",
 ) -> str:
     """One row of the story list. It opens in place through native <details>.
 
-    Every path (brief, fallback, ranked list) renders through here. ``meta``
-    (shown when the row is open) and ``badge`` (always shown) are ready-made HTML.
+    Every path (brief, fallback, ranked list) renders through here. ``meta`` and
+    ``score`` (shown when the row is open) and ``badge`` (always shown) are
+    ready-made HTML.
     """
     if not (snippet or so_what or url or source_name):
         return ""
@@ -1165,8 +1169,8 @@ def _build_card_html(
     return (
         f'<article class="story" data-tags="{html.escape(data_tags)}" id="story-{item_id}">'
         f'<details><summary class="story-head">{head}</summary>'
-        f'<div class="story-body">{_why_html(so_what)}{meta}'
-        f'{_read_link(url, source_name)}</div></details></article>'
+        f'<div class="story-body"><div>{_why_html(so_what)}{meta}'
+        f'{_read_link(url, source_name)}</div>{score}</div></details></article>'
     )
 
 
@@ -1181,18 +1185,24 @@ def _build_lead_html(
     data_tags: str = "",
     meta: str = "",
     badge: str = "",
+    reason: str = "",
+    field: str = "",
 ) -> str:
-    """The day's lead story: always open, and never filtered out."""
+    """The day's lead story: always open, and never filtered out.
+
+    ``reason`` (why it leads) and ``field`` (the dot field beside it) are
+    ready-made HTML from ``how_made``.
+    """
     summary = _story_text(snippet)
     # Raw feed titles (key-free days) can run to 100+ characters.
     long_cls = ' class="long"' if len(title) > 70 else ""
     summary_html = f'<p class="lead-summary">{summary}</p>' if summary else ""
     return (
-        '<article class="lead" id="lead">'
+        f'<article class="lead" id="lead"{" data-field" if field else ""}><div>'
         f'<p class="dateline">{html.escape(dateline)}{badge}</p>'
         f'<h1{long_cls}>{_story_text(title)}</h1>'
         f'<div class="lead-body">{summary_html}{_why_html(so_what)}</div>'
-        f'{meta}{_read_link(url, source_name)}</article>'
+        f'{meta}{_read_link(url, source_name)}{reason}</div>{field}</article>'
     )
 
 
@@ -1365,7 +1375,35 @@ def _take_lead(
     return stories[0], [(lb, st) for lb, st in rest if st]
 
 
-def _render_synthesis_sections(sections: list[tuple[str, list[dict[str, str]]]]) -> str:
+class _Thinking:
+    """The day's filter log, ready to place on the page. Without a log, every
+    part is empty and the page renders as plain stories."""
+
+    def __init__(self, log: dict | None, urls: list[str], model: str = ""):
+        self.log, self.model = log, model
+        self._by_url = {canonical_url(e["url"]): e for e in log["final"]} if log else {}
+        self._scale = how_made.score_scale(log) if log else 0
+        self._published = len({canonical_url(u) for u in urls} & self._by_url.keys())
+
+    def score(self, url: str) -> str:
+        return how_made.score_html(self._by_url.get(canonical_url(url)), self._scale)
+
+    def lead(self, url: str) -> dict[str, str]:
+        if not self.log:
+            return {}
+        return dict(
+            reason=how_made.lead_reason_html(self._by_url.get(canonical_url(url)), self.log),
+            field=how_made.field_html(self.log, self._published, model=self.model,
+                                      seen_window=DEDUP_TTL_DAYS),
+        )
+
+    def method(self) -> str:
+        return how_made.method_html(self.log, model=self.model) if self.log else ""
+
+
+def _render_synthesis_sections(
+    sections: list[tuple[str, list[dict[str, str]]]], thinking: _Thinking,
+) -> str:
     """The story list: one block per section, its name beside its stories."""
     parts = ['<div class="article-list">']
     item_id = 0
@@ -1376,7 +1414,8 @@ def _render_synthesis_sections(sections: list[tuple[str, list[dict[str, str]]]])
         )
         for story in stories:
             item_id += 1
-            parts.append(_build_card_html(item_id=item_id, **story))
+            parts.append(_build_card_html(
+                item_id=item_id, score=thinking.score(story["url"]), **story))
         parts.append('</div></section>')
     parts.append('</div>')
     return "".join(parts)
@@ -1406,8 +1445,8 @@ def _ranked_story(item: Item) -> dict[str, str]:
     )
 
 
-def _render_ranked_card(item: Item, item_id: int) -> str:
-    return _build_card_html(item_id=item_id, **_ranked_story(item))
+def _render_ranked_card(item: Item, item_id: int, score: str = "") -> str:
+    return _build_card_html(item_id=item_id, score=score, **_ranked_story(item))
 
 
 def render_head(title: str, css: str = "") -> str:
@@ -1469,12 +1508,14 @@ def _page_shell(
     takeaways_html: str = "",
     archive_href: str = "archive.html",
     notice: str = "",
+    how_html: str = "",
 ) -> str:
     listed = body_html.count('<article class="story"')
     return "\n".join([
         '<!doctype html>',
         '<html lang="en">',
-        render_head(f"AI Digest — {page_date.strftime('%a %d %b %Y')}"),
+        render_head(f"AI Digest — {page_date.strftime('%a %d %b %Y')}",
+                    how_made.CSS if how_html else ""),
         '<body>',
         render_topbar("today", archive_href),
         '<main id="content"><div class="wrap">',
@@ -1484,9 +1525,11 @@ def _page_shell(
         body_html,
         '</div>',
         takeaways_html,
+        how_html,
         '</main>',
         render_footer(page_date.strftime("%a %d %b %Y")),
         INTERACTIONS_JS,
+        how_made.FIELD_JS if how_html else "",
         '</body></html>',
     ])
 
@@ -1505,6 +1548,7 @@ def render_html(
     page_date: date | None = None,
     issue_number: int | None = None,
     notice: str = "",
+    log: dict | None = None,
 ) -> str:
     """Key-free ranked list: the top item leads and the rest follow in order."""
     page_date = page_date or today_hkt()
@@ -1514,7 +1558,9 @@ def render_html(
     extra = [f"{distinct_sources(shown)} sources", f"{estimated_read_minutes(shown)} min read"]
     if issue_number is not None:
         extra.append(f"Issue {issue_number}")
-    cards = "".join(_render_ranked_card(it, i) for i, it in enumerate(shown[1:], 1))
+    thinking = _Thinking(log, [it.url for it in shown])
+    cards = "".join(
+        _render_ranked_card(it, i, thinking.score(it.url)) for i, it in enumerate(shown[1:], 1))
     body = (
         '<div class="article-list"><section class="block plain">'
         f'<div class="stories">{cards}</div></section></div>'
@@ -1522,8 +1568,10 @@ def render_html(
     return _page_shell(
         page_date,
         lead_html=_build_lead_html(
-            dateline=_dateline(page_date, len(shown), *extra), **_ranked_story(shown[0]),
+            dateline=_dateline(page_date, len(shown), *extra),
+            **_ranked_story(shown[0]), **thinking.lead(shown[0].url),
         ),
+        how_html=thinking.method(),
         body_html=body,
         notice=notice,
     )
@@ -1572,7 +1620,11 @@ def synthesize_with_claude(items: list[Item], model: str) -> str:
 
 
 def _wrap_synthesis_counted(
-    md_text: str, *, page_date: date | None = None
+    md_text: str,
+    *,
+    page_date: date | None = None,
+    log: dict | None = None,
+    model: str = "",
 ) -> tuple[str, int]:
     """Render the synthesised brief and return (html, story_card_count).
 
@@ -1589,14 +1641,17 @@ def _wrap_synthesis_counted(
     sections = _parse_sections(rest)
     item_count = sum(len(stories) for _, stories in sections)
     lead, listed = _take_lead(sections)
+    thinking = _Thinking(log, [s["url"] for _, stories in sections for s in stories], model)
     html_out = _page_shell(
         page_date,
         lead_html=(
-            _build_lead_html(dateline=_dateline(page_date, item_count), **lead)
+            _build_lead_html(
+                dateline=_dateline(page_date, item_count), **lead, **thinking.lead(lead["url"]))
             if lead else _empty_lead(page_date)
         ),
-        body_html=_render_synthesis_sections(listed) if listed else "",
+        body_html=_render_synthesis_sections(listed, thinking) if listed else "",
         takeaways_html=render_takeaways_section(takeaways),
+        how_html=thinking.method() if lead else "",
     )
     return html_out, item_count
 
@@ -1621,6 +1676,8 @@ def render_digest_html(
     page_date: date | None = None,
     top_n: int = 25,
     issue_number: int | None = None,
+    log: dict | None = None,
+    model: str = "",
 ) -> str:
     """Render the Claude brief, falling back to the ranked list when synthesis
     produced no story cards while items exist.
@@ -1631,11 +1688,12 @@ def render_digest_html(
     items the pipeline already approved (the 2026-06-21 blank homepage). The
     ranked ``render_html`` view guarantees those items still ship.
     """
-    html_out, item_count = _wrap_synthesis_counted(md_output, page_date=page_date)
+    html_out, item_count = _wrap_synthesis_counted(
+        md_output, page_date=page_date, log=log, model=model)
     if item_count == 0 and items:
         return render_html(
             items, top_n=top_n, page_date=page_date, issue_number=issue_number,
-            notice=MISSING_BRIEF_NOTICE,
+            notice=MISSING_BRIEF_NOTICE, log=log,
         )
     return html_out
 
@@ -1838,6 +1896,7 @@ def main() -> int:
         if args.format == "html":
             output = render_html(
                 items, top_n=args.top, page_date=page_date, issue_number=issue_no,
+                log=filter_log.to_dict(),
             )
         else:
             output = render_plain(items, top_n=args.top)
@@ -1854,6 +1913,7 @@ def main() -> int:
             output = render_digest_html(
                 md_output, items, page_date=page_date,
                 top_n=args.top, issue_number=issue_no,
+                log=filter_log.to_dict(), model=args.model,
             )
         else:
             output = md_output or render_plain(items, top_n=args.top)

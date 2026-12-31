@@ -126,6 +126,8 @@ jobs:
           python judge.py run "${{ steps.date.outputs.today }}"
           # Rebuild so the just-written .judge.json is inlined into the HTML.
           python review.py build "${{ steps.date.outputs.today }}"
+          # Credit the audit on today's page, now that it has happened.
+          python how_made.py "${{ steps.date.outputs.today }}"
 
       - name: Refresh latest review alias
         run: |

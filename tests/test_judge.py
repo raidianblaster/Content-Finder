@@ -160,6 +160,8 @@ def test_run_judge_writes_judge_json(tmp_path):
     assert isinstance(data["suspect_drops"], list)
     assert isinstance(data["suspect_keeps"], list)
     assert data["suspect_drops"][0]["url"] == "https://ex.com/fundraise"
+    # how_made.py credits the audit on the page from this field.
+    assert json.loads(out.read_text())["model"] == judge.JUDGE_MODEL
 
 
 def test_run_judge_missing_log_raises(tmp_path):
