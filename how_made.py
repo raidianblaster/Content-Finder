@@ -21,7 +21,7 @@ from typing import NamedTuple
 
 # Results of the blind search test (bakeoff.py): kept, judged. One reader,
 # eight questions, service names hidden. Update when the trial moves on.
-SEARCH_TRIAL = [("Perplexity", 13, 24), ("Hacker News", 10, 19), ("Exa", 10, 24)]
+SEARCH_TRIAL = [("Perplexity", 13, 24), ("Hacker News (current)", 10, 19), ("Exa", 10, 24)]
 
 SCORE_PARTS = [
     ("Topic match", "keyword"),
@@ -177,21 +177,25 @@ def lead_reason_html(entry: dict | None, log: dict) -> str:
 # "How this briefing was made"
 # --------------------------------------------------------------------------- #
 
-def method_html(log: dict, *, model: str = "") -> str:
+def _step(title: str, text: str, kind: str = "") -> str:
+    attr = f' class="{kind}"' if kind else ""
+    return f"<li{attr}><h3>{title}</h3><p>{text}</p></li>"
+
+
+def method_html(log: dict, published: int, *, model: str = "") -> str:
+    """The strip (how the system fits together) and the search trial below it."""
     feeds, searches, ok = _sources(log)
     total = feeds + searches
-    answered = f"All {total} answered." if ok == total else f"{ok} of {total} answered."
-    balanced = log["pipeline"]["after_source_cap"]
-    write = (
-        f"<h3>Write</h3><p>{html.escape(model_name(model))} read the final {balanced}, "
-        "chose the lead and wrote the briefing.</p>" if model else
-        "<h3>Rank</h3><p>Claude did not write this page. The stories are in score order.</p>"
-    )
+    missing = "" if ok == total else f" {ok} of {total} sources answered."
+    found, balanced = log["pipeline"]["fetched"], log["pipeline"]["after_source_cap"]
     flow = [
-        f"<h3>Find</h3><p>{feeds} curated feeds and {searches} Hacker News searches. {answered}</p>",
-        "<h3>Filter</h3><p>Each article is scored on topic, freshness, source trust and "
-        "Hacker News votes. No source may dominate.</p>",
-        write,
+        _step("Sources", f"{found} articles from {feeds} feeds and {searches} searches.{missing}"),
+        _step("Filter", f"Scored and narrowed from {found} to {balanced}."),
+        _step(html.escape(model_name(model)),
+              f"Read {balanced}, used {published}, chose the lead and wrote the briefing.", "ai")
+        if model else
+        _step("Score order", "Claude did not write this page. The highest score leads."),
+        _step("This page", "Rebuilt once a day. No server behind it."),
     ]
     race = "".join(
         f'<div><dt>{name}</dt><dd><span class="bar"><i style="width:{kept / judged * 100:.0f}%"></i>'
@@ -201,8 +205,10 @@ def method_html(log: dict, *, model: str = "") -> str:
     return (
         '<section class="how" id="how"><div class="wrap">'
         '<h2 class="sec-title">How this briefing was made</h2>'
-        f'<div class="flow">{"".join(f"<div>{step}</div>" for step in flow)}'
-        f'<!--audit-step {log["date"]}--></div>'
+        f'<ol class="flow">{"".join(flow)}<!--audit-step {log["date"]}-->'
+        f'{_step("Perplexity Search", "In trial, not connected yet.", "idea")}</ol>'
+        '<p class="flow-note">Articles are scored on topic, freshness, source trust and '
+        'reader votes, with a limit per source so that none takes over.</p>'
         '<div class="trial"><div><h3>In trial: Perplexity Search</h3>'
         '<p>Meaning-based search, to find what the feeds miss. It was not used in this '
         'briefing. In a blind test, with the service names hidden, it returned the most '
@@ -222,13 +228,10 @@ def add_audit(day: str, root: Path | str = ".") -> bool:
         return False
     name = html.escape(model_name(judge["model"]))
     questioned = len(judge["suspect_drops"]) + len(judge["suspect_keeps"])
-    doubts = f"questioned {questioned} of them" if questioned else "questioned none of them"
     fills = {
         f"<!--audit-credit {day}-->": f", audited by {name}",
-        f"<!--audit-step {day}-->": (
-            f"<div><h3>Challenge</h3><p>{name} then checked a sample of the filter's "
-            f"decisions and {doubts}.</p></div>"
-        ),
+        f"<!--audit-step {day}-->": _step(
+            name, f"Checked a sample of the filter's decisions and questioned {questioned or 'none'}.", "ai"),
     }
     for page in (docs / "index.html", docs / "archive" / f"{day}.html"):
         if not page.exists():
@@ -286,19 +289,35 @@ dl, dd { margin: 0; }
 .how { padding: clamp(36px, 5vw, 72px) max(5vw, 20px); margin-inline: calc(-1 * max(5vw, 20px)); }
 .how .sec-title { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; }
 .how h3 { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
-.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; margin-top: 32px; font-size: 16px; }
-.flow > div { border-top: 2px solid var(--accent); padding-top: 12px; }
+.flow { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-auto-columns: minmax(0, 1fr); gap: 34px; font-size: 15px; line-height: 1.4; }
+.flow li { position: relative; grid-row: 1; padding: 14px; border: 1px solid var(--ink); border-radius: 4px; }
+.flow h3 { font-size: 19px; }
+.flow p { color: var(--soft); }
+.flow .ai { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.flow .ai h3 { color: var(--accent); }
+.flow .idea { grid-area: 2 / 2; border-style: dashed; border-color: var(--soft); }
+/* Arrows sit in the gap: a line, then its head. */
+.flow li + li::before { content: ""; position: absolute; right: calc(100% + 5px); top: 50%; width: 26px; border-top: 1px solid var(--ink); }
+.flow li + li::after { content: ""; position: absolute; right: calc(100% + 5px); top: 50%; width: 7px; height: 7px; border: solid var(--ink); border-width: 1px 1px 0 0; transform: translateY(-3px) rotate(45deg); }
+.flow li.idea::before { right: 50%; top: auto; bottom: calc(100% + 5px); width: 0; height: 26px; border: 0; border-left: 1px dashed var(--soft); }
+.flow li.idea::after { right: calc(50% - 3px); top: auto; bottom: calc(100% + 23px); border-color: var(--soft); transform: rotate(-45deg); }
+.flow-note { margin-top: 20px; max-width: 68ch; color: var(--soft); font-size: 15px; }
 .trial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
-.race > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; margin-top: 8px; font-size: 15px; }
-.race dd { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; align-items: center; }
+.race > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; margin-top: 8px; font-size: 15px; }
+.race dd { display: grid; grid-template-columns: minmax(0, 1fr) 98px; gap: 12px; align-items: center; }
 .race .bar { height: 12px; border-radius: 0; }
 
 @media (max-width: 820px) {
   .lead[data-field], .trial { grid-template-columns: minmax(0, 1fr); }
+  .flow li, .flow .idea { grid-area: auto; }
+  .flow li + li::before { right: 50%; top: auto; bottom: calc(100% + 5px); width: 0; height: 24px; border: 0; border-left: 1px solid var(--ink); }
+  .flow li + li::after { right: calc(50% - 4px); top: auto; bottom: calc(100% + 5px); transform: rotate(135deg); }
+  .flow li.idea::before, .flow li.idea::after { display: none; }
 }
 @media (max-width: 520px) {
   .steps strong { font-size: 21px; }
   .steps button { font-size: 13px; }
+  .race > div { grid-template-columns: 92px minmax(0, 1fr); align-items: center; line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) { #field circle { transition: none; } }
 """

@@ -105,8 +105,8 @@ def test_credits_name_sources_and_the_model_that_wrote_it():
 def test_failed_feeds_are_reported():
     log = _log()
     log["fetch_status"][0]["ok"] = False
-    assert "29 of 30 answered" in _page(log)
-    assert "All 30 answered" in _page()
+    assert "29 of 30 sources answered" in _page(log)
+    assert "sources answered" not in _page()
 
 
 @pytest.mark.parametrize("model_id, name", [
@@ -123,6 +123,45 @@ def test_perplexity_is_labelled_as_a_trial_not_a_source():
     out = _page()
     assert re.search(r"<dt>In trial</dt><dd>Perplexity Search", out)
     assert "not used in this briefing" in out
+
+
+# --- the strip: how the system fits together ------------------------------------ #
+
+def _strip(html_text: str) -> list[tuple[str, str]]:
+    """(title, text) of each connected step, in order."""
+    strip = re.search(r'<ol class="flow">.*?</ol>', html_text, re.DOTALL).group(0)
+    return re.findall(r'<li(?: class="ai")?><h3>(.*?)</h3><p>(.*?)</p></li>', strip)
+
+
+def test_strip_follows_the_day_from_feeds_to_page():
+    steps = _strip(_page())
+    assert [title for title, _ in steps] == [
+        "Sources", "Filter", "Claude Sonnet 4.6", "This page"]
+    texts = [text for _, text in steps]
+    assert texts[0] == "649 articles from 20 feeds and 10 searches."
+    assert "649 to 4" in texts[1]
+    assert "Read 4, used 2" in texts[2]
+
+
+def test_strip_marks_only_the_claude_steps():
+    marked = re.findall(r'<li class="ai"><h3>(.*?)</h3>', _page())
+    assert marked == ["Claude Sonnet 4.6"]
+
+
+def test_strip_shows_perplexity_as_not_connected():
+    assert re.search(r'<li class="idea"><h3>Perplexity Search</h3><p>In trial, not connected yet', _page())
+
+
+def test_method_names_hacker_news_only_as_the_search_to_beat():
+    how = re.search(r'<section class="how".*?</section>', _page(), re.DOTALL).group(0)
+    assert how.count("Hacker News") == 1
+    assert "<dt>Hacker News (current)</dt>" in how
+
+
+def test_strip_without_claude_says_so():
+    out = cf.render_html(_items(), 5, page_date=DAY, log=_log())
+    assert [t for t, _ in _strip(out)] == ["Sources", "Filter", "Score order", "This page"]
+    assert 'class="ai"' not in out
 
 
 # --- score bars --------------------------------------------------------------- #
@@ -212,7 +251,7 @@ JUDGE = {"date": "2026-12-24", "model": "claude-haiku-4-5-20251001",
 
 def test_page_does_not_claim_an_audit_before_it_happens():
     assert "Haiku" not in _page()
-    assert "<h3>Challenge</h3>" not in _page()
+    assert len(_strip(_page())) == 4
 
 
 def test_audit_is_added_to_the_page_and_its_archive_copy(tmp_path):
@@ -221,8 +260,9 @@ def test_audit_is_added_to_the_page_and_its_archive_copy(tmp_path):
     for path in ("docs/index.html", "docs/archive/2026-12-24.html"):
         out = (root / path).read_text()
         assert "Claude Sonnet 4.6, audited by Claude Haiku 4.5" in out
-        assert "<h3>Challenge</h3>" in out
-        assert "questioned 17 of them" in out
+        title, text = _strip(out)[-1]
+        assert title == "Claude Haiku 4.5"
+        assert "questioned 17" in text
         assert "<!--audit" not in out
 
 
