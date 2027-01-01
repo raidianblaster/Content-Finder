@@ -1398,7 +1398,8 @@ class _Thinking:
         )
 
     def method(self) -> str:
-        return how_made.method_html(self.log, model=self.model) if self.log else ""
+        return (how_made.method_html(self.log, self._published, model=self.model)
+                if self.log else "")
 
 
 def _render_synthesis_sections(
